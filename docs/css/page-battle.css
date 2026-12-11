@@ -1,0 +1,41 @@
+/* Battle report page (battle.html). Loads after site.css. */
+
+.battle-head { margin-top: 12px; }
+.battle-head h1 { overflow-wrap: anywhere; }
+
+.battle-status { margin: 0 0 16px; color: var(--text-3); font-size: 13px; }
+.battle-status.error {
+  color: var(--text); background: var(--accent-soft); border-left: 3px solid var(--accent);
+  padding: 10px 14px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 14px;
+}
+
+.battle-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.battle-summary .status-value { font-size: 18px; }
+
+.battle-results { margin-top: 36px; }
+.battle-count { margin-left: auto; white-space: nowrap; }
+
+/* Results table: rows are not clickable, the profile link is. */
+.battle-table tbody tr { cursor: default; }
+.battle-table td.pos { width: 56px; }
+.result-identity { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.result-initial {
+  flex: none; width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center;
+  background: var(--surface-hover); color: var(--text-2); font-size: 12px; font-weight: 700;
+}
+.rank tr[data-top="1"] .result-initial { background: var(--gold); color: #111; }
+.rank tr[data-top="2"] .result-initial { background: var(--silver); color: #111; }
+.rank tr[data-top="3"] .result-initial { background: var(--bronze); color: #111; }
+.result-name-text { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.battle-profile { width: 1%; }
+.result-profile { color: var(--link); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+.result-profile:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .battle-summary { grid-template-columns: 1fr 1fr; }
+  .battle-summary > :first-child { grid-column: 1 / -1; }
+  .battle-summary .status-value { font-size: 16px; white-space: normal; }
+  .battle-count { margin-left: 0; }
+  .battle-table td.pos { width: 40px; }
+  .result-initial { display: none; }
+}

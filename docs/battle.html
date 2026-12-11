@@ -3,93 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b12">
+  <meta name="theme-color" content="#0d0f13">
   <meta name="description" content="Detailed team and player results for an UltraBullet Team Battle.">
   <title>Battle report — UltraBullet Team Battles</title>
-  <link href="css/design-system.css" rel="stylesheet">
-  <link href="css/design-refresh.css" rel="stylesheet">
-  <link href="css/v2-visual-system.css" rel="stylesheet">
-  <link href="css/battle.css" rel="stylesheet">
-  <link href="css/navigation-hubs.css" rel="stylesheet">
-  <link href="css/arena-design-system.css" rel="stylesheet">
-  <link href="css/site-footer.css" rel="stylesheet">
+  <link href="css/site.css" rel="stylesheet">
+  <link href="css/page-battle.css" rel="stylesheet">
 </head>
-<body class="page-battle">
-  <main class="shell battle-shell">
-    <nav class="masthead" aria-label="Main navigation">
-      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home">
-        <span class="brand-emblem"><span class="brand-logo-mark" aria-hidden="true">UB</span></span>
-        <span class="brand-copy"><strong>ULTRAbullet</strong><small>TEAM BATTLES</small></span>
-      </a>
-      <div class="mast-actions primary-nav">
-        <a class="nav-link" href="./index.html">Overview</a>
-        <a class="nav-link" href="./rankings.html">Rankings</a>
-        <a class="nav-link" href="./performance-index.html">Performance</a>
-        <a class="nav-link" href="./analytics.html">Analytics</a>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home"><span class="brand-mark" aria-hidden="true">UB</span>UltraBullet <small>Team Battles</small></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a class="nav-link" href="./index.html">Rankings</a>
         <a class="nav-link" href="./compare.html">Compare</a>
-        <a class="nav-link active" href="./records.html" aria-current="page">Records</a>
-        <a class="nav-link" href="./index.html#official-community">Community</a>
-        <a class="nav-link" href="./information.html">Guide</a>
+        <a class="nav-link active" href="./history.html" aria-current="page">History</a>
+        <a class="nav-link" href="./information.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <a class="back-link" href="./history.html#archive">← Battle archive</a>
+    <div class="page-head battle-head">
+      <div>
+        <h1 id="battle-title">Battle report</h1>
+        <p class="lede" id="battle-subtitle">Full results from a numbered UltraBullet Team Battle.</p>
       </div>
-    </nav>
+      <a class="btn" id="battle-original-link" href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Open on Lichess ↗</a>
+    </div>
 
-    <header class="battle-hero">
-      <a class="battle-back-link" href="./index.html#battle-history">← Back to battle archive</a>
-      <span class="eyebrow">TOURNAMENT ARCHIVE / BATTLE RESULTS</span>
-      <h1 id="battle-title">Battle report</h1>
-      <p id="battle-subtitle">Full results from a numbered UltraBullet Team Battle.</p>
-      <a class="battle-original-link" id="battle-original-link" href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Open original Lichess battle ↗</a>
-    </header>
+    <p class="battle-status" id="battle-status" role="status" aria-live="polite">Loading battle results…</p>
 
-    <div class="battle-status" id="battle-status" role="status" aria-live="polite">Loading battle results…</div>
+    <div class="stat-grid battle-summary" id="battle-summary" aria-label="Battle summary" hidden>
+      <div><div class="status-label">Date</div><div class="status-value num" id="battle-date">—</div></div>
+      <div><div class="status-label">Participants</div><div class="status-value num" id="battle-participants">—</div></div>
+      <div><div class="status-label">Recorded results</div><div class="status-value num" id="battle-results-count">—</div></div>
+    </div>
 
-    <section class="battle-summary" id="battle-summary" aria-label="Battle summary" hidden>
-      <article class="battle-summary-card"><span>DATE</span><strong id="battle-date">—</strong></article>
-      <article class="battle-summary-card"><span>PARTICIPANTS</span><strong id="battle-participants">—</strong></article>
-      <article class="battle-summary-card"><span>RECORDED RESULTS</span><strong id="battle-results-count">—</strong></article>
-    </section>
-
-    <section class="battle-results-panel" id="battle-results-panel" hidden aria-labelledby="results-heading">
-      <div class="battle-results-heading">
+    <section class="battle-results" id="battle-results-panel" hidden aria-labelledby="results-heading">
+      <div class="section-head">
         <div>
-          <span class="battle-kicker">PUBLISHED RESULTS</span>
-          <h2 id="results-heading">Tournament results</h2>
+          <h2 id="results-heading">Standings</h2>
           <p id="results-description">Choose teams or players to see the results.</p>
         </div>
-        <div class="battle-view-switch" role="group" aria-label="Choose results">
-          <button type="button" class="battle-view-button active" id="view-teams" aria-pressed="true">Teams</button>
-          <button type="button" class="battle-view-button" id="view-players" aria-pressed="false">Players</button>
+      </div>
+      <div class="controls" role="group" aria-label="Result options">
+        <div class="seg" role="group" aria-label="Choose results">
+          <button type="button" id="view-teams" aria-pressed="true">Teams</button>
+          <button type="button" id="view-players" aria-pressed="false">Players</button>
+        </div>
+        <label class="search">
+          <span class="sr-only">Search results</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="field" id="result-search" type="search" autocomplete="off" placeholder="Find a team or player…">
+        </label>
+        <span class="meta num battle-count" id="result-count">—</span>
+      </div>
+      <div class="board">
+        <div class="board-scroll">
+          <table class="rank battle-table">
+            <thead><tr><th class="l" scope="col">#</th><th class="l" scope="col" id="result-name-heading">Team</th><th scope="col">Score</th><th scope="col"><span class="sr-only">Profile</span></th></tr></thead>
+            <tbody id="result-rows"><tr><td colspan="4" class="loading">Loading results…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="board-foot">
+          <span id="result-footnote">Results as published in the Lichess standings.</span>
+          <button type="button" class="btn" id="results-more" hidden>Show all results ↓</button>
         </div>
       </div>
-
-      <div class="battle-table-controls">
-        <label class="battle-search-label" for="result-search">Search results</label>
-        <input id="result-search" type="search" autocomplete="off" placeholder="Find a team or player…" aria-label="Search results">
-        <span class="battle-result-count" id="result-count">—</span>
-      </div>
-
-      <div class="battle-table-wrap">
-        <table class="battle-table">
-          <thead><tr><th scope="col">Rank</th><th scope="col" id="result-name-heading">Team</th><th scope="col" class="number-cell">Score</th><th scope="col">Profile</th></tr></thead>
-          <tbody id="result-rows"><tr><td colspan="4" class="battle-empty">Loading results…</td></tr></tbody>
-        </table>
-      </div>
-      <div class="battle-panel-footer">
-        <span id="result-footnote">These are the results recorded for this tournament.</span>
-        <button type="button" class="battle-more-button" id="results-more" hidden>Show all results ↓</button>
-      </div>
     </section>
-
-    <footer class="battle-footer">
-      <span>UltraBullet Team Battles · Community results</span>
-      <span>Results come from the standings published on Lichess.</span>
-    </footer>
   </main>
-  <script src="js/battle.js" defer></script>
-
-  <footer class="site-credit-footer" aria-label="Website information">
-    <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span><span class="site-credit-detail">Built for the ULTRAbullet Team Battles community.</span></p>
-    <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+  <footer class="site-footer site-credit-footer" aria-label="Website information">
+    <div class="wrap">
+      <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span> Built for the ULTRAbullet Team Battles community. Results from <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess</a>; the results script is based on DarkOnCrack's project and used with permission.</p>
+      <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+    </div>
   </footer>
+  <script src="js/site.js"></script>
+  <script src="js/battle.js"></script>
 </body>
 </html>

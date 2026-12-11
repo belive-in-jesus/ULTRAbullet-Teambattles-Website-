@@ -1,0 +1,62 @@
+/* Achievements (achievements.html). Loads after site.css. */
+
+.ach-head { margin-top: 12px; }
+.ach-summary { margin-top: 22px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ach-summary > .loading, .ach-summary > .empty { grid-column: 1 / -1; padding: 22px 18px; }
+.ach-section { margin-top: 48px; }
+
+/* Badge cards */
+.ach-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.ach-cards > .loading, .ach-cards > .empty { grid-column: 1 / -1; }
+.ach-card {
+  display: flex; flex-direction: column; min-width: 0; padding: 16px 16px 12px;
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.ach-card-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.ach-icon {
+  width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(255, 181, 71, 0.28);
+  font-size: 13px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap;
+}
+.ach-card-title { min-width: 0; }
+.ach-card h3 { margin: 0; font-size: 15px; line-height: 1.25; }
+.ach-criteria { color: var(--text-3); font-size: 12.5px; }
+.ach-count { text-align: right; font-weight: 750; font-size: 18px; line-height: 1.1; }
+.ach-count small { display: block; color: var(--text-3); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.ach-card p { margin: 10px 0 12px; color: var(--text-2); font-size: 13.5px; }
+.ach-holders-title {
+  padding-top: 10px; border-top: 1px solid var(--line);
+  color: var(--text-3); font-size: 11.5px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.ach-holders { list-style: none; margin: 6px 0 0; padding: 0; }
+.ach-holders li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: 13.5px; }
+.ach-holders a { text-decoration: none; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ach-holders a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.ach-holders li span { color: var(--text-2); }
+.ach-holders .ach-none { color: var(--text-3); }
+.ach-card.is-unclaimed .ach-icon { background: var(--surface); color: var(--text-3); border-color: var(--line); }
+.ach-card.is-unclaimed .ach-count { color: var(--text-3); }
+
+/* Leaders */
+.ach-leaders { list-style: none; margin: 0; padding: 0; }
+.ach-leader { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 18px; border-top: 1px solid var(--line); }
+.ach-leader:first-child { border-top: 0; }
+.ach-pos { color: var(--text-3); font-weight: 650; }
+.ach-leader:nth-child(1) .ach-pos { color: var(--gold); }
+.ach-leader:nth-child(2) .ach-pos { color: var(--silver); }
+.ach-leader:nth-child(3) .ach-pos { color: var(--bronze); }
+.ach-leader a { text-decoration: none; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ach-leader a:hover { color: var(--link); }
+.ach-badges { color: var(--text-2); font-size: 13.5px; font-weight: 600; }
+.ach-leaders > .empty { padding: 24px 18px; }
+
+.ach-foot { margin-top: 28px; }
+
+@media (max-width: 760px) {
+  .ach-summary { grid-template-columns: 1fr 1fr; }
+  .ach-summary > * { padding: 12px; }
+  .ach-summary .status-label { font-size: 10.5px; }
+  .ach-summary .status-value { font-size: 17px; }
+  .ach-cards { grid-template-columns: 1fr; }
+  .ach-holders li:nth-child(n+6) { display: none; }
+}

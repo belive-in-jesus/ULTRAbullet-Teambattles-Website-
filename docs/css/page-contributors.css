@@ -1,0 +1,49 @@
+/* Player contributions (contributors.html). Loads after site.css. */
+
+.ctb-head { margin-top: 34px; }
+.ctb-updated { margin: 0 0 16px; }
+.ctb-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ctb-section { margin-top: 44px; }
+
+/* Podium: reuse site.css .podium-card as a standalone, rounded block. */
+.ctb-podium { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.ctb-podium > .empty, .ctb-podium > .loading { grid-column: 1 / -1; background: var(--bg-raised); }
+.ctb-podium-card { background: var(--bg-raised); }
+.ctb-podium-card:hover { background: var(--bg-raised); }
+.ctb-podium-card .podium-name a { text-decoration: none; }
+.ctb-podium-card .podium-name a:hover { color: var(--link); }
+
+/* Table */
+.ctb-table tbody tr { cursor: default; }
+.ctb-table td.empty, .ctb-table td.loading { white-space: normal; text-align: center; }
+.ctb-table td.name { min-width: 160px; }
+.ctb-table td.name a { display: block; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.contributor-player-note { display: block; color: var(--text-3); font-size: 12px; }
+.ctb-table td { vertical-align: top; }
+
+.contributor-team-details summary { cursor: pointer; color: var(--link); font-weight: 600; list-style: none; }
+.contributor-team-details summary::-webkit-details-marker { display: none; }
+.contributor-team-details summary::after { content: " ▾"; color: var(--text-3); font-size: 11px; }
+.contributor-team-details[open] summary::after { content: " ▴"; }
+.contributor-team-details ul {
+  list-style: none; margin: 8px 0 2px; padding: 6px 10px; min-width: 200px; max-width: 280px; margin-left: auto;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); text-align: left;
+}
+.contributor-team-details li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 13px; border-top: 1px solid var(--line); }
+.contributor-team-details li:first-child { border-top: 0; }
+.contributor-team-details li a { color: var(--text); text-decoration: none; overflow: hidden; text-overflow: ellipsis; }
+.contributor-team-details li a:hover { color: var(--link); }
+.contributor-team-details li span { color: var(--text-3); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .ctb-head .btn { width: 100%; justify-content: center; }
+  .ctb-summary { grid-template-columns: 1fr 1fr; }
+  .ctb-summary > * { padding: 12px; }
+  .ctb-summary .status-label { font-size: 10.5px; }
+  .ctb-summary .status-value { font-size: 17px; }
+  .ctb-summary .status-sub { font-size: 12px; }
+  .ctb-podium { border-radius: var(--radius); }
+  .ctb-table td.name { min-width: 96px; max-width: 120px; }
+  .ctb-table td.pos { width: 36px; }
+  .contributor-team-details ul { min-width: 170px; }
+}

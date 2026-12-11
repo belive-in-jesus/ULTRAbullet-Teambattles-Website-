@@ -188,15 +188,15 @@ function buildPerformanceIndexHistoryMarkup(checkpoints){
   const yFor=value=>top+(100-Math.max(0,Math.min(100,value)))/100*plotHeight;
   const grid=[0,50,100].map(value=>{
     const y=yFor(value);
-    return '<g><line x1="'+left+'" y1="'+y.toFixed(1)+'" x2="'+(width-right)+'" y2="'+y.toFixed(1)+'" stroke="rgba(151,178,203,.16)" stroke-dasharray="3 7"/><text x="'+(left-12)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" class="analytics-axis-label">'+value+'</text></g>';
+    return '<g><line x1="'+left+'" y1="'+y.toFixed(1)+'" x2="'+(width-right)+'" y2="'+y.toFixed(1)+'" stroke="rgba(167,175,189,.14)" stroke-dasharray="3 7"/><text x="'+(left-12)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" class="analytics-axis-label">'+value+'</text></g>';
   }).join("");
   const points=rows.map(item=>({...item,season:Math.floor((item.battle-1)/50)+1,x:xFor(item.battle),y:yFor(item.cumulative)}));
   const path=points.map((point,index)=>{
     const previous=points[index-1];
     return (!previous||point.season!==previous.season+1?"M":"L")+point.x.toFixed(1)+" "+point.y.toFixed(1);
   }).join(" ");
-  const line='<path d="'+path+'" fill="none" stroke="#70e2e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
-  const circles=points.map(point=>'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="5" fill="#b19cff" stroke="#101c2d" stroke-width="2"><title>After Battle '+point.battle+' · All-time PI '+point.cumulative.toFixed(1)+' · Season PI '+(point.seasonal==null?"not ranked yet":point.seasonal.toFixed(1))+' · Career PI rank '+(point.rank==null?"not ranked yet":"#"+point.rank)+'</title></circle>').join("");
+  const line='<path d="'+path+'" fill="none" stroke="#ffb547" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  const circles=points.map(point=>'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="4.5" fill="#ffb547" stroke="#14171d" stroke-width="2"><title>After Battle '+point.battle+' · All-time PI '+point.cumulative.toFixed(1)+' · Season PI '+(point.seasonal==null?"not ranked yet":point.seasonal.toFixed(1))+' · Career PI rank '+(point.rank==null?"not ranked yet":"#"+point.rank)+'</title></circle>').join("");
   const labels=points.map(point=>'<text x="'+point.x.toFixed(1)+'" y="'+(height-14)+'" text-anchor="middle" class="analytics-axis-label">S'+point.season+'</text>').join("");
   const svg='<svg class="pi-history-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Historical cumulative Performance Index from zero to one hundred">'+grid+line+circles+labels+'</svg>';
   const table=rows.slice().reverse().map(row=>{
@@ -205,7 +205,7 @@ function buildPerformanceIndexHistoryMarkup(checkpoints){
     const eligibility=row.seasonalBattles>=10?"Ranked":"Not ranked yet";
     return '<tr><td>Season '+season+'</td><td class="number-cell">#'+row.battle+'</td><td class="number-cell">'+row.cumulative.toFixed(1)+'</td><td class="number-cell">'+(row.rank==null?"—":"#"+row.rank)+'</td><td class="number-cell">'+seasonValue+'</td><td class="number-cell">'+row.seasonalBattles+'</td><td>'+eligibility+'</td></tr>';
   }).join("");
-  return '<div class="pi-history-block"><div class="pi-history-heading"><div><strong>PI over time</strong><span>All-time score and place after each season</span></div><small>'+rows.length+' checkpoints</small></div><div class="pi-history-chart">'+svg+'</div><div class="pi-history-table-wrap"><table class="pi-history-table"><thead><tr><th>Season</th><th class="number-cell">Checkpoint</th><th class="number-cell">All-time PI</th><th class="number-cell">All-time PI place</th><th class="number-cell">Season PI</th><th class="number-cell">Season battles</th><th>Status</th></tr></thead><tbody>'+table+'</tbody></table></div><p class="pi-history-note">All-time PI uses all counted results up to that point. Season PI uses results from that season only and needs 10 ranked battles to count. Seasons without a recorded result are omitted.</p></div>';
+  return '<div class="pi-history-block"><div class="pi-history-heading"><div><strong>PI over time</strong><span>All-time score and place after each season</span></div><small>'+rows.length+' checkpoints</small></div><div class="pi-history-chart">'+svg+'</div><details class="pi-history-details"><summary>Checkpoint table</summary><div class="pi-history-table-wrap"><table class="pi-history-table"><thead><tr><th>Season</th><th class="number-cell">Checkpoint</th><th class="number-cell">All-time PI</th><th class="number-cell">All-time PI place</th><th class="number-cell">Season PI</th><th class="number-cell">Season battles</th><th>Status</th></tr></thead><tbody>'+table+'</tbody></table></div></details><p class="pi-history-note">All-time PI uses all counted results up to that point. Season PI uses results from that season only and needs 10 ranked battles to count. Seasons without a recorded result are omitted.</p></div>';
 }
 
 function renderPerformanceIndex(){
@@ -239,7 +239,7 @@ function renderStats(){
   $("stat-battles").textContent=number(m.tournaments_played);
   $("stat-average").textContent=number(m.avg_points);
   $("stat-podiums").textContent=number(m.podiums);
-  $("stat-podium-caption").textContent=number(m.first_places)+" first places · top-three finishes";
+  $("stat-podium-caption").textContent=number(m.first_places)+(m.first_places===1?" first place":" first places");
   $("stat-points-caption").textContent=state.period==="all"?"Cumulative score":"Score in selected period";
   $("profile-period-caption").textContent=state.period==="all"?"All recorded battles":$("history-period").selectedOptions[0]?.textContent||"Selected period";
   const fields=[
@@ -270,7 +270,7 @@ function buildRankHistorySvg(checkpoints){
   const ticks=[...new Set([1,Math.max(2,Math.round(axisMax/2)),axisMax])];
   const grid=ticks.map(rank=>{
     const y=yFor(rank);
-    return '<g><line x1="'+left+'" y1="'+y.toFixed(1)+'" x2="'+(width-right)+'" y2="'+y.toFixed(1)+'" stroke="rgba(151,178,203,.16)" stroke-dasharray="3 7"/><text x="'+(left-12)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" class="analytics-axis-label">#'+number(rank)+'</text></g>';
+    return '<g><line x1="'+left+'" y1="'+y.toFixed(1)+'" x2="'+(width-right)+'" y2="'+y.toFixed(1)+'" stroke="rgba(167,175,189,.14)" stroke-dasharray="3 7"/><text x="'+(left-12)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" class="analytics-axis-label">#'+number(rank)+'</text></g>';
   }).join("");
   const points=rows.map(item=>({ ...item,season:Math.floor((item.battle-1)/50)+1,x:xFor(item.battle),y:yFor(item.rank) }));
   // Do not draw an implied trend across seasons in which the competitor has no recorded result.
@@ -279,8 +279,8 @@ function buildRankHistorySvg(checkpoints){
     const command=!previous||point.season!==previous.season+1?"M":"L";
     return command+point.x.toFixed(1)+" "+point.y.toFixed(1);
   }).join(" ");
-  const line='<path d="'+path+'" fill="none" stroke="#70e2e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
-  const circles=points.map(point=>'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="5" fill="#b19cff" stroke="#101c2d" stroke-width="2"><title>After Battle '+point.battle+' · All-time rank #'+point.rank+' · Season '+point.season+'</title></circle>').join("");
+  const line='<path d="'+path+'" fill="none" stroke="#ffb547" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  const circles=points.map(point=>'<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="4.5" fill="#ffb547" stroke="#14171d" stroke-width="2"><title>After Battle '+point.battle+' · All-time rank #'+point.rank+' · Season '+point.season+'</title></circle>').join("");
   const labels=points.map(point=>'<text x="'+point.x.toFixed(1)+'" y="'+(height-19)+'" text-anchor="middle" class="analytics-axis-label">S'+point.season+'</text>').join("");
   return '<svg class="analytics-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="All-time place history. Lower rank numbers are better.">'+grid+line+circles+labels+'</svg>';
 }
@@ -327,7 +327,7 @@ function renderAnalytics(){
   if(!analytics)return;
   const rows=filteredHistoryForStats();
   const summary=analytics.summarize(rows);
-  $("analytics-period-label").textContent=state.period==="all"?"ALL-TIME DATA":($("history-period").selectedOptions[0]?.textContent||"SELECTED PERIOD").toLocaleUpperCase();
+  $("analytics-period-label").textContent=state.period==="all"?"All-time data":($("history-period").selectedOptions[0]?.textContent||"Selected period");
   $("analytics-recent-average").textContent=summary.recentBattles?number(summary.recentAverage):"—";
   if(summary.recentBattles&&summary.avgPoints){
     const delta=summary.recentAverageDelta,verb=delta>0.005?"above":delta< -0.005?"below":"in line with";
@@ -336,7 +336,7 @@ function renderAnalytics(){
   }else $("analytics-average-delta").textContent="Not enough results for a comparison";
   $("analytics-recent-podium-rate").textContent=summary.recentRankedBattles?(summary.recentPodiumRate*100).toFixed(1)+"%":"—";
   $("analytics-recent-podium-caption").textContent=summary.recentRankedBattles?number(summary.recentPodiums)+" podiums from "+number(summary.recentRankedBattles)+" ranked battles":"No finish-place data in the latest results";
-  $("analytics-latest-streak").textContent=summary.latestPodiumRun?number(summary.latestPodiumRun)+" battles":"—";
+  $("analytics-latest-streak").textContent=summary.latestPodiumRun?number(summary.latestPodiumRun)+(summary.latestPodiumRun===1?" battle":" battles"):"—";
   $("analytics-ranked-count").textContent=number(summary.rankedBattles)+" ranked battles";
   $("analytics-donut").innerHTML=analytics.buildFinishDonutSvg(summary);
   const total=summary.rankedBattles;
@@ -380,7 +380,10 @@ function renderPeriodOptions(){
 function renderAll(){renderStats();renderPerformanceIndex();renderChart();renderAnalytics();renderHistory();}
 async function init(){
   if(!requestedId){$("profile-name").textContent="Profile not found";$("profile-description").textContent="This profile URL is missing its competitor identifier.";return;}
-  $("profile-kind").textContent=type==="team"?"TEAM PROFILE":"PLAYER PROFILE";
+  $("profile-kind").textContent=type==="team"?"Team":"Player";
+  const backLink=$("profile-back-link");
+  if(backLink&&type!=="team"){backLink.href="./index.html?show=players";backLink.textContent="← Player rankings";}
+  else if(backLink){backLink.textContent="← Team rankings";}
   const entry=await resolveEntry();
   if(!entry){$("profile-name").textContent="Competitor not found";$("profile-description").textContent="No matching competitor exists in the published leaderboard data.";$("profile-records").innerHTML='<div class="profile-empty">Check the profile link or return to the leaderboard.</div>';return;}
   state.entry=entry;

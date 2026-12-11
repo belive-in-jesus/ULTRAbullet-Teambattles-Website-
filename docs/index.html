@@ -3,884 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b12">
-  <meta name="description" content="Team and player rankings for regular Lichess UltraBullet battles.">
-  <title>UltraBullet Team Battles — Standings</title>
-  <style>
-:root{color-scheme:dark;--bg:#090e18;--surface:#111a2b;--line:#26344c;--text:#f3f6ff;--muted:#9aa9c3;--accent:#8b7cff;--cyan:#42d9f5;--gold:#ffc96b;--panel:#101a2a;--ink:#f2f5ff;--muted-ink:#9aa9c3;--gold-soft:rgba(255,201,107,.09);--shadow:0 24px 80px rgba(0,0,0,.32)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 8% 0%,rgba(66,217,245,.12),transparent 30rem),radial-gradient(ellipse at 92% 5%,rgba(139,124,255,.17),transparent 35rem),var(--bg);font-family:"DM Sans",system-ui,sans-serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,black,transparent 75%)}a{color:inherit}.shell{position:relative;width:min(1240px,calc(100% - 44px));margin:0 auto;padding:28px 0 32px}.masthead{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:56px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.mast-actions{display:flex;align-items:center;gap:10px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-family:"DM Mono",monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.15em}.eyebrow:before{content:"";width:20px;height:2px;background:currentColor}.pill{padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);color:var(--muted);font-family:"DM Mono",monospace;font-size:.68rem;white-space:nowrap}.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);align-items:center;gap:38px;margin-bottom:34px}.hero h1{max-width:760px;margin:18px 0;font-size:clamp(2.7rem,6.5vw,5.6rem);font-weight:800;line-height:.98;letter-spacing:-.065em}.hero h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,var(--cyan),var(--accent));background-clip:text}.lede{max-width:630px;margin:0;color:var(--muted);font-size:1rem;line-height:1.8}.hero-note{position:relative;overflow:hidden;padding:25px;border:1px solid #2c3b56;border-radius:19px;background:linear-gradient(140deg,rgba(139,124,255,.13),rgba(66,217,245,.045) 58%,rgba(255,255,255,.02));box-shadow:var(--shadow)}.hero-note .note-label{display:block;color:var(--cyan);font-family:"DM Mono",monospace;font-size:.67rem;letter-spacing:.13em;text-transform:uppercase}.hero-note strong{position:relative;z-index:1;display:block;margin:14px 0 8px;font-size:1.35rem;font-weight:750}.hero-note p{position:relative;z-index:1;margin:0;color:var(--muted);font-size:.85rem;line-height:1.7}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 26px}.stat{position:relative;overflow:hidden;padding:19px 21px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(140deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}.stat:after{content:"";position:absolute;top:0;left:0;width:70px;height:2px;background:linear-gradient(90deg,var(--cyan),transparent)}.stat-label{display:block;color:var(--muted);font-size:.75rem}.stat-value{display:block;margin-top:10px;color:var(--text);font-family:"DM Mono",monospace;font-size:1.7rem;letter-spacing:-.06em}.board{overflow:hidden;border:1px solid #283751;border-radius:18px;background:rgba(15,24,39,.92);box-shadow:var(--shadow);color:var(--text)}.board-head{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 25px 18px;border-bottom:1px solid var(--line)}.board-title{margin:0;font-size:1.4rem;font-weight:750;letter-spacing:-.035em}.board-sub{margin:6px 0 0;color:var(--muted);font-size:.8rem}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:15px 24px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}.segmented{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:10px;background:#0b1220}.segmented button,.filter-button{padding:9px 14px;border:0;border-radius:7px;background:transparent;color:var(--muted);font:inherit;font-size:.8rem;font-weight:750;cursor:pointer;transition:.16s ease}.segmented button:hover,.filter-button:hover{color:var(--text);background:rgba(255,255,255,.05)}.segmented button.active{background:linear-gradient(110deg,#6c60de,#4b70c7);color:#fff;box-shadow:0 4px 16px rgba(108,96,222,.22)}.search{flex:1;min-width:190px}.search input,.select-input{width:100%;padding:11px 13px;border:1px solid #2b3a54;border-radius:9px;background:#0b1321;color:var(--text);font:inherit;font-size:.84rem;outline:none}.search input:focus,.select-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(66,217,245,.09)}.search input::placeholder{color:#71809b}.table-scroll{overflow-x:auto;overflow-y:visible}table{width:100%;border-collapse:collapse;text-align:left}thead{position:sticky;top:0;z-index:2;background:#141f32}th{padding:13px 20px;color:#7f91ae;font-family:"DM Mono",monospace;font-size:.65rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}td{padding:15px 20px;border-top:1px solid rgba(144,165,200,.10);font-size:.86rem}tbody tr{transition:background .13s;cursor:pointer}tbody tr:hover{background:rgba(66,217,245,.055)}tbody tr:nth-child(-n+3){background:rgba(255,201,107,.035)}tbody tr:nth-child(-n+3):hover{background:rgba(255,201,107,.09)}.rank{width:72px;color:#8292ad;font-family:"DM Mono",monospace}.rank.top{color:var(--gold);font-weight:700}.entity{display:flex;align-items:center;gap:11px;min-width:150px;font-weight:750}.mini-mark{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid #31415c;border-radius:9px;background:linear-gradient(140deg,rgba(66,217,245,.1),rgba(139,124,255,.12));color:var(--cyan);font-size:.86rem}.points{text-align:right;font-family:"DM Mono",monospace;font-size:.88rem;font-weight:600;white-space:nowrap}th.points{text-align:right}.secondary{color:var(--muted);font-size:.76rem}.empty{padding:48px 24px;text-align:center;color:var(--muted);line-height:1.7}.empty strong{display:block;margin-bottom:7px;color:var(--text);font-size:1rem}.board-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:14px 24px;border-top:1px solid var(--line);color:#8292ad;font-family:"DM Mono",monospace;font-size:.66rem}.error{color:#ff8d9b}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:42px 0 16px}.section-heading h2{margin:9px 0 0;font-size:1.35rem;letter-spacing:-.035em}.section-heading p{margin:6px 0 0;color:var(--muted);font-size:.82rem}.history-panel{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:rgba(15,24,39,.75)}.history-list{display:grid}.history-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:20px;padding:16px 20px;border-bottom:1px solid rgba(144,165,200,.09)}.history-row:last-child{border-bottom:0}.history-name{font-weight:750;font-size:.88rem}.history-date{display:block;margin-top:5px;color:var(--muted);font-size:.72rem}.history-meta{color:var(--muted);font-family:"DM Mono",monospace;font-size:.72rem;white-space:nowrap}.history-link{color:var(--cyan);font-size:.78rem;font-weight:750;text-decoration:none}.history-link:hover{text-decoration:underline;text-underline-offset:3px}.modal-backdrop{display:none;position:fixed;inset:0;z-index:10;align-items:center;justify-content:center;padding:20px;background:rgba(3,7,14,.78);backdrop-filter:blur(8px)}.modal-backdrop.open{display:flex}.modal{position:relative;width:min(740px,100%);max-height:86vh;overflow:auto;padding:28px;border:1px solid #344561;border-radius:18px;background:#111b2c;color:var(--text);box-shadow:0 30px 100px rgba(0,0,0,.5)}.modal-close{position:absolute;top:15px;right:15px;width:35px;height:35px;border:1px solid var(--line);border-radius:9px;background:#1a263a;color:var(--text);font-size:1.2rem;cursor:pointer}.modal h2{max-width:calc(100% - 42px);margin:0;font-size:1.8rem;letter-spacing:-.04em;overflow-wrap:anywhere}.modal-points{margin:8px 0 22px;color:var(--cyan);font-family:"DM Mono",monospace;font-size:.83rem}.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.detail-item{padding:13px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025)}.detail-item span{display:block;color:var(--muted);font-size:.7rem}.detail-item strong{display:block;margin-top:7px;font-family:"DM Mono",monospace;font-size:.95rem;overflow-wrap:anywhere}.profile-link{display:inline-flex;margin-top:20px;padding:11px 14px;border:1px solid rgba(66,217,245,.25);border-radius:9px;background:rgba(66,217,245,.08);color:var(--cyan);font-size:.8rem;font-weight:750;text-decoration:none}.modal-history{margin-top:24px}.modal-history h3{font-size:.9rem}.modal-history ul{margin:0;padding:0;list-style:none}.modal-history li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.77rem}.modal-history a{color:var(--cyan);text-decoration:none}.hidden{display:none!important}footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:28px;color:#7e8eaa;font-size:.73rem;line-height:1.7}footer a{color:#bdc9df;text-decoration-color:rgba(189,201,223,.4);text-underline-offset:3px}.credit{max-width:720px;text-align:right}
-@media(max-width:760px){.shell{width:calc(100% - 28px);padding-top:20px}.masthead{margin-bottom:40px}.hero{grid-template-columns:1fr;gap:22px}.hero-note{max-width:620px}.stats{gap:8px}.stat{padding:15px}.stat-value{font-size:1.35rem}.board-head{padding:20px 16px 15px}.controls{padding:13px 15px}th,td{padding:13px 12px}.board-foot{padding:13px 16px}.optional-col{display:none}.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.history-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}.history-meta{display:none}.credit{text-align:left}}
-@media(max-width:480px){.brand{font-size:.66rem;letter-spacing:.06em}.pill{font-size:.58rem;padding:7px 8px}.hero h1{font-size:2.85rem}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat-label{font-size:.65rem}.stat-value{font-size:1rem}.board-title{font-size:1.18rem}.segmented button{padding:9px 10px}.rank{width:42px}.entity{gap:7px;min-width:130px}.mini-mark{width:26px;height:26px;flex-basis:26px}.points{font-size:.76rem}th.points{min-width:85px}.history-row{padding:14px}.history-name{font-size:.8rem}.history-link{font-size:.72rem}.detail-grid{grid-template-columns:1fr 1fr}.modal{padding:23px 17px}}
- 
-.dashboard-grid{display:grid;grid-template-columns:1.05fr .95fr 1fr;gap:14px;margin:0 0 30px}
-.dashboard-card{min-width:0;padding:21px;border:1px solid rgba(91,126,159,.3);border-radius:16px;background:linear-gradient(145deg,rgba(20,39,59,.84),rgba(13,24,39,.9));box-shadow:0 16px 44px rgba(0,0,0,.16)}
-.dashboard-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.info-kicker{color:var(--cyan);font-family:"DM Mono",monospace;font-size:.62rem;letter-spacing:.14em}
-.dashboard-status{padding:5px 8px;border:1px solid rgba(72,214,231,.18);border-radius:999px;color:#9fcbd2;font-family:"DM Mono",monospace;font-size:.54rem;letter-spacing:.08em;white-space:nowrap}
-.dashboard-dot{width:7px;height:7px;border-radius:50%;background:#56d3bb;box-shadow:0 0 12px rgba(86,211,187,.5)}
-.dashboard-card h2{margin:17px 0 7px;font-size:1.12rem;letter-spacing:-.025em;overflow-wrap:anywhere}
-.dashboard-sub{min-height:38px;margin:0;color:var(--muted);font-size:.76rem;line-height:1.65}
-.progress-track{height:8px;margin:19px 0 10px;overflow:hidden;border:1px solid rgba(111,148,182,.17);border-radius:999px;background:#091320}
-.progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#48d6e7,#6383ff);transition:width .35s ease}
-.progress-caption{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-family:"DM Mono",monospace;font-size:.65rem}
-.progress-caption strong{color:var(--text);font-weight:600}
-.dashboard-link{display:inline-flex;margin-top:17px;color:var(--cyan);font-size:.74rem;font-weight:750;text-decoration:none}
-.dashboard-link:hover{text-decoration:underline;text-underline-offset:3px}
-.leader-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:13px 0;border-bottom:1px solid rgba(144,177,204,.11)}
-.leader-entry>span{grid-column:1/-1;color:var(--muted);font-size:.68rem}
-.leader-entry a{min-width:0;overflow:hidden;color:#edf6fc;font-size:.82rem;font-weight:750;text-decoration:none;text-overflow:ellipsis;white-space:nowrap}
-.leader-entry a:hover{color:var(--cyan)}
-.leader-entry strong{color:var(--cyan);font-family:"DM Mono",monospace;font-size:.75rem;white-space:nowrap}
-.pagination{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:13px 20px;border-top:1px solid var(--line);background:rgba(255,255,255,.012)}
-.pagination-summary,.page-indicator{color:var(--muted);font-family:"DM Mono",monospace;font-size:.67rem}
-.pagination-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
-.page-size-control{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.7rem}
-.page-size-control .select-input{width:auto;min-width:68px;padding:8px 10px;font-size:.72rem}
-.page-button{padding:8px 11px;border:1px solid rgba(111,148,182,.25);border-radius:8px;background:rgba(255,255,255,.025);color:var(--text);font:inherit;font-size:.72rem;font-weight:700;cursor:pointer}
-.page-button:hover:not(:disabled){border-color:rgba(72,214,231,.4);background:rgba(72,214,231,.06)}
-.page-button:disabled{opacity:.35;cursor:not-allowed}
-@media(max-width:980px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.leaders-card{grid-column:1/-1}}
-@media(max-width:760px){.dashboard-grid{grid-template-columns:1fr}.leaders-card{grid-column:auto}.dashboard-card{padding:18px}.pagination{align-items:flex-start}.pagination-actions{width:100%;justify-content:space-between}}
-@media(max-width:480px){.pagination-actions{gap:6px}.page-button{padding:8px}.page-indicator{font-size:.61rem}}
-
-.compare-profile-links{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 20px}.compare-profile-links .profile-link{margin-top:0}
-
-.history-detail-link{color:inherit;text-decoration:none;transition:color .15s ease}.history-detail-link:hover{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}.history-detail-link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:3px}
-
-/* Official community information — presentation only. */
-.official-community{margin:28px 0 34px}
-.official-community-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:14px}
-.official-community-heading h2{margin:8px 0 5px;color:#edf5fb;font-size:1.35rem;letter-spacing:-.04em}
-.official-community-heading p{max-width:690px;margin:0;color:#98adbf;font-size:.77rem;line-height:1.7}
-.official-community-cta{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 13px;border:1px solid rgba(112,220,229,.32);border-radius:9px;background:rgba(112,220,229,.07);color:#70dce5;font-size:.7rem;font-weight:800;text-decoration:none;white-space:nowrap}
-.official-community-cta:hover{border-color:rgba(112,220,229,.55);background:rgba(112,220,229,.12)}
-.official-community-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:12px}
-.official-community-summary,.official-community-links{min-width:0;padding:20px;border:1px solid rgba(91,126,159,.3);border-radius:15px;background:linear-gradient(145deg,rgba(17,33,52,.9),rgba(10,21,36,.9))}
-.official-community-kicker{color:#70dce5;font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.14em}
-.official-community-summary h3{margin:13px 0 7px;color:#f0f6fb;font-size:1.05rem;letter-spacing:-.03em}
-.official-community-summary>p{max-width:750px;margin:0;color:#9aafc1;font-size:.75rem;line-height:1.75}
-.official-community-format{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:17px}
-.official-community-format div{min-width:0;padding:10px 11px;border:1px solid rgba(142,170,196,.14);border-radius:9px;background:rgba(255,255,255,.025)}
-.official-community-format span{display:block;color:#94aabd;font-size:.63rem}
-.official-community-format strong{display:block;margin-top:5px;color:#eaf4f7;font-size:.72rem}
-.official-community-summary>p.official-community-source{margin-top:12px;color:#8299ad;font-size:.64rem}
-.official-community-links{display:flex;flex-direction:column;gap:8px}
-.official-community-links>.official-community-kicker{margin-bottom:3px}
-.official-community-links>a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid rgba(142,170,196,.16);border-radius:9px;background:rgba(255,255,255,.02);text-decoration:none;transition:border-color .16s ease,background .16s ease}
-.official-community-links>a:hover{border-color:rgba(112,220,229,.4);background:rgba(112,220,229,.045)}
-.official-community-links strong{display:block;color:#eaf3f7;font-size:.69rem}
-.official-community-links small{display:block;margin-top:4px;color:#94aabd;font-size:.62rem;line-height:1.5}
-.official-community-links b{color:#70dce5;font-size:.9rem;font-weight:500}
-.official-community-links>a.official-community-legacy{border-color:rgba(223,187,123,.24);background:rgba(223,187,123,.035)}
-.official-community-links>a.official-community-legacy b{color:#dfbb7b}
-@media(max-width:980px){.official-community-grid{grid-template-columns:1fr}.official-community-heading{align-items:flex-start;flex-direction:column}}
-@media(max-width:700px){.official-community-format{grid-template-columns:repeat(2,minmax(0,1fr))}.official-community-summary,.official-community-links{padding:16px}}
-
-</style>
-  <link href="css/design-system.css" rel="stylesheet">
-  <link href="css/design-refresh.css" rel="stylesheet">
-  <link href="css/v2-visual-system.css" rel="stylesheet">
-  <link href="css/dashboard-analytics.css" rel="stylesheet">
-  <link href="css/navigation-hubs.css" rel="stylesheet">
-  <link href="css/arena-design-system.css" rel="stylesheet">
-  <link href="css/site-footer.css" rel="stylesheet">
+  <meta name="theme-color" content="#0d0f13">
+  <meta name="description" content="All-time team and player rankings for the recurring UltraBullet Team Battles on Lichess, with season and monthly standings.">
+  <title>UltraBullet Team Battles — Rankings</title>
+  <link href="css/site.css" rel="stylesheet">
 </head>
-<body class="page-dashboard">
-  <main class="shell">
-    <nav class="masthead" aria-label="Main navigation">
-      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home">
-        <span class="brand-emblem"><span class="brand-logo-mark" aria-hidden="true">UB</span></span>
-        <span class="brand-copy"><strong>ULTRAbullet</strong><small>TEAM BATTLES</small></span>
-      </a>
-      <div class="mast-actions primary-nav">
-        <a class="nav-link active" href="./index.html" aria-current="page">Overview</a>
-        <a class="nav-link" href="./rankings.html">Rankings</a>
-        <a class="nav-link" href="./performance-index.html">Performance</a>
-        <a class="nav-link" href="./analytics.html">Analytics</a>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home"><span class="brand-mark" aria-hidden="true">UB</span>UltraBullet <small>Team Battles</small></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a class="nav-link active" href="./index.html" aria-current="page">Rankings</a>
         <a class="nav-link" href="./compare.html">Compare</a>
-        <a class="nav-link" href="./records.html">Records</a>
-        <a class="nav-link" href="#official-community">Community</a>
-        <a class="nav-link" href="./information.html">Guide</a>
-        <span class="pill status-pill" id="status-pill" role="status" aria-live="polite">LOADING DATA</span>
-      </div>
-    </nav>
-
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">THE COMPETITIVE ULTRABULLET COMMUNITY</span>
-        <h1>All battles.<br><em>One leaderboard.</em></h1>
-        <p class="lede">Track teams and players across the ULTRAbullet Team Battles. Check the rankings, compare results and browse past battles.</p>
-        <div class="hero-actions">
-          <a class="primary-action" href="./rankings.html">Explore rankings <span aria-hidden="true">↗</span></a>
-          <a class="secondary-action" href="./records.html">Browse records &amp; history</a>
-        </div>
-      </div>
-      <aside class="hero-note arena-panel" aria-label="About the leaderboard">
-        <div class="arena-visual" aria-hidden="true">
-          <span class="arena-ring ring-one"></span>
-          <span class="arena-ring ring-two"></span>
-          <span class="arena-core"></span>
-          <span class="arena-line line-one"></span>
-          <span class="arena-line line-two"></span>
-        </div>
-        <div class="arena-panel-content">
-          <div class="arena-panel-top"><span class="note-label">BATTLE ARCHIVE</span><span class="refresh-indicator"><i></i> UPDATED TWICE DAILY</span></div>
-          <strong>See the big picture.</strong>
-          <p>Points are added from each finished numbered battle. Open any team or player to see their results and battle history.</p>
-          <div class="arena-panel-foot"><span>TEAMS</span><span>PLAYERS</span><span>SEASONS</span></div>
-        </div>
-      </aside>
-    </section>
-
-    <section class="stats" aria-label="Leaderboard summary">
-      <div class="stat"><span class="stat-label">Battles indexed</span><strong class="stat-value" id="stat-battles">—</strong></div>
-      <div class="stat"><span class="stat-label">Teams ranked</span><strong class="stat-value" id="stat-teams">—</strong></div>
-      <div class="stat"><span class="stat-label">Players ranked</span><strong class="stat-value" id="stat-players">—</strong></div>
-    </section>
-
-    <section class="home-pathways" aria-labelledby="home-pathways-title">
-      <div class="home-pathways-heading">
-        <div><span class="eyebrow">EXPLORE THE COMPETITION</span><h2 id="home-pathways-title">Explore the website</h2></div>
-        <p>Start with the rankings, compare teams and players, or look back at past battles.</p>
-      </div>
-      <div class="home-pathways-grid">
-        <a class="home-pathway-card" href="./rankings.html">
-          <span class="pathway-kicker">01 / RESULTS</span>
-          <strong>Rankings</strong>
-          <span>See team and player rankings, choose a time period and check player contributions.</span>
-          <span class="pathway-cta">Explore rankings <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="home-pathway-card" href="./performance-index.html">
-          <span class="pathway-kicker">02 / PERFORMANCE INDEX</span>
-          <strong>Performance Index</strong>
-          <span>Compare results from battles with different numbers of teams or players.</span>
-          <span class="pathway-cta">Open the PI <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="home-pathway-card" href="./analytics.html">
-          <span class="pathway-kicker">03 / DEEPER ANALYSIS</span>
-          <strong>Analytics &amp; profiles</strong>
-          <span>See overall trends and how each team or player has done over time.</span>
-          <span class="pathway-cta">Explore analytics <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="home-pathway-card" href="./records.html">
-          <span class="pathway-kicker">04 / BATTLE HISTORY</span>
-          <strong>Records &amp; History</strong>
-          <span>Season winners, achievements and past battles.</span>
-          <span class="pathway-cta">Explore records <span aria-hidden="true">↗</span></span>
-        </a>
-      </div>
-    </section>
-
-    <section class="official-community" id="official-community" aria-labelledby="official-community-title">
-      <div class="official-community-heading">
-        <div>
-          <span class="eyebrow">OFFICIAL TEAM ON LICHESS</span>
-          <h2 id="official-community-title">The community behind the battles</h2>
-          <p>Join the regular UltraBullet team battles, visit the official team and find the links shared by the organisers.</p>
-        </div>
-        <a class="official-community-cta" href="https://lichess.org/team/official-ultrabullet-teambattles" target="_blank" rel="noopener noreferrer">Visit the official team ↗</a>
-      </div>
-      <div class="official-community-grid">
-        <article class="official-community-summary">
-          <span class="official-community-kicker">ABOUT THE SERIES</span>
-          <h3>Fast, friendly and open to all teams.</h3>
-          <p>All teams are welcome — from strong teams to casual groups and anyone who enjoys fast chess. These battles are a regular community event.</p>
-          <div class="official-community-format" aria-label="Details shown in recent regular tournament listings">
-            <div><span>Variant</span><strong>UltraBullet · ¼+0</strong></div>
-            <div><span>Format</span><strong>Rated Arena</strong></div>
-            <div><span>Duration</span><strong>90 minutes</strong></div>
-            <div><span>Per-team entry</span><strong>20 leaders</strong></div>
-          </div>
-          <p class="official-community-source">These details are based on recent regular battles. Special events may be different, so always check the Lichess tournament page.</p>
-        </article>
-        <aside class="official-community-links" aria-label="Official community links">
-          <span class="official-community-kicker">EXPLORE THE COMMUNITY</span>
-          <a href="https://lichess.org/team/official-ultrabullet-teambattles" target="_blank" rel="noopener noreferrer">
-            <span><strong>Official team on Lichess</strong><small>Team information and updates</small></span><b aria-hidden="true">↗</b>
-          </a>
-          <a href="https://lichess.org/team/official-ultrabullet-teambattles/tournaments" target="_blank" rel="noopener noreferrer">
-            <span><strong>Tournament archive</strong><small>Upcoming and completed battles</small></span><b aria-hidden="true">↗</b>
-          </a>
-          <a class="official-community-legacy" href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">
-            <span><strong>Currently linked website</strong><small>The original website by DarkOnCrack. Open the classic version.</small></span><b aria-hidden="true">↗</b>
-          </a>
-        </aside>
-      </div>
-    </section>
-
-    <section class="dashboard-grid" id="overview" aria-label="Competition overview">
-      <article class="dashboard-card season-card">
-        <div class="dashboard-card-head"><span class="info-kicker">CURRENT SEASON</span><span class="dashboard-status" id="season-status">LOADING</span></div>
-        <h2 id="season-title">Loading season…</h2>
-        <p class="dashboard-sub" id="season-detail">Loading this season's results.</p>
-        <div class="progress-track" id="season-progress" role="progressbar" aria-label="Current season progress" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><span id="season-progress-bar"></span></div>
-        <div class="progress-caption"><strong id="season-progress-text">—</strong><span id="season-progress-percent">—</span></div>
-        <a class="dashboard-link" href="#leaderboard">View rankings ↓</a>
-      </article>
-      <article class="dashboard-card latest-card">
-        <div class="dashboard-card-head"><span class="info-kicker">LATEST INDEXED BATTLE</span><span class="dashboard-dot" aria-hidden="true"></span></div>
-        <h2 id="latest-battle-title">Loading latest battle…</h2>
-        <p class="dashboard-sub" id="latest-battle-detail">Checking the tournament archive.</p>
-        <a class="dashboard-link" id="latest-battle-link" href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Open on Lichess ↗</a>
-      </article>
-      <article class="dashboard-card leaders-card">
-        <div class="dashboard-card-head"><span class="info-kicker">ALL-TIME LEADERS</span><span class="dashboard-status">CUMULATIVE</span></div>
-        <div class="leader-entry"><span>Leading team</span><a id="leader-team-link" href="#leaderboard" target="_blank" rel="noopener noreferrer">—</a><strong id="leader-team-points">—</strong></div>
-        <div class="leader-entry"><span>Leading player</span><a id="leader-player-link" href="#leaderboard" target="_blank" rel="noopener noreferrer">—</a><strong id="leader-player-points">—</strong></div>
-        <a class="dashboard-link" href="#leaderboard">Explore full leaderboard ↓</a>
-      </article>
-    </section>
-
-    <section class="global-analytics" id="analytics" aria-labelledby="global-analytics-title">
-      <div class="section-heading global-analytics-heading">
-        <div>
-          <span class="eyebrow">GLOBAL ANALYTICS</span>
-          <h2 id="global-analytics-title">The battles, in numbers</h2>
-          <p>See battle activity, player and team trends, and all-time results from numbered battles.</p>
-        </div>
-        <span class="pill" id="global-analytics-updated">LOADING ANALYTICS</span>
-      </div>
-
-      <div class="global-analytics-kpis" aria-label="Global participation statistics">
-        <article class="global-analytics-stat">
-          <span>Average participants per battle</span>
-          <strong id="global-avg-participants">—</strong>
-          <small>Based on battles where Lichess shows the number of entrants</small>
-        </article>
-        <article class="global-analytics-stat">
-          <span>Highest recorded participation</span>
-          <strong id="global-peak-participants">—</strong>
-          <small id="global-peak-detail">Loading turnout record…</small>
-        </article>
-        <article class="global-analytics-stat">
-          <span>Active players · <span id="global-month-label">latest month</span></span>
-          <strong id="global-latest-active-players">—</strong>
-          <small>Different players with a result this month</small>
-        </article>
-        <article class="global-analytics-stat">
-          <span>Active teams · latest month</span>
-          <strong id="global-latest-active-teams">—</strong>
-          <small>Different teams with a result this month</small>
-        </article>
-      </div>
-
-      <div class="global-analytics-grid">
-        <article class="global-analytics-panel global-analytics-panel--wide">
-          <div class="global-analytics-panel-head">
-            <div><span class="global-analytics-kicker">MONTHLY ACTIVITY</span><h3>Numbered battles per month</h3><p>Numbered battles grouped by month using UTC time.</p></div>
-            <span class="global-analytics-panel-note">LATEST 12 MONTHS</span>
-          </div>
-          <div class="global-analytics-chart" id="global-battles-chart"><div class="global-analytics-empty">Preparing monthly battle data…</div></div>
-        </article>
-        <article class="global-analytics-panel">
-          <div class="global-analytics-panel-head">
-            <div><span class="global-analytics-kicker">PLAYER PARTICIPATION</span><h3>Active players by month</h3><p>Players with at least one recorded result.</p></div>
-            <span class="global-analytics-panel-note">LATEST 12 MONTHS</span>
-          </div>
-          <div class="global-analytics-chart" id="global-players-chart"><div class="global-analytics-empty">Preparing player activity…</div></div>
-        </article>
-        <article class="global-analytics-panel">
-          <div class="global-analytics-panel-head">
-            <div><span class="global-analytics-kicker">TEAM PARTICIPATION</span><h3>Active teams by month</h3><p>Teams with at least one recorded result.</p></div>
-            <span class="global-analytics-panel-note">LATEST 12 MONTHS</span>
-          </div>
-          <div class="global-analytics-chart" id="global-teams-chart"><div class="global-analytics-empty">Preparing team activity…</div></div>
-        </article>
-        <article class="global-analytics-panel global-analytics-panel--wide">
-          <div class="global-analytics-panel-head">
-            <div><span class="global-analytics-kicker">LONG-TERM COMPETITION</span><h3>Season activity</h3><p>Number of recorded battles in each 50-battle season. The current season may not be complete.</p></div>
-            <span class="global-analytics-panel-note">50 BATTLE BLOCKS</span>
-          </div>
-          <div class="global-analytics-chart" id="global-seasons-chart"><div class="global-analytics-empty">Preparing seasonal activity…</div></div>
-        </article>
-      </div>
-
-      <div class="global-analytics-bottom">
-        <article class="global-analytics-panel">
-          <div class="global-analytics-panel-head">
-            <div><span class="global-analytics-kicker">ALL-TIME RANKING</span><h3>Leading teams</h3><p>Teams with the most points in the archive.</p></div>
-            <span class="global-analytics-panel-note">TOP 5</span>
-          </div>
-          <div class="global-leader-list" id="global-top-teams"><div class="global-analytics-empty">Loading team leaders…</div></div>
-        </article>
-        <article class="global-analytics-panel">
-          <div class="global-analytics-panel-head">
-            <div><span class="global-analytics-kicker">ALL-TIME RANKING</span><h3>Leading players</h3><p>Players with the most points in the archive.</p></div>
-            <span class="global-analytics-panel-note">TOP 5</span>
-          </div>
-          <div class="global-leader-list" id="global-top-players"><div class="global-analytics-empty">Loading player leaders…</div></div>
-        </article>
-        <article class="global-analytics-panel">
-          <div class="global-analytics-panel-head">
-            <div><span class="global-analytics-kicker">PERFORMANCE INDEX</span><h3>Top teams · Performance Index</h3><p>Top team Performance Index scores. These are separate from total points.</p></div>
-            <a class="global-analytics-panel-note" href="./performance-index.html">FULL RANKING ↗</a>
-          </div>
-          <div class="global-leader-list" id="global-pi-teams"><div class="global-analytics-empty">Loading team Performance Index leaders…</div></div>
-        </article>
-        <article class="global-analytics-panel">
-          <div class="global-analytics-panel-head">
-            <div><span class="global-analytics-kicker">PERFORMANCE INDEX</span><h3>Top players · Performance Index</h3><p>Top player Performance Index scores. These are separate from total points.</p></div>
-            <a class="global-analytics-panel-note" href="./performance-index.html">FULL RANKING ↗</a>
-          </div>
-          <div class="global-leader-list" id="global-pi-players"><div class="global-analytics-empty">Loading player Performance Index leaders…</div></div>
-        </article>
-        <article class="global-analytics-panel global-analytics-panel--wide">
-          <div class="global-analytics-panel-head">
-            <div><span class="global-analytics-kicker">ALL-TIME RECORDS</span><h3>Notable achievements</h3><p>Current top results for selected player and team records.</p></div>
-          </div>
-          <div class="global-record-list" id="global-records"><div class="global-analytics-empty">Loading career records…</div></div>
-        </article>
-      </div>
-      <p class="global-analytics-method" id="global-analytics-method">These stats use the latest battle archive. Monthly active counts include each player or team once. Participant totals use the number of entrants shown on Lichess.</p>
-    </section>
-
-<section class="compare-section" id="compare" aria-labelledby="compare-title">
-  <div class="section-heading compare-heading">
-    <div><span class="eyebrow">HEAD-TO-HEAD</span><h2 id="compare-title">Compare teams and players</h2><p>Compare two players or teams for the selected time period.</p></div>
-    <span class="pill" id="compare-period-label">ALL-TIME</span>
-  </div>
-  <div class="compare-pickers">
-    <div class="compare-picker">
-      <label class="compare-label" for="compare-search-a"><span class="compare-letter letter-a">A</span> Team or player A</label>
-      <input id="compare-search-a" class="compare-input" type="search" autocomplete="off" placeholder="Search a team or player…" aria-label="Search for team or player A">
-      <div class="compare-suggestions" id="compare-suggestions-a" role="listbox" aria-label="Competitor A search results"><p>Search for a competitor to compare.</p></div>
-      <div class="compare-picked" id="compare-picked-a"><span class="compare-empty-mark">A</span><span>Leading team or player</span></div>
+        <a class="nav-link" href="./history.html">History</a>
+        <a class="nav-link" href="./information.html">About</a>
+      </nav>
     </div>
-    <div class="compare-picker">
-      <label class="compare-label" for="compare-search-b"><span class="compare-letter letter-b">B</span> Team or player B</label>
-      <input id="compare-search-b" class="compare-input" type="search" autocomplete="off" placeholder="Search a team or player…" aria-label="Search for team or player B">
-      <div class="compare-suggestions" id="compare-suggestions-b" role="listbox" aria-label="Competitor B search results"><p>Search for a competitor to compare.</p></div>
-      <div class="compare-picked" id="compare-picked-b"><span class="compare-empty-mark">B</span><span>Second competitor</span></div>
+  </header>
+  <main class="wrap" id="main">
+    <!-- Compact status: everything else lives one click away -->
+    <div class="status" id="status" aria-label="Competition status">
+      <div>
+        <div class="status-label">Current season</div>
+        <div class="status-value" id="st-season">–</div>
+        <div class="progress" aria-hidden="true"><span id="st-season-bar" style="width:0"></span></div>
+      </div>
+      <div>
+        <div class="status-label">Latest battle</div>
+        <div class="status-value" id="st-latest">–</div>
+        <div class="status-sub" id="st-latest-sub"></div>
+      </div>
+      <div>
+        <div class="status-label">Archive</div>
+        <div class="status-value" id="st-archive">–</div>
+        <div class="status-sub" id="st-archive-sub"></div>
+      </div>
     </div>
-  </div>
-  <div class="compare-results" id="compare-results" aria-live="polite"><div class="compare-empty">Choose two players or teams to compare their stats.</div></div>
-</section>
 
-    <section class="board" id="leaderboard" aria-label="Leaderboard">
-      <div class="board-head">
-        <div>
-          <h2 class="board-title" id="board-title">Team standings</h2>
-          <p class="board-sub" id="board-sub">All-time points across matching battles</p>
-        </div>
-        <span class="pill" id="result-count">Loading</span>
+    <div class="page-head" id="leaderboard">
+      <div>
+        <h1 id="board-title">All-time ranking</h1>
+        <p class="lede" id="board-lede">Cumulative points from every numbered ULTRAbullet Team Battle on Lichess.</p>
       </div>
-      <div class="controls">
-        <div class="segmented" role="group" aria-label="Leaderboard type">
-          <button id="teams-btn" class="active" type="button" aria-pressed="true">Teams</button>
-          <button id="players-btn" type="button" aria-pressed="false">Players</button>
-        </div>
-        <select id="period-type" class="select-input" aria-label="Ranking period" style="width:auto;min-width:145px">
-          <option value="all">All-time</option>
-          <option value="month">Monthly</option>
-          <option value="season">Seasonal · 50 battles</option>
-        </select>
-        <select id="period-select" class="select-input hidden" aria-label="Select month or season" style="width:auto;min-width:190px"></select>
-        <label class="search"><input id="search" type="search" autocomplete="off" placeholder="Search teams or players…" aria-label="Search leaderboard"></label>
-        <select id="min-battles-select" class="select-input" aria-label="Minimum battles" style="width:auto;min-width:145px">
-          <option value="0">Any activity</option><option value="5">5+ battles</option><option value="25">25+ battles</option><option value="50">50+ battles</option><option value="100">100+ battles</option>
-        </select>
-        <select id="sort-select" class="select-input" aria-label="Sort leaderboard" style="width:auto;min-width:155px">
-          <option value="rank">Sort: Rank</option><option value="points">Sort: Points</option><option value="avg_points">Sort: Average points</option><option value="battles">Sort: Battles</option><option value="podiums">Sort: Top-three finishes</option><option value="first_places">Sort: First places</option><option value="best_finish">Sort: Best finish</option><option value="last_played">Sort: Recent activity</option>
-        </select>
-        <button id="export-btn" class="filter-button" type="button">Export CSV ↗</button>
+      <p class="meta" id="updated" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="controls" role="group" aria-label="Ranking options">
+      <div class="seg" role="group" aria-label="Show">
+        <button type="button" data-entity="team" aria-pressed="true">Teams</button>
+        <button type="button" data-entity="player" aria-pressed="false">Players</button>
       </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col" class="optional-col">Battles</th><th scope="col" class="points">Points</th><th scope="col" class="optional-col points">Avg / Battle</th></tr>
-          </thead>
-          <tbody id="leaderboard-body">
-            <tr><td colspan="5"><div class="empty"><strong>Loading standings…</strong>Loading the latest results.</div></td></tr>
-          </tbody>
+      <div class="seg" role="group" aria-label="Ranked by">
+        <button type="button" data-metric="points" aria-pressed="true">Points</button>
+        <button type="button" data-metric="pi" aria-pressed="false" title="Performance Index">PI</button>
+        <button type="button" data-metric="contrib" aria-pressed="false" title="Player contributions to their teams">Contributions</button>
+      </div>
+      <label class="sr-only" for="period">Period</label>
+      <select class="field" id="period"><option value="all">All-time</option></select>
+      <label class="search">
+        <span class="sr-only">Search</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="field" id="search" type="search" placeholder="Find a team…" autocomplete="off">
+      </label>
+      <label class="sr-only" for="min-battles">Minimum battles</label>
+      <select class="field" id="min-battles">
+        <option value="0">Any activity</option>
+        <option value="10">10+ battles</option>
+        <option value="50">50+ battles</option>
+        <option value="100">100+ battles</option>
+      </select>
+    </div>
+
+    <div class="podium" id="podium" hidden></div>
+
+    <div class="board">
+      <div class="board-scroll">
+        <table class="rank" id="board">
+          <thead id="board-head"></thead>
+          <tbody id="board-body"><tr><td class="loading" colspan="8">Loading ranking…</td></tr></tbody>
         </table>
       </div>
-      <div class="pagination hidden" id="leaderboard-pagination" aria-label="Leaderboard pages">
-        <span class="pagination-summary" id="page-summary">Showing 0 entries</span>
-        <div class="pagination-actions">
-          <label class="page-size-control">Rows <select id="page-size" class="select-input" aria-label="Rows per page"><option value="25">25</option><option value="50" selected>50</option><option value="100">100</option></select></label>
-          <button class="page-button" id="page-prev" type="button" disabled>← Previous</button>
-          <span class="page-indicator" id="page-indicator">Page 1 of 1</span>
-          <button class="page-button" id="page-next" type="button" disabled>Next →</button>
+      <div class="board-foot">
+        <span id="board-count">–</span>
+        <div class="pager">
+          <button class="btn" id="csv" type="button" title="Download the current list as CSV">CSV</button>
+          <button class="btn" id="prev" type="button">← Prev</button>
+          <span id="page-info" class="num">1 / 1</span>
+          <button class="btn" id="next" type="button">Next →</button>
         </div>
       </div>
-      <div class="board-foot"><span id="updated-label">Waiting for data</span><span id="filter-label">Finished UltraBullet team battles</span></div>
-    </section>
+    </div>
+    <p class="note" id="board-note">Only numbered regular ULTRAbullet Team Battles count; special and unnumbered events are excluded. <a href="./information.html#points">How points work</a> · <a href="./performance-index.html">How the PI works</a></p>
 
-    <section class="section-heading" id="battle-history"><div><span class="eyebrow">The archive</span><h2>Battle history</h2><p>Browse finished numbered battles included in the points tables.</p></div><span class="pill" id="history-count">LOADING ARCHIVE</span></section>
-    <section class="history-panel" aria-label="Battle history"><div class="controls"><label class="search"><input id="history-search" type="search" autocomplete="off" placeholder="Find a battle by name…" aria-label="Search battle history"></label><select id="history-period-filter" class="select-input" aria-label="Filter battle history by month or season" style="width:auto;min-width:190px"><option value="all">All battles</option></select></div><div id="history-list" class="history-list"><div class="empty"><strong>Loading battle history…</strong>Fetching tournament archive.</div></div><div class="board-foot"><span id="history-status">Archive from the latest successful update</span><button id="history-more" class="filter-button hidden" type="button">Show more battles ↓</button></div></section>
-
-    <footer>
-      <span>Results for <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess</a> UltraBullet battles.</span>
-      <span>The results script is based on a project by <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">DarkOnCrack</a> and is used with permission.</span>
-    </footer>
-  </main>
-
-  <div class="modal-backdrop" id="modal-backdrop" role="presentation">
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" id="modal-close" type="button" aria-label="Close details">×</button>
-      <h2 id="modal-title">Competitor</h2>
-      <p class="modal-points" id="modal-points"></p>
-      <div class="detail-grid" id="modal-stats"></div>
-      <a class="profile-link" id="modal-link" href="#" target="_blank" rel="noopener noreferrer">Open on Lichess ↗</a>
-      <a class="profile-link full-profile-link" id="modal-profile-link" href="#" rel="noopener noreferrer">Open full profile ↗</a>
-      <div class="modal-form">
-        <div class="modal-section-heading"><h3>Recent form</h3><span id="modal-form-count">LAST 10 BATTLES</span></div>
-        <div class="form-chart" id="modal-form-chart"><span class="form-chart-empty">Battle history will appear here.</span></div>
+    <section aria-labelledby="more-title">
+      <div class="section-head"><h2 id="more-title">Go further</h2></div>
+      <div class="tiles">
+        <a class="tile" href="./compare.html"><h3>Head-to-head</h3><p>Put two teams or players side by side, including shared battles.</p></a>
+        <a class="tile" href="./history.html"><h3>History &amp; records</h3><p>Season champions, all-time records and every past battle.</p></a>
+        <a class="tile" href="./information.html#join"><h3>Join the battles</h3><p>Format, schedule, the official Lichess team and how scoring works.</p></a>
       </div>
-      <div class="modal-history"><h3>Recent battle history</h3><ul id="modal-history-list"></ul></div>
     </section>
-  </div>
-
-  <script src="js/dashboard-analytics.js"></script>
-  <script>
-(()=>{"use strict";
-const state={view:"teams",teams:[],players:[],playersLoaded:false,playersLoading:false,playersLoadPromise:null,playersLoadError:"",meta:{},history:[],dashboardOverview:null,query:"",historyQuery:"",historyPeriodFilter:"all",showAllHistory:false,page:1,pageSize:50,compareA:"",compareB:"",compareQueryA:"",compareQueryB:"",periodsIndex:null,periodData:null,periodType:"all",periodKey:"",periodCache:{},periodRequest:0,periodLoading:false,periodError:"",profileCache:{},profileRequest:0};
-const $=id=>document.getElementById(id);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num=v=>Number(v||0).toLocaleString();
-const date=v=>{if(!v)return"Not available";const d=new Date(v);return Number.isNaN(d.getTime())?String(v):d.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});};
-const rows=()=>state.periodData?(state.periodData[state.view]||[]):(state.view==="teams"?state.teams:state.players);
-const name=r=>state.view==="teams"?r.team_name:r.username;
-const entityId=r=>state.view==="teams"?(r.team_id||r.profile_key||""):(r.username||r.profile_key||"");
-const link=r=>{const id=entityId(r);return id?(state.view==="teams"?"https://lichess.org/team/":"https://lichess.org/@/")+encodeURIComponent(id):"";};
-const profileUrl=r=>{const isTeam=Boolean(r&&(r.team_id||(r.team_name&&!r.username)));const id=isTeam?(r.team_id||r.profile_key):(r&& (r.username||r.profile_key));return id?"./profile.html?type="+(isTeam?"team":"player")+"&id="+encodeURIComponent(id):"#";};
-const stats=[["tournaments_played","Battles played",num],["best_tournament","Best battle",v=>String(v)],["best_tournament_score","Best battle score",num],["best_finish","Best finish",v=>"#"+num(v)],["worst_finish","Lowest finish",v=>"#"+num(v)],["avg_finish","Average finish",v=>"#"+v],["avg_points","Average points",num],["highest_points","Highest battle score",num],["podiums","Podium finishes",num],["first_places","First places",num],["top3_rate","Podium rate",v=>(Number(v)*100).toFixed(1)+"%"],["longest_podium_streak","Longest podium streak",num],["active_since","First recorded battle",date],["last_played","Last played",date]];
-const competitorKey=r=>String(entityId(r)||"");
-function renderCompareSuggestions(side){
-  const suffix=side.toLowerCase();
-  const query=(side==="A"?state.compareQueryA:state.compareQueryB).trim().toLocaleLowerCase();
-  const target=$("compare-suggestions-"+suffix);
-  if(!query||query.length<2){
-    target.innerHTML='<p>Type at least two characters to search '+(state.view==="teams"?"teams":"players")+'.</p>';
-    return;
-  }
-  const matches=rows().filter(r=>String(name(r)||"").toLocaleLowerCase().includes(query)).slice(0,7);
-  if(!matches.length){target.innerHTML='<p>No matching competitors found.</p>';return;}
-  target.innerHTML=matches.map(r=>'<button type="button" class="compare-option" role="option" aria-selected="false" data-compare-side="'+suffix+'" data-compare-key="'+esc(competitorKey(r))+'"><span>'+esc(name(r))+'</span><small>'+num(r.points)+' pts · #'+num(r.rank)+'</small></button>').join("");
-}
-function renderCompare(){
-  const period=$("compare-period-label");
-  if(!period)return;
-  period.textContent=state.periodData?state.periodData.label.toUpperCase():state.periodType==="all"?"ALL-TIME":state.periodType==="month"?"MONTHLY":"SEASONAL";
-  if(state.periodLoading){$("compare-results").innerHTML='<div class="compare-empty">Loading the selected ranking period…</div>';return;}
-  if(state.view==="players"&&state.periodType==="all"&&state.playersLoading){$("compare-results").innerHTML='<div class="compare-empty">Loading the player leaderboard…</div>';return;}
-  if(state.view==="players"&&state.periodType==="all"&&state.playersLoadError){$("compare-results").innerHTML='<div class="compare-empty">'+esc(state.playersLoadError)+'</div>';return;}
-  const available=rows();
-  const previousA=state.compareA,previousB=state.compareB;
-  if(!available.some(r=>competitorKey(r)===state.compareA))state.compareA=available[0]?competitorKey(available[0]):"";
-  if(!available.some(r=>competitorKey(r)===state.compareB)||state.compareB===state.compareA){
-    const alternative=available.find(r=>competitorKey(r)!==state.compareA);
-    state.compareB=alternative?competitorKey(alternative):"";
-  }
-  const first=available.find(r=>competitorKey(r)===state.compareA);
-  const second=available.find(r=>competitorKey(r)===state.compareB);
-  if(previousA!==state.compareA&&first)$("compare-search-a").value=name(first);
-  if(previousB!==state.compareB&&second)$("compare-search-b").value=name(second);
-  renderCompareSuggestions("A");
-  renderCompareSuggestions("B");
-  function picked(side,row){
-    const letter=side;
-    const id=side.toLowerCase();
-    $("compare-picked-"+id).innerHTML=row
-      ?'<span class="compare-picked-mark '+(side==="A"?"letter-a":"letter-b")+'">'+letter+'</span><span class="compare-picked-copy"><strong>'+esc(name(row))+'</strong><small>Rank #'+num(row.rank)+' · '+num(row.points)+' points</small></span>'
-      :'<span class="compare-empty-mark">'+letter+'</span><span>No competitor selected</span>';
-  }
-  picked("A",first);
-  picked("B",second);
-  if(!first||!second){
-    $("compare-results").innerHTML='<div class="compare-empty">At least two competitors need to be available in this ranking period.</div>';
-    return;
-  }
-  const firstPoints=Number(first.points)||0;
-  const secondPoints=Number(second.points)||0;
-  const delta=Math.abs(firstPoints-secondPoints);
-  const leader=firstPoints===secondPoints
-    ?"Both competitors are level on points"
-    :(firstPoints>secondPoints?name(first):name(second))+" leads by "+num(delta)+" points";
-  const metrics=[
-    {label:"Total points",key:"points",format:num},
-    {label:"Average points / battle",key:"avg_points",format:v=>v==null?"—":Number(v).toLocaleString(undefined,{maximumFractionDigits:1})},
-    {label:"Battles played",key:"tournaments_played",format:v=>v==null?"—":num(v)},
-    {label:"Podium finishes",key:"podiums",format:v=>v==null?"—":num(v)},
-    {label:"First places",key:"first_places",format:v=>v==null?"—":num(v)},
-    {label:"Best finish",key:"best_finish",lower:true,format:v=>v==null?"—":"#"+num(v)}
-  ];
-  const metricHtml=metrics.map(metric=>{
-    const a=Number(first[metric.key]);
-    const b=Number(second[metric.key]);
-    const validA=Number.isFinite(a);
-    const validB=Number.isFinite(b);
-    const max=Math.max(validA?a:0,validB?b:0);
-    const positives=[a,b].filter(v=>Number.isFinite(v)&&v>0);
-    const minPositive=positives.length?Math.min(...positives):0;
-    const width=value=>{
-      if(!Number.isFinite(value)||value<=0||max===0)return 0;
-      const scaled=metric.lower&&minPositive>0?minPositive/value*100:value/max*100;
-      return Math.max(3,Math.min(100,scaled));
-    };
-    return '<div class="compare-metric"><div class="compare-metric-head"><strong>'+metric.label+'</strong><span><b>'+esc(metric.format(first[metric.key]))+'</b><i>vs</i><b>'+esc(metric.format(second[metric.key]))+'</b></span></div><div class="compare-bar-stack"><div class="compare-bar-line"><span class="compare-bar-tag">A</span><div class="compare-track"><i class="compare-fill fill-a" style="width:'+width(a)+'%"></i></div></div><div class="compare-bar-line"><span class="compare-bar-tag">B</span><div class="compare-track"><i class="compare-fill fill-b" style="width:'+width(b)+'%"></i></div></div></div></div>';
-  }).join("");
-  $("compare-results").innerHTML='<div class="compare-summary"><span class="compare-summary-label">HEAD-TO-HEAD RESULT</span><strong>'+esc(leader)+'</strong><span>'+esc(name(first))+' vs '+esc(name(second))+'</span></div><div class="compare-profile-links"><a class="profile-link" href="'+esc(profileUrl(first))+'">Open '+esc(name(first))+' profile ↗</a><a class="profile-link" href="'+esc(profileUrl(second))+'">Open '+esc(name(second))+' profile ↗</a></div><div class="compare-metrics">'+metricHtml+'</div><p class="compare-footnote">Bars are scaled within each statistic. For best finish, a lower number is better.</p>';
-}
-function render(){
-  renderCompare();
-  const teams=state.view==="teams";
-  $("teams-btn").classList.toggle("active",teams);$("players-btn").classList.toggle("active",!teams);
-  $("teams-btn").setAttribute("aria-pressed",String(teams));$("players-btn").setAttribute("aria-pressed",String(!teams));
-  $("board-title").textContent=teams?"Team standings":"Player standings";
-  if(state.periodData)$("board-sub").textContent=state.periodData.label+" · "+num(state.periodData.battle_count)+" battles · "+(teams?"team points":"individual points");
-  else if(state.periodType==="all")$("board-sub").textContent=teams?"All-time points across matching battles":"All-time individual points across matching battles";
-  else if(state.periodLoading)$("board-sub").textContent="Loading selected ranking period…";
-  else if(state.periodError)$("board-sub").textContent=state.periodError;
-  else $("board-sub").textContent="Select a period to view its ranking";
-  $("search").placeholder=teams?"Search teams…":"Search players…";
-  const body=$("leaderboard-body");
-  const pagination=$("leaderboard-pagination");
-  pagination.classList.add("hidden");
-  if(state.view==="players"&&state.periodType==="all"&&state.playersLoading){$("result-count").textContent="Loading";body.innerHTML='<tr><td colspan="5"><div class="empty"><strong>Loading player standings…</strong>The full player dataset is being fetched because you opened the player rankings.</div></td></tr>';return;}
-  if(state.view==="players"&&state.periodType==="all"&&state.playersLoadError){$("result-count").textContent="Unavailable";body.innerHTML='<tr><td colspan="5"><div class="empty"><strong>Player standings unavailable</strong>'+esc(state.playersLoadError)+'</div></td></tr>';return;}
-  if(state.periodLoading){$("result-count").textContent="Loading";body.innerHTML='<tr><td colspan="5"><div class="empty"><strong>Loading period ranking…</strong>Fetching the selected month or season.</div></td></tr>';return;}
-  if(state.periodError){$("result-count").textContent="Unavailable";body.innerHTML='<tr><td colspan="5"><div class="empty"><strong>Period ranking unavailable</strong>'+esc(state.periodError)+'</div></td></tr>';return;}
-  const q=state.query.trim().toLocaleLowerCase();
-  const minimumBattles=Number($("min-battles-select").value)||0;
-  let list=rows().filter(r=>String(name(r)||"").toLocaleLowerCase().includes(q)&&(Number(r.tournaments_played)||0)>=minimumBattles);
-  const sort=$("sort-select").value;
-  if(sort==="points")list=[...list].sort((a,b)=>(Number(b.points)||0)-(Number(a.points)||0));
-  if(sort==="avg_points")list=[...list].sort((a,b)=>(Number(b.avg_points)||0)-(Number(a.avg_points)||0));
-  if(sort==="battles")list=[...list].sort((a,b)=>(Number(b.tournaments_played)||0)-(Number(a.tournaments_played)||0));
-  if(sort==="podiums")list=[...list].sort((a,b)=>(Number(b.podiums)||0)-(Number(a.podiums)||0));
-  if(sort==="first_places")list=[...list].sort((a,b)=>(Number(b.first_places)||0)-(Number(a.first_places)||0));
-  if(sort==="best_finish")list=[...list].sort((a,b)=>(Number(a.best_finish)||Infinity)-(Number(b.best_finish)||Infinity));
-  if(sort==="last_played")list=[...list].sort((a,b)=>(Number(b.last_played)||0)-(Number(a.last_played)||0));
-  if(!list.length){
-    $("result-count").textContent="0 shown";
-    $("page-summary").textContent="Showing 0 entries";
-    body.innerHTML='<tr><td colspan="5"><div class="empty"><strong>'+(rows().length?"No matches found":"No ranking data available")+'</strong>'+(rows().length?"Try another search term.":"No competitor has recorded results in this period.")+'</div></td></tr>';
-    return;
-  }
-  const pageCount=Math.max(1,Math.ceil(list.length/state.pageSize));
-  state.page=Math.min(Math.max(1,state.page),pageCount);
-  const start=(state.page-1)*state.pageSize;
-  const end=Math.min(start+state.pageSize,list.length);
-  const visibleList=list.slice(start,end);
-  $("result-count").textContent=(start+1).toLocaleString()+"–"+end.toLocaleString()+" of "+list.length.toLocaleString();
-  $("page-summary").textContent="Showing "+(start+1).toLocaleString()+"–"+end.toLocaleString()+" of "+list.length.toLocaleString()+" entries";
-  $("page-indicator").textContent="Page "+state.page+" of "+pageCount;
-  $("page-prev").disabled=state.page<=1;
-  $("page-next").disabled=state.page>=pageCount;
-  $("page-size").value=String(state.pageSize);
-  pagination.classList.remove("hidden");
-  body.innerHTML=visibleList.map((r,i)=>{const absoluteIndex=start+i;const rank=sort==="rank"?Number(r.rank||absoluteIndex+1):absoluteIndex+1;const n=name(r)||"Unknown";return '<tr tabindex="0" role="button" aria-label="Show details for '+esc(n)+'" data-index="'+i+'"><td class="rank '+(rank<=3?"top":"")+'">'+String(rank).padStart(2,"0")+'</td><td><div class="entity"><span class="mini-mark" aria-hidden="true">'+esc(String(n||"?").trim().slice(0,1).toUpperCase())+'</span><span>'+esc(n)+'</span></div></td><td class="optional-col secondary">'+(r.tournaments_played==null?"—":num(r.tournaments_played))+'</td><td class="points">'+num(r.points)+'</td><td class="optional-col points">'+(r.avg_points==null?"—":num(r.avg_points))+'</td></tr>';}).join("");
-  Array.from(body.querySelectorAll("tr[data-index]")).forEach(tr=>{const open=()=>details(visibleList[Number(tr.dataset.index)]);tr.addEventListener("click",open);tr.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});
-}
-function renderProfileHistory(history){
-  const recent=history.slice(0,10).reverse();
-  const maxScore=Math.max(1,...recent.map(b=>Number(b.score)||0));
-  $("modal-form-count").textContent=recent.length?recent.length+" RECENT BATTLES":"NO RECENT DATA";
-  $("modal-form-chart").innerHTML=recent.length?recent.map(b=>{
-    const score=Number(b.score)||0;
-    const height=Math.max(5,Math.round(score/maxScore*100));
-    const match=String(b.name||"").match(/(\d+)(?:st|nd|rd|th)\b/i);
-    const label=match?"#"+match[1]:date(b.startsAt);
-    return '<div class="form-column"><div class="form-bar-wrap" title="'+esc((b.name||"Battle")+" · "+num(score)+" points")+'"><i style="height:'+height+'%"></i></div><span>'+esc(label)+'</span></div>';
-  }).join(""):'<span class="form-chart-empty">No battle history is available for this competitor.</span>';
-  $("modal-history-list").innerHTML=history.length?history.slice(0,12).map(b=>'<li><span>'+esc(b.name||"UltraBullet battle")+'<br><small>'+esc(date(b.startsAt))+'</small></span><strong>'+esc(num(b.score))+' pts</strong></li>').join(""):'<li>No detailed battle records are available for this competitor.</li>';
-}
-async function profileHistory(r){if(Array.isArray(r.history))return r.history;if(!r.profile_file||!r.profile_key)return[];const file=r.profile_file;if(!state.profileCache[file])state.profileCache[file]=load("./data/"+file).catch(error=>{delete state.profileCache[file];throw error;});const shard=await state.profileCache[file];const profile=shard[r.profile_key];return profile&&Array.isArray(profile.history)?profile.history:[];}
-function details(r){
-  if(!r)return;
-  const token=++state.profileRequest;
-  $("modal-title").textContent=name(r)||"Competitor";
-  const periodLabel=state.periodData?state.periodData.label+" · ":"";
-  $("modal-points").textContent=periodLabel+num(r.points)+" points · rank #"+num(r.rank);
-  const cards=stats.filter(([k])=>r[k]!==undefined&&r[k]!==null&&r[k]!=="").map(([k,label,fmt])=>'<div class="detail-item"><span>'+esc(label)+'</span><strong>'+esc(fmt(r[k]))+'</strong></div>');
-  $("modal-stats").innerHTML=cards.length?cards.join(""):'<div class="detail-item"><span>Statistics</span><strong>Not available yet</strong></div>';
-  const a=$("modal-link");
-  a.href=link(r)||"#";
-  a.style.display=a.getAttribute("href")!=="#"?"inline-flex":"none";
-  const fullProfile=$("modal-profile-link");
-  fullProfile.href=profileUrl(r);
-  fullProfile.style.display=fullProfile.getAttribute("href")!=="#"? "inline-flex":"none";
-  $("modal-history-list").innerHTML='<li>Loading battle history…</li>';
-  $("modal-form-chart").innerHTML='<span class="form-chart-empty">Loading recent battle history…</span>';
-  $("modal-form-count").textContent="LOADING";
-  $("modal-backdrop").classList.add("open");
-  $("modal-close").focus();
-  profileHistory(r).then(history=>{
-    if(token!==state.profileRequest)return;
-    if(state.periodData&&Array.isArray(state.periodData.battle_ids)){
-      const ids=new Set(state.periodData.battle_ids.map(String));
-      history=history.filter(b=>ids.has(String(b.id)));
-    }
-    renderProfileHistory(history);
-  }).catch(error=>{
-    console.error("Could not load competitor history",error);
-    if(token===state.profileRequest){
-      renderProfileHistory([]);
-      $("modal-history-list").innerHTML='<li>Battle history could not be loaded. Please try opening this profile again.</li>';
-    }
-  });
-}
-async function ensurePlayersLoaded(){
-  if(state.playersLoaded)return true;
-  // Monthly and seasonal files already contain the selected player ranking.
-  if(state.periodType!=="all"&&(state.periodLoading||state.periodData||state.periodError)){render();return true;}
-  state.playersLoading=true;
-  state.playersLoadError="";
-  render();
-  try{
-    if(!state.playersLoadPromise){
-      state.playersLoadPromise=load("./data/leaderboard_players.json").then(data=>{
-        if(!Array.isArray(data))throw new Error("The player leaderboard has an unexpected format.");
-        state.players=data;
-        state.playersLoaded=true;
-        return true;
-      }).catch(error=>{
-        state.playersLoadPromise=null;
-        throw error;
-      });
-    }
-    await state.playersLoadPromise;
-    return true;
-  }catch(error){
-    console.error("Could not load the player leaderboard",error);
-    state.playersLoadError="The player leaderboard could not be loaded. Check the connection and select Players again to retry.";
-    return false;
-  }finally{
-    state.playersLoading=false;
-    render();
-  }
-}
-async function setView(view){
-  state.view=view;
-  state.page=1;
-  if(view==="players")await ensurePlayersLoaded();
-  else render();
-}
-function renderDashboard(){
-  const seasons=state.periodsIndex&&Array.isArray(state.periodsIndex.seasons)?state.periodsIndex.seasons:[];
-  const season=seasons[0];
-  if(season){
-    const recorded=Number(season.battle_count)||0;
-    const expected=Number(season.expected_battles)||50;
-    const percent=expected?Math.max(0,Math.min(100,Math.round(recorded/expected*100))):0;
-    $("season-title").textContent=season.label||"Current season";
-    $("season-status").textContent=season.complete?"COMPLETED":season.in_progress?"IN PROGRESS":"UPCOMING";
-    const missing=Array.isArray(season.missing_battle_numbers)?season.missing_battle_numbers.length:0;
-    $("season-detail").textContent=missing?missing+" official battle number(s) not recorded":"Official battle-number range "+season.first_battle+"–"+season.last_battle;
-    $("season-progress-bar").style.width=percent+"%";
-    $("season-progress").setAttribute("aria-valuenow",String(recorded));
-    $("season-progress").setAttribute("aria-valuemax",String(expected));
-    $("season-progress").setAttribute("aria-label",recorded+" of "+expected+" battles recorded in the current season");
-    $("season-progress-text").textContent=recorded+" / "+expected+" battles recorded";
-    $("season-progress-percent").textContent=percent+"%";
-  }else{
-    $("season-title").textContent="Season data unavailable";
-    $("season-detail").textContent="Season results are not ready yet.";
-    $("season-progress-text").textContent="—";
-    $("season-progress-percent").textContent="—";
-  }
-  const latest=state.history.reduce((best,battle)=>!best||Number(battle.startsAt||0)>Number(best.startsAt||0)?battle:best,null);
-  if(latest){
-    $("latest-battle-title").textContent=latest.name||"UltraBullet Team Battle";
-    $("latest-battle-detail").textContent=date(latest.startsAt)+" · "+num(latest.nbPlayers)+" participants";
-    const latestUrl=typeof latest.url==="string"&&/^https:\/\/lichess\.org\/tournament\/[A-Za-z0-9]+$/.test(latest.url)?latest.url:"https://lichess.org/tournament/"+encodeURIComponent(latest.id||"");
-    $("latest-battle-link").href=latestUrl;
-    $("latest-battle-link").style.display=latest.id||latest.url?"inline-flex":"none";
-  }else{
-    $("latest-battle-title").textContent="No battle indexed yet";
-    $("latest-battle-detail").textContent="The archive will appear after the first successful data refresh.";
-    $("latest-battle-link").style.display="none";
-  }
-  const team=state.teams[0],player=state.dashboardOverview?.leaders?.players?.[0];
-  if(team){
-    $("leader-team-link").textContent=team.team_name||"Unknown team";
-    $("leader-team-link").href=team.team_id?profileUrl(team):"#leaderboard";
-    $("leader-team-points").textContent=num(team.points)+" pts";
-  }else{
-    $("leader-team-link").textContent="Not available";
-    $("leader-team-link").href="#leaderboard";
-    $("leader-team-points").textContent="—";
-  }
-  if(player){
-    const playerName=player.name||player.id||"Unknown player";
-    $("leader-player-link").textContent=playerName;
-    $("leader-player-link").href=player.id?"./profile.html?type=player&id="+encodeURIComponent(player.id):"#leaderboard";
-    $("leader-player-points").textContent=num(player.points)+" pts";
-  }else{
-    $("leader-player-link").textContent="Not available";
-    $("leader-player-link").href="#leaderboard";
-    $("leader-player-points").textContent="—";
-  }
-}
-const DATA_STALE_AFTER_MS=36*60*60*1000;
-function updateDataStatus(){
-  const status=$("status-pill");
-  if(!status)return;
-  const raw=state.meta.generated_at;
-  const timestamp=raw?Date.parse(raw):NaN;
-  const known=Number.isFinite(timestamp);
-  const age=known?Date.now()-timestamp:Infinity;
-  const future=known&&age < -5*60*1000;
-  const stale=!known||future||age>DATA_STALE_AFTER_MS;
-  const issues=Math.max(0,Number(state.meta.errors_count)||0);
-  status.classList.toggle("is-stale",stale);
-  status.classList.toggle("has-issues",issues>0);
-  if(!known){
-    status.textContent="UPDATE STATUS UNKNOWN";
-    status.title="No valid timestamp for the last successful data generation is available.";
-    return;
-  }
-  const label=date(raw);
-  status.textContent=future?"CHECK UPDATE TIMESTAMP":stale?"DATA STALE · "+label:issues?"UPDATED WITH ISSUES · "+label:"UPDATED · "+label;
-  status.title=future
-    ?"The published generation timestamp is in the future. Check the repository metadata."
-    :stale
-      ?"Last successful data generation: "+new Date(timestamp).toLocaleString()+" · Published data is older than 36 hours."
-      :issues
-        ?issues+" data collection issue(s) were recorded in the latest generation."
-        :"Data was generated within the last 36 hours.";
-  if(stale){
-    const updated=$("updated-label");
-    if(updated)updated.textContent="STALE DATA · Last successful update "+label;
-  }
-}
-function populateHistoryPeriodFilter(){
-  const select=$("history-period-filter");
-  const months=new Set(),seasons=new Set();
-  state.history.forEach(b=>{
-    if(b.startsAt){const dateValue=new Date(Number(b.startsAt));if(!Number.isNaN(dateValue.getTime()))months.add(dateValue.toISOString().slice(0,7));}
-    const number=Number(b.battle_number)||Number((String(b.name||"").match(/^\s*(\d+)(?:st|nd|rd|th)\s+ultrabullet\s+/i)||[])[1]);
-    if(number>0)seasons.add(Math.floor((number-1)/50)+1);
-  });
-  select.innerHTML='<option value="all">All battles</option>';
-  if(months.size){
-    const group=document.createElement("optgroup");group.label="Months";
-    [...months].sort((a,b)=>b.localeCompare(a)).forEach(key=>{const option=document.createElement("option");option.value="month:"+key;const [year,month]=key.split("-").map(Number);option.textContent=new Date(Date.UTC(year,month-1,1)).toLocaleDateString(undefined,{month:"long",year:"numeric",timeZone:"UTC"});group.appendChild(option);});
-    select.appendChild(group);
-  }
-  if(seasons.size){
-    const group=document.createElement("optgroup");group.label="Seasons";
-    [...seasons].sort((a,b)=>b-a).forEach(number=>{const option=document.createElement("option");option.value="season:"+number;option.textContent="Season "+number+" · Battles "+((number-1)*50+1)+"–"+(number*50);group.appendChild(option);});
-    select.appendChild(group);
-  }
-}
-function renderHistory(){
-  const q=state.historyQuery.trim().toLocaleLowerCase();
-  const filtered=state.history.filter(b=>{
-    if(!String(b.name||"").toLocaleLowerCase().includes(q))return false;
-    const selected=state.historyPeriodFilter;
-    if(selected.startsWith("month:"))return b.startsAt&&new Date(Number(b.startsAt)).toISOString().slice(0,7)===selected.slice(6);
-    if(selected.startsWith("season:")){
-      const number=Number(b.battle_number)||Number((String(b.name||"").match(/^\s*(\d+)(?:st|nd|rd|th)\s+ultrabullet\s+/i)||[])[1]);
-      return number&&Math.floor((number-1)/50)+1===Number(selected.slice(7));
-    }
-    return true;
-  });
-  const shown=state.showAllHistory?filtered:filtered.slice(0,10);$("history-count").textContent=filtered.length.toLocaleString()+" battles";
-  $("history-more").classList.toggle("hidden",filtered.length<=10);$("history-more").textContent=state.showAllHistory?"Show fewer ↑":"Show more battles ↓";
-  if(!shown.length){$("history-list").innerHTML='<div class="empty"><strong>'+(state.history.length?"No battles match":"No battle history published yet")+'</strong>'+(state.history.length?"Try another search.":"The archive is populated after a successful refresh.")+'</div>';return;}
-  $("history-list").innerHTML=shown.map(b=>'<div class="history-row"><div><div class="history-name"><a class="history-detail-link" href="./battle.html?id='+encodeURIComponent(b.id||"")+'">'+esc(b.name||"UltraBullet battle")+' ↗</a></div><span class="history-date">'+esc(date(b.startsAt))+' · '+esc(num(b.nbPlayers))+' participants</span></div><span class="history-meta">'+esc(b.id||"")+'</span><a class="history-link" href="'+esc(b.url||("https://lichess.org/tournament/"+encodeURIComponent(b.id||"")))+'" target="_blank" rel="noopener noreferrer">Lichess ↗</a></div>').join("");
-}
-function csv(){
-  const keys=state.view==="teams"?["rank","team_name","team_id","points","avg_points","tournaments_played","podiums","first_places","best_finish","last_played"]:["rank","username","points","avg_points","tournaments_played","podiums","first_places","best_finish","last_played"];
-  const minimumBattles=Number($("min-battles-select").value)||0;
-  let exportRows=rows().filter(r=>String(name(r)||"").toLocaleLowerCase().includes(state.query.trim().toLocaleLowerCase())&&(Number(r.tournaments_played)||0)>=minimumBattles);
-  const sort=$("sort-select").value;
-  const sorters={
-    points:(a,b)=>(Number(b.points)||0)-(Number(a.points)||0),
-    avg_points:(a,b)=>(Number(b.avg_points)||0)-(Number(a.avg_points)||0),
-    battles:(a,b)=>(Number(b.tournaments_played)||0)-(Number(a.tournaments_played)||0),
-    podiums:(a,b)=>(Number(b.podiums)||0)-(Number(a.podiums)||0),
-    first_places:(a,b)=>(Number(b.first_places)||0)-(Number(a.first_places)||0),
-    best_finish:(a,b)=>(Number(a.best_finish)||Infinity)-(Number(b.best_finish)||Infinity),
-    last_played:(a,b)=>(Number(b.last_played)||0)-(Number(a.last_played)||0)
-  };
-  if(sorters[sort])exportRows=[...exportRows].sort(sorters[sort]);
-  const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const content=[keys.join(","),...exportRows.map(r=>keys.map(k=>quote(r[k])).join(","))].join("\r\n");
-  const url=URL.createObjectURL(new Blob(["\ufeff"+content],{type:"text/csv;charset=utf-8;"}));const a=document.createElement("a");a.href=url;
-  a.download="ultrabullet-"+state.view+(state.periodData?"-"+state.periodData.key:"-all-time")+"-leaderboard.csv";a.click();URL.revokeObjectURL(url);
-}
-async function load(path){const r=await fetch(path,{cache:"no-cache"});if(!r.ok)throw Error("Could not load "+path+" ("+r.status+")");return r.json();}
-function periodEntries(type){if(!state.periodsIndex)return[];return type==="month"?(state.periodsIndex.months||[]):(state.periodsIndex.seasons||[]);}
-async function loadSelectedPeriod(){
-  const type=$("period-type").value;state.page=1;state.periodType=type;state.periodRequest++;const token=state.periodRequest;
-  if(type==="all"){state.periodData=null;state.periodLoading=false;state.periodError="";state.periodKey="";$("period-select").classList.add("hidden");if(state.view==="players"&&!state.playersLoaded){await ensurePlayersLoaded();return;}render();return;}
-  const entries=periodEntries(type),selector=$("period-select");selector.classList.remove("hidden");
-  if(!entries.length){state.periodData=null;state.periodLoading=false;state.periodError="No "+(type==="month"?"monthly":"seasonal")+" index is available yet. Run the leaderboard refresh after deploying V1.2.";render();return;}
-  const previous=selector.value,entry=entries.find(item=>item.key===previous)||entries[0];selector.innerHTML="";
-  for(const item of entries){const option=document.createElement("option");option.value=item.key;const missing=Array.isArray(item.missing_battle_numbers)?item.missing_battle_numbers.length:0;option.textContent=item.label+(type==="season"&&!item.complete?" · in progress":"")+(type==="season"&&missing?" · "+missing+" not recorded":"");selector.appendChild(option);}
-  selector.value=entry.key;state.periodKey=entry.key;state.periodData=null;state.periodLoading=true;state.periodError="";render();
-  try{
-    const data=state.periodCache[entry.data_file]||(state.periodCache[entry.data_file]=load("./data/"+entry.data_file));
-    const payload=await data;if(token!==state.periodRequest)return;state.periodData=payload;state.periodLoading=false;state.periodError="";render();
-  }catch(error){console.error("Could not load period ranking",error);if(token!==state.periodRequest)return;delete state.periodCache[entry.data_file];state.periodData=null;state.periodLoading=false;state.periodError="The selected period could not be loaded. Try again or choose another period.";render();}
-}
-async function init(){
-  const res=await Promise.allSettled([load("./data/leaderboard_teams.json"),load("./data/meta.json"),load("./data/battle_history.json"),load("./data/periods_index.json"),load("./data/analytics/overview.json")]);
-  state.teams=res[0].status==="fulfilled"&&Array.isArray(res[0].value)?res[0].value:[];
-  state.meta=res[1].status==="fulfilled"?res[1].value:{};
-  state.history=res[2].status==="fulfilled"&&Array.isArray(res[2].value)?res[2].value:[];
-  state.periodsIndex=res[3].status==="fulfilled"?res[3].value:null;
-  state.dashboardOverview=res[4].status==="fulfilled"?res[4].value:null;
-  populateHistoryPeriodFilter();
-  $("stat-battles").textContent=num(state.meta.tournaments_processed);$("stat-teams").textContent=num(state.meta.teams_count??state.teams.length);$("stat-players").textContent=num(state.meta.players_count??state.players.length);
-  $("updated-label").textContent=state.meta.generated_at?"Updated "+date(state.meta.generated_at):"No successful data refresh yet";
-  $("filter-label").textContent=state.meta.selection_rule||"Regular numbered ULTRAbullet Team Battles only";
-  updateDataStatus();
-  if(res[0].status==="rejected"||res[1].status==="rejected")$("updated-label").classList.add("error");
-  if(res[2].status==="rejected")$("history-status").textContent="Battle archive unavailable — run the leaderboard workflow to generate it.";
-  else if(Number(state.meta.errors_count||0)>0)$("history-status").textContent="Archive refreshed · "+num(state.meta.errors_count)+" data collection issue(s) recorded.";
-  else $("history-status").textContent="Archive from the latest data update · no collection errors recorded";
-  $("period-type").disabled=!state.periodsIndex;
-  $("period-type").title=state.periodsIndex?"Choose all-time, monthly or 50-battle seasonal rankings":"Period rankings will become available after the V1.2 data refresh";
-  render();renderHistory();renderDashboard();
-}
-$("compare-search-a").addEventListener("input",e=>{state.compareQueryA=e.target.value;renderCompareSuggestions("A");});
-$("compare-search-b").addEventListener("input",e=>{state.compareQueryB=e.target.value;renderCompareSuggestions("B");});
-$("compare-suggestions-a").addEventListener("click",e=>{
-  const option=e.target.closest("button[data-compare-key]");
-  if(!option)return;
-  const competitor=rows().find(r=>competitorKey(r)===option.dataset.compareKey);
-  if(!competitor)return;
-  state.compareA=competitorKey(competitor);
-  state.compareQueryA="";
-  $("compare-search-a").value=name(competitor);
-  renderCompare();
-});
-$("compare-suggestions-b").addEventListener("click",e=>{
-  const option=e.target.closest("button[data-compare-key]");
-  if(!option)return;
-  const competitor=rows().find(r=>competitorKey(r)===option.dataset.compareKey);
-  if(!competitor)return;
-  state.compareB=competitorKey(competitor);
-  state.compareQueryB="";
-  $("compare-search-b").value=name(competitor);
-  renderCompare();
-});
-$("teams-btn").addEventListener("click",()=>setView("teams"));
-$("players-btn").addEventListener("click",()=>setView("players"));
-$("period-type").addEventListener("change",loadSelectedPeriod);
-$("period-select").addEventListener("change",loadSelectedPeriod);
-$("search").addEventListener("input",e=>{state.query=e.target.value;state.page=1;render();});
-$("sort-select").addEventListener("change",()=>{state.page=1;render();});
-$("min-battles-select").addEventListener("change",()=>{state.page=1;render();});$("export-btn").addEventListener("click",csv);
-$("page-prev").addEventListener("click",()=>{if(state.page>1){state.page--;render();}});
-$("page-next").addEventListener("click",()=>{state.page++;render();});
-$("page-size").addEventListener("change",e=>{const size=Number(e.target.value);if([25,50,100].includes(size)){state.pageSize=size;state.page=1;render();}});
-$("history-search").addEventListener("input",e=>{state.historyQuery=e.target.value;state.showAllHistory=false;renderHistory();});
-$("history-period-filter").addEventListener("change",e=>{state.historyPeriodFilter=e.target.value;state.showAllHistory=false;renderHistory();});
-$("history-more").addEventListener("click",()=>{state.showAllHistory=!state.showAllHistory;renderHistory();});
-$("modal-close").addEventListener("click",()=>$("modal-backdrop").classList.remove("open"));
-$("modal-backdrop").addEventListener("click",e=>{if(e.target===$("modal-backdrop"))$("modal-backdrop").classList.remove("open");});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal-backdrop").classList.remove("open");});
-init().catch(e=>{console.error(e);$("updated-label").textContent="Could not load leaderboard data";$("updated-label").classList.add("error");render();renderHistory();});
-})();
-</script>
-
-  <footer class="site-credit-footer" aria-label="Website information">
-    <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span><span class="site-credit-detail">Built for the ULTRAbullet Team Battles community.</span></p>
-    <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+  </main>
+  <footer class="site-footer site-credit-footer" aria-label="Website information">
+    <div class="wrap">
+      <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span> Built for the ULTRAbullet Team Battles community. Results from <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess</a>; the results script is based on DarkOnCrack's project and used with permission.</p>
+      <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+    </div>
   </footer>
+  <script src="js/site.js"></script>
+  <script src="js/ranking-board.js"></script>
 </body>
 </html>

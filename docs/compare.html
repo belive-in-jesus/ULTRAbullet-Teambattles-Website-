@@ -3,85 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b12">
-  <meta name="description" content="Compare recorded results, normalized Performance Index scores and shared ULTRAbullet Team Battles.">
-  <title>Head-to-Head Comparison — UltraBullet Team Battles</title>
-  <link href="css/design-system.css" rel="stylesheet">
-  <link href="css/design-refresh.css" rel="stylesheet">
-  <link href="css/v2-visual-system.css" rel="stylesheet">
-  <link href="css/compare.css" rel="stylesheet">
-  <link href="css/navigation-hubs.css" rel="stylesheet">
-  <link href="css/arena-design-system.css" rel="stylesheet">
-  <link href="css/site-footer.css" rel="stylesheet">
+  <meta name="theme-color" content="#0d0f13">
+  <meta name="description" content="Compare two ULTRAbullet Team Battles teams or players: profiles, Performance Index and every battle they both played.">
+  <title>Head-to-head — UltraBullet Team Battles</title>
+  <link href="css/site.css" rel="stylesheet">
+  <link href="css/page-compare.css" rel="stylesheet">
 </head>
 <body>
-  <main class="shell compare-shell">
-    <nav class="masthead" aria-label="Main navigation">
-      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home">
-        <span class="brand-emblem"><span class="brand-logo-mark" aria-hidden="true">UB</span></span>
-        <span class="brand-copy"><strong>ULTRAbullet</strong><small>TEAM BATTLES</small></span>
-      </a>
-      <div class="mast-actions primary-nav">
-        <a class="nav-link" href="./index.html">Overview</a>
-        <a class="nav-link" href="./rankings.html">Rankings</a>
-        <a class="nav-link" href="./performance-index.html">Performance</a>
-        <a class="nav-link" href="./analytics.html">Analytics</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home"><span class="brand-mark" aria-hidden="true">UB</span>UltraBullet <small>Team Battles</small></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a class="nav-link" href="./index.html">Rankings</a>
         <a class="nav-link active" href="./compare.html" aria-current="page">Compare</a>
-        <a class="nav-link" href="./records.html">Records</a>
-        <a class="nav-link" href="./index.html#official-community">Community</a>
-        <a class="nav-link" href="./information.html">Guide</a>
+        <a class="nav-link" href="./history.html">History</a>
+        <a class="nav-link" href="./information.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="page-head cmp-head">
+      <div>
+        <h1>Head-to-head</h1>
+        <p class="lede">Put two teams or two players side by side: their profiles, Performance Index and every battle they both played.</p>
       </div>
-    </nav>
-    <header class="compare-hero">
-      <span class="eyebrow">COMPARE BATTLES</span>
-      <h1>Compare two <em>teams or players.</em></h1>
-      <p>Compare two players or two teams using their profiles, Performance Index and the battles they both played.</p>
-    </header>
-    <section class="compare-form-panel">
-      <div class="compare-kind" role="group" aria-label="Competitor type">
-        <button type="button" class="active" data-kind="player" aria-pressed="true">Players</button>
-        <button type="button" data-kind="team" aria-pressed="false">Teams</button>
-      </div>
-      <form id="compare-form" class="compare-form">
-        <label>First team or player<input id="compare-a" required autocomplete="off" placeholder="Lichess username or team ID"></label>
-        <span class="compare-versus">VS</span>
-        <label>Second team or player<input id="compare-b" required autocomplete="off" placeholder="Lichess username or team ID"></label>
-        <button type="submit" class="compare-submit">Compare results</button>
-      </form>
-      <p class="compare-hint">Enter the exact Lichess username or team ID. Compare players with players and teams with teams.</p>
-      <p id="compare-message" class="compare-message" role="status" aria-live="polite">Enter two names or team IDs to start.</p>
-    </section>
-    <section id="compare-results" class="compare-results hidden" aria-live="polite">
-      <div class="compare-identities" id="compare-identities"></div>
-      <div class="compare-summary-grid" id="compare-summary"></div>
-      <section class="compare-panel">
-        <div class="compare-panel-heading"><div><span class="eyebrow">PERFORMANCE INDEX</span><h2>Performance Index</h2></div><a href="./performance-index.html">Methodology ↗</a></div>
-        <div class="compare-pi-grid" id="compare-pi"></div>
-      </section>
-      <section class="compare-panel">
-        <div class="compare-panel-heading"><div><span class="eyebrow">BY SEASON</span><h2>Performance Index history</h2></div><span class="compare-count">Seasons with 50 battles each</span></div>
-        <div class="compare-table-wrap">
-          <table class="compare-table compare-pi-history-table">
-            <thead><tr><th>Season</th><th id="pi-history-name-a">Competitor A · career PI / rank / season PI</th><th id="pi-history-name-b">Competitor B · career PI / rank / season PI</th></tr></thead>
-            <tbody id="compare-pi-history"><tr><td colspan="3" class="compare-message">Past Performance Index data will appear after the next full data update.</td></tr></tbody>
-          </table>
-        </div>
-        <p class="compare-hint">Career PI includes results up to the end of each season. Season PI only uses results from that season. A season score is official after ten ranked battles.</p>
-      </section>
-      <section class="compare-panel">
-        <div class="compare-panel-heading"><div><span class="eyebrow">DIRECT RECORD</span><h2>Shared battles</h2></div><span id="shared-count" class="compare-count">—</span></div>
-        <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>Battle</th><th>Date</th><th id="compare-name-a">Competitor A</th><th id="compare-name-b">Competitor B</th><th>Result</th></tr></thead><tbody id="shared-battles"></tbody></table></div>
-        <p class="compare-hint">A win means one side scored more points in the same battle. Equal scores are a draw.</p>
-      </section>
-    </section>
-    <footer class="compare-footer"><span>UltraBullet Team Battles · Head-to-head comparison</span><a href="./rankings.html">Back to rankings ↑</a></footer>
-  </main>
-  <script src="js/compare-core.js" defer></script>
-  <script src="js/compare.js" defer></script>
+      <p class="meta" id="updated" role="status" aria-live="polite"></p>
+    </div>
 
-  <footer class="site-credit-footer" aria-label="Website information">
-    <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span><span class="site-credit-detail">Built for the ULTRAbullet Team Battles community.</span></p>
-    <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+    <form id="compare-form" class="card cmp-picker" autocomplete="off">
+      <div class="cmp-picker-top">
+        <div class="seg" role="group" aria-label="Competitor type">
+          <button type="button" data-kind="player" aria-pressed="true">Players</button>
+          <button type="button" data-kind="team" aria-pressed="false">Teams</button>
+        </div>
+        <p class="cmp-hint">Use the exact Lichess username or team ID. Compare players with players and teams with teams.</p>
+      </div>
+      <div class="cmp-sides">
+        <label class="cmp-side cmp-side-a"><span class="cmp-side-label"><i aria-hidden="true"></i>Side A</span><input class="field" id="compare-a" required autocomplete="off" spellcheck="false" placeholder="Username or team ID"></label>
+        <span class="cmp-vs" aria-hidden="true">vs</span>
+        <label class="cmp-side cmp-side-b"><span class="cmp-side-label"><i aria-hidden="true"></i>Side B</span><input class="field" id="compare-b" required autocomplete="off" spellcheck="false" placeholder="Username or team ID"></label>
+        <button type="submit" class="btn btn-primary cmp-submit">Compare</button>
+      </div>
+      <p id="compare-message" class="cmp-message" role="status" aria-live="polite">Enter two names or team IDs to start.</p>
+    </form>
+
+    <div id="compare-results" class="cmp-results hidden" aria-live="polite">
+      <div class="cmp-identities" id="compare-identities"></div>
+      <div class="stat-grid cmp-summary" id="compare-summary"></div>
+
+      <section class="cmp-section" aria-labelledby="cmp-pi-title">
+        <div class="section-head"><div><h2 id="cmp-pi-title">Performance Index</h2><p>Normalised 0–100 score from every ranked battle result.</p></div><a class="cmp-head-link" href="./performance-index.html">How the PI works →</a></div>
+        <div class="cmp-pi-grid" id="compare-pi"></div>
+      </section>
+
+      <section class="cmp-section" aria-labelledby="cmp-pi-history-title">
+        <div class="section-head"><div><h2 id="cmp-pi-history-title">PI by season</h2><p>Career PI, career rank and season PI at the end of each 50-battle season.</p></div></div>
+        <div class="board cmp-board">
+          <div class="board-scroll">
+            <table class="rank cmp-table cmp-pi-history">
+              <thead><tr><th class="l" scope="col">Season</th><th class="l" scope="col" id="pi-history-name-a">Side A</th><th class="l" scope="col" id="pi-history-name-b">Side B</th></tr></thead>
+              <tbody id="compare-pi-history"><tr><td colspan="3" class="empty">Past Performance Index data will appear after the next full data update.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note">Career PI includes results up to the end of each season. Season PI only uses results from that season. A season score is official after ten ranked battles.</p>
+      </section>
+
+      <section class="cmp-section" aria-labelledby="cmp-shared-title">
+        <div class="section-head"><div><h2 id="cmp-shared-title">Shared battles</h2><p>Every battle both sides played, newest first.</p></div><span id="shared-count" class="chip">—</span></div>
+        <div class="board cmp-board">
+          <div class="board-scroll">
+            <table class="rank cmp-table cmp-shared">
+              <thead><tr><th class="l" scope="col">Battle</th><th class="l hide-sm" scope="col">Date</th><th scope="col" id="compare-name-a">Side A</th><th scope="col" id="compare-name-b">Side B</th><th class="l" scope="col">Result</th></tr></thead>
+              <tbody id="shared-battles"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note">Each side shows score · place. A win means one side scored more points in the same battle; equal scores are a draw. Up to 100 battles are listed.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer site-credit-footer" aria-label="Website information">
+    <div class="wrap">
+      <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span> Built for the ULTRAbullet Team Battles community. Results from <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess</a>; the results script is based on DarkOnCrack's project and used with permission.</p>
+      <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+    </div>
   </footer>
+  <script src="js/site.js"></script>
+  <script src="js/compare-core.js"></script>
+  <script src="js/compare.js"></script>
 </body>
 </html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f13">
+  <meta name="description" content="Season champions, all-time records, monthly activity and the full battle archive of the UltraBullet Team Battles.">
+  <title>History & records — UltraBullet Team Battles</title>
+  <link href="css/site.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home"><span class="brand-mark" aria-hidden="true">UB</span>UltraBullet <small>Team Battles</small></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a class="nav-link" href="./index.html">Rankings</a>
+        <a class="nav-link" href="./compare.html">Compare</a>
+        <a class="nav-link active" href="./history.html" aria-current="page">History</a>
+        <a class="nav-link" href="./information.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="page-head" style="margin-top:34px">
+      <div>
+        <h1>History &amp; records</h1>
+        <p class="lede">Every season, the all-time records and the full battle archive.</p>
+        <ul class="toc" aria-label="On this page"><li><a href="#seasons-section">Seasons</a></li><li><a href="#records">Records</a></li><li><a href="#activity">Activity</a></li><li><a href="#archive">Battle archive</a></li><li><a href="./achievements.html">Achievements</a></li></ul>
+      </div>
+      <p class="meta" id="updated" role="status" aria-live="polite"></p>
+    </div>
+
+    <section id="seasons-section" aria-labelledby="seasons-title" style="margin-top:28px">
+      <div class="section-head"><div><h2 id="seasons-title">Season champions</h2><p>Each season covers 50 official battle numbers.</p></div></div>
+      <div class="seasons" id="seasons"><p class="loading">Loading seasons…</p></div>
+    </section>
+
+    <section id="records" aria-labelledby="records-title">
+      <div class="section-head"><div><h2 id="records-title">All-time records</h2><p>Updated automatically with every data refresh.</p></div></div>
+      <div class="two-col">
+        <div class="card"><div class="card-title">Teams</div><ul class="records" id="records-teams"></ul></div>
+        <div class="card"><div class="card-title">Players</div><ul class="records" id="records-players"></ul></div>
+      </div>
+    </section>
+
+    <section id="activity" aria-labelledby="activity-title">
+      <div class="section-head"><div><h2 id="activity-title">Activity</h2><p id="activity-sub">Battles and active teams per month.</p></div>
+        <div class="seg" role="group" aria-label="Activity measure">
+          <button type="button" data-measure="battle_count" aria-pressed="true">Battles</button>
+          <button type="button" data-measure="active_teams" aria-pressed="false">Teams</button>
+          <button type="button" data-measure="active_players" aria-pressed="false">Players</button>
+        </div>
+      </div>
+      <div class="stat-grid" id="activity-stats" style="margin-bottom:12px">
+        <div><div class="status-label">Avg. participants</div><div class="status-value num" id="as-avg">–</div><div class="status-sub">per battle</div></div>
+        <div><div class="status-label">Record participation</div><div class="status-value num" id="as-peak">–</div><div class="status-sub" id="as-peak-sub"></div></div>
+        <div><div class="status-label">Active teams</div><div class="status-value num" id="as-teams">–</div><div class="status-sub" id="as-month-1"></div></div>
+        <div><div class="status-label">Active players</div><div class="status-value num" id="as-players">–</div><div class="status-sub" id="as-month-2"></div></div>
+      </div>
+      <div class="card"><div class="chart" id="chart"></div><div class="chart-axis" id="chart-axis"></div></div>
+    </section>
+
+    <section id="archive" aria-labelledby="archive-title">
+      <div class="section-head"><div><h2 id="archive-title">Battle archive</h2><p id="archive-sub">All numbered battles, newest first.</p></div></div>
+      <div class="controls" style="border-radius:var(--radius) var(--radius) 0 0">
+        <label class="search"><span class="sr-only">Find a battle</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="field" id="archive-search" type="search" placeholder="Battle number or date, e.g. 650 or Nov 2026" autocomplete="off"></label>
+      </div>
+      <div class="board"><ul class="archive-list" id="archive-list"></ul>
+        <div class="board-foot"><span id="archive-count"></span><button class="btn" id="archive-more" type="button">Show more</button></div>
+      </div>
+      <p class="note">Open a battle for its full team and player results. Career badges are listed under <a href="./achievements.html">Achievements</a>.</p>
+    </section>
+</main>
+  <footer class="site-footer site-credit-footer" aria-label="Website information">
+    <div class="wrap">
+      <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span> Built for the ULTRAbullet Team Battles community. Results from <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess</a>; the results script is based on DarkOnCrack's project and used with permission.</p>
+      <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

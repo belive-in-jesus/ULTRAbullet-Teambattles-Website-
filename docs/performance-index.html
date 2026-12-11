@@ -3,95 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b12">
-  <meta name="description" content="Compare player and team performance using normalized results from official ULTRAbullet Team Battles.">
-  <title>Performance Index — UltraBullet Team Battles</title>
-  <link href="css/design-system.css" rel="stylesheet">
-  <link href="css/design-refresh.css" rel="stylesheet">
-  <link href="css/v2-visual-system.css" rel="stylesheet">
-  <link href="css/performance-index.css" rel="stylesheet">
-  <link href="css/navigation-hubs.css" rel="stylesheet">
-  <link href="css/arena-design-system.css" rel="stylesheet">
-  <link href="css/site-footer.css" rel="stylesheet">
+  <meta name="theme-color" content="#0d0f13">
+  <meta name="description" content="How the ULTRAbullet Team Battles Performance Index is calculated, with the full PI table for players and teams.">
+  <title>Performance Index explained — UltraBullet Team Battles</title>
+  <link href="css/site.css" rel="stylesheet">
+  <link href="css/page-pi.css" rel="stylesheet">
 </head>
 <body>
-  <main class="shell pi-shell">
-    <nav class="masthead" aria-label="Main navigation">
-      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home">
-        <span class="brand-emblem"><span class="brand-logo-mark" aria-hidden="true">UB</span></span>
-        <span class="brand-copy"><strong>ULTRAbullet</strong><small>TEAM BATTLES</small></span>
-      </a>
-      <div class="mast-actions primary-nav">
-        <a class="nav-link" href="./index.html">Overview</a>
-        <a class="nav-link" href="./rankings.html">Rankings</a>
-        <a class="nav-link active" href="./performance-index.html" aria-current="page">Performance</a>
-        <a class="nav-link" href="./analytics.html">Analytics</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home"><span class="brand-mark" aria-hidden="true">UB</span>UltraBullet <small>Team Battles</small></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a class="nav-link active" href="./index.html" aria-current="page">Rankings</a>
         <a class="nav-link" href="./compare.html">Compare</a>
-        <a class="nav-link" href="./records.html">Records</a>
-        <a class="nav-link" href="./index.html#official-community">Community</a>
-        <a class="nav-link" href="./information.html">Guide</a>
+        <a class="nav-link" href="./history.html">History</a>
+        <a class="nav-link" href="./information.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="page-head pi-head">
+      <div>
+        <h1>Performance Index explained</h1>
+        <p class="lede">The Performance Index (PI) turns every battle place into a 0–100 score, so results from small and large battles can be compared. It sits next to the points ranking and does not replace it.</p>
       </div>
-    </nav>
+      <a class="btn btn-primary" href="./index.html?by=pi">View the PI ranking →</a>
+    </div>
 
-    <section class="pi-hero">
-      <span class="eyebrow">PERFORMANCE INDEX</span>
-      <h1>Compare more than <em>points.</em></h1>
-      <p>The Performance Index (PI) compares results from battles of different sizes. It gives a separate view and does not replace the normal points table.</p>
-      <div class="pi-hero-stats">
-        <div><strong>0–100</strong><span>Score range</span></div>
-        <div><strong>10</strong><span>Battles needed for a full rank</span></div>
-        <div><strong>4</strong><span>Parts of the score</span></div>
+    <div class="stat-grid pi-facts" aria-label="Performance Index at a glance">
+      <div><div class="status-label">Score range</div><div class="status-value num">0–100</div></div>
+      <div><div class="status-label">Needed for a rank</div><div class="status-value num">10 results</div></div>
+      <div><div class="status-label">Components</div><div class="status-value num">4</div></div>
+    </div>
+
+    <section class="pi-method" aria-labelledby="pi-method-title">
+      <div class="section-head"><div><h2 id="pi-method-title">How the score works</h2><p>Four parts, weighted into one number.</p></div></div>
+      <div class="pi-weights">
+        <div class="pi-weight"><div class="pi-weight-top"><span>Average result</span><strong class="num">40%</strong></div><span class="pi-weight-bar" aria-hidden="true"><span style="width:40%"></span></span><p>Mean of all battle scores.</p></div>
+        <div class="pi-weight"><div class="pi-weight-top"><span>Consistency</span><strong class="num">25%</strong></div><span class="pi-weight-bar" aria-hidden="true"><span style="width:25%"></span></span><p>How close results stay to the average.</p></div>
+        <div class="pi-weight"><div class="pi-weight-top"><span>Recent form</span><strong class="num">20%</strong></div><span class="pi-weight-bar" aria-hidden="true"><span style="width:20%"></span></span><p>The last 10 ranked battles.</p></div>
+        <div class="pi-weight"><div class="pi-weight-top"><span>Participation</span><strong class="num">15%</strong></div><span class="pi-weight-bar" aria-hidden="true"><span style="width:15%"></span></span><p>Ranked results, capped at 50 battles.</p></div>
+      </div>
+
+      <div class="prose pi-prose">
+        <h3>1. Every battle becomes a score</h3>
+        <p>For each battle, your place is changed into a score from 0 to 100. The number of teams or players in that battle is taken into account, so results from different-sized battles can be compared.</p>
+        <p class="callout"><strong>Battle score:</strong> (teams or players in that battle − your place) ÷ (teams or players in that battle − 1) × 100. First place gets 100; last place gets 0. Only results with a valid place in a battle with at least two entries are counted.</p>
+        <h3>2. The four parts</h3>
+        <ul>
+          <li><strong>Average:</strong> the average of all battle scores.</li>
+          <li><strong>Consistency:</strong> 100 minus twice the population standard deviation of those scores, with a minimum of 0. In simple terms, the score is higher when your results stay closer to your average.</li>
+          <li><strong>Recent:</strong> the average of your last 10 ranked battle results.</li>
+          <li><strong>Participation:</strong> your number of ranked results divided by 50, as a percentage, up to 100.</li>
+        </ul>
+        <h3>3. Putting it together</h3>
+        <p class="callout"><strong>Final PI:</strong> Average × 40% + Consistency × 25% + Recent × 20% + Participation × 15%.</p>
+        <p>A PI rank is shown after at least 10 ranked results. Before that, the PI is still in progress and is not listed in the table below. The PI is a statistic, not an official Lichess rating.</p>
       </div>
     </section>
 
-    <section class="pi-panel" aria-labelledby="pi-ranking-title">
-      <div class="pi-panel-heading">
-        <div><span class="eyebrow">PLAYERS AND TEAMS</span><h2 id="pi-ranking-title">Performance ranking</h2></div>
-        <span id="pi-count" class="pi-count">Loading…</span>
+    <section class="pi-table-section" aria-labelledby="pi-ranking-title">
+      <div class="section-head">
+        <div><h2 id="pi-ranking-title">Full PI table</h2><p>Every part of the score, for every ranked team and player.</p></div>
+        <span id="pi-count" class="chip">Loading…</span>
       </div>
-      <div class="pi-controls">
-        <div class="pi-switch" role="group" aria-label="Team or player type">
-          <button type="button" class="active" data-type="players" aria-pressed="true">Players</button>
+      <div class="controls" role="group" aria-label="Table options">
+        <div class="seg" role="group" aria-label="Team or player type">
+          <button type="button" data-type="players" aria-pressed="true">Players</button>
           <button type="button" data-type="teams" aria-pressed="false">Teams</button>
         </div>
-        <label class="pi-search-label" for="pi-search">Search</label>
-        <input id="pi-search" type="search" placeholder="Find a player or team…" autocomplete="off">
+        <label class="search">
+          <span class="sr-only">Search</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="field" id="pi-search" type="search" placeholder="Find a player or team…" autocomplete="off">
+        </label>
       </div>
-      <div class="pi-table-wrap">
-        <table class="pi-table">
-          <thead><tr><th>PI place</th><th>Team or player</th><th>Index</th><th>Average</th><th>Steady results</th><th>Recent</th><th>Participation</th><th>Battles counted</th></tr></thead>
-          <tbody id="pi-rows"><tr><td colspan="8" class="pi-message">Loading the published Performance Index…</td></tr></tbody>
-        </table>
+      <div class="board">
+        <div class="board-scroll">
+          <table class="rank pi-table">
+            <thead><tr><th class="l" scope="col">#</th><th class="l" scope="col">Team or player</th><th scope="col">PI</th><th scope="col">Average</th><th scope="col">Consistency</th><th scope="col">Recent</th><th scope="col">Participation</th><th scope="col">Battles</th></tr></thead>
+            <tbody id="pi-rows"><tr><td colspan="8" class="loading">Loading the published Performance Index…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="board-foot" aria-label="Performance Index pages">
+          <span id="pi-page-summary" class="num" aria-live="polite">—</span>
+          <div class="pager"><button class="btn" type="button" id="pi-prev" disabled>← Prev</button><span id="pi-page" class="num">Page 1</span><button class="btn" type="button" id="pi-next" disabled>Next →</button></div>
+        </div>
       </div>
-      <div class="pi-pagination" aria-label="Performance Index pages">
-        <span id="pi-page-summary" aria-live="polite">—</span>
-        <div><button type="button" id="pi-prev" disabled>← Previous</button><span id="pi-page">Page 1</span><button type="button" id="pi-next" disabled>Next →</button></div>
-      </div>
-      <p class="pi-footnote">A team or player needs at least 10 ranked battles to appear in this list. Before that, the PI is still in progress and is not shown here.</p>
+      <p class="note">Only teams and players with at least 10 ranked battles are listed. Looking for the ranking itself? <a href="./index.html?by=pi">View the PI ranking</a>.</p>
     </section>
-
-    <section class="pi-method">
-      <div><span class="eyebrow">HOW IT IS CALCULATED</span><h2>How the score works</h2><p>Each battle result is changed to a score from 0 to 100. First place gets 100, last place gets 0, and the other places fall between them.</p></div>
-      <div class="pi-weights">
-        <div><span>Average result</span><strong>40%</strong></div>
-        <div><span>Consistency</span><strong>25%</strong></div>
-        <div><span>Recent results · last 10 battles</span><strong>20%</strong></div>
-        <div><span>Participation · up to 50 battles</span><strong>15%</strong></div>
-      </div>
-      <p class="pi-method-note">For each battle, your place is changed into a score from 0 to 100. The number of teams or players in that battle is taken into account, so results from different-sized battles can be compared.</p>
-      <p class="pi-method-note"><strong>Battle score:</strong> (teams or players in that battle − your place) ÷ (teams or players in that battle − 1) × 100. First place gets 100; last place gets 0. Only results with a valid place in a battle with at least two entries are counted.</p>
-      <p class="pi-method-note"><strong>Average:</strong> the average of all battle scores. <strong>Consistency:</strong> 100 minus twice the population standard deviation of those scores, with a minimum of 0. In simple terms, the score is higher when your results stay closer to your average.</p>
-      <p class="pi-method-note"><strong>Recent:</strong> the average of your last 10 ranked battle results. <strong>Participation:</strong> your number of ranked results divided by 50, as a percentage, up to 100.</p>
-      <p class="pi-method-note"><strong>Final PI:</strong> Average × 40% + Consistency × 25% + Recent × 20% + Participation × 15%. A PI rank is shown after at least 10 ranked results. The PI is a statistic, not an official Lichess rating.</p>
-    </section>
-
-    <footer class="pi-footer"><span>ULTRAbullet Team Battles · Performance Index methodology</span><a href="./rankings.html">Back to rankings ↑</a></footer>
   </main>
-  <script src="js/performance-index.js" defer></script>
-
-  <footer class="site-credit-footer" aria-label="Website information">
-    <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span><span class="site-credit-detail">Built for the ULTRAbullet Team Battles community.</span></p>
-    <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+  <footer class="site-footer site-credit-footer" aria-label="Website information">
+    <div class="wrap">
+      <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span> Built for the ULTRAbullet Team Battles community. Results from <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess</a>; the results script is based on DarkOnCrack's project and used with permission.</p>
+      <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+    </div>
   </footer>
+  <script src="js/site.js"></script>
+  <script src="js/performance-index.js"></script>
 </body>
 </html>
