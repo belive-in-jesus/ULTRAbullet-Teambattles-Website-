@@ -26,20 +26,8 @@ jobs:
         run: python -m unittest discover -s scripts/tests -v
       - name: Check browser JavaScript syntax
         run: |
-          node --check docs/js/analytics.js
-          node --check docs/js/profile.js
-          node --check docs/js/battle.js
-          node --check docs/js/achievements.js
-          node --check docs/js/contributors.js
-          node --check docs/js/dashboard-analytics.js
-          node --check docs/js/performance-index.js
-          node --check docs/js/compare-core.js
-          node --check docs/js/compare.js
-          node --check docs/js/redesign-wireframes.js
-          node --check docs/preview/common.js
-          node --check docs/preview/rankings.js
-          node --check docs/preview/history.js
+          for f in docs/js/*.js; do node --check "$f"; done
       - name: Check inline browser JavaScript syntax
         run: python scripts/tests/check_inline_javascript.py
       - name: Run analytics regression tests
-        run: node --test scripts/tests/test_analytics.js scripts/tests/test_profile_integration.js scripts/tests/test_dashboard_analytics.js scripts/tests/test_battle_identity.js scripts/tests/test_compare.js scripts/tests/test_performance_index.js
+        run: node --test scripts/tests/test_analytics.js scripts/tests/test_profile_integration.js scripts/tests/test_battle_identity.js scripts/tests/test_compare.js scripts/tests/test_performance_index.js

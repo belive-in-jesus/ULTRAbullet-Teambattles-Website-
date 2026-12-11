@@ -3,154 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b12">
-  <meta name="description" content="How the UltraBullet Team Battles leaderboard collects tournaments and calculates rankings.">
-  <title>Information — UltraBullet Team Battles</title>
-  <link href="css/design-system.css" rel="stylesheet">
-  <style>
-    .info-main{padding-bottom:30px}
-    .info-hero{max-width:850px;margin:38px 0 34px}
-    .info-hero h1{margin:18px 0;font-size:clamp(2.8rem,6vw,5.2rem);line-height:.98;letter-spacing:-.065em}
-    .info-hero h1 em{font-style:normal;color:transparent;background:linear-gradient(100deg,#58d9e7,#7aa3ff 75%,#9b9bff);background-clip:text;-webkit-background-clip:text}
-    .info-hero p{max-width:760px;color:#a8b9ca;font-size:1rem;line-height:1.85}
-    .info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    .info-card{padding:24px;border:1px solid rgba(91,126,159,.3);border-radius:17px;background:linear-gradient(145deg,rgba(21,39,59,.84),rgba(13,24,39,.9));box-shadow:0 18px 48px rgba(0,0,0,.16)}
-    .info-card h2{margin:8px 0 11px;font-size:1.18rem;letter-spacing:-.03em}
-    .info-card p,.info-card li{color:#a8b9ca;font-size:.87rem;line-height:1.8}
-    .info-card p{margin:0}
-    .info-card ul{margin:10px 0 0;padding-left:19px}
-    .info-card li+li{margin-top:5px}
-    .info-kicker{color:var(--cyan);font-family:"DM Mono",monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase}
-    .info-wide{grid-column:1/-1}
-    .period-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
-    .period-item{padding:13px;border:1px solid rgba(111,148,182,.22);border-radius:11px;background:rgba(255,255,255,.025)}
-    .period-item strong{display:block;color:#eef6fc;font-size:.86rem}
-    .period-item span{display:block;margin-top:5px;color:#93aabd;font-size:.74rem;line-height:1.6}
-    .info-callout{margin-top:18px;padding:17px 19px;border-left:2px solid var(--cyan);border-radius:0 11px 11px 0;background:rgba(72,214,231,.055);color:#b5c7d5;font-size:.83rem;line-height:1.75}
-    .info-callout strong{color:#eff8fc}
-    .info-card a,.info-footer a{color:#72d9e6;text-underline-offset:3px}
-    .info-footer{margin-top:30px;padding-top:18px;border-top:1px solid rgba(112,149,180,.17);color:#8299ad;font-size:.75rem;line-height:1.8}
-    @media(max-width:760px){.info-grid{grid-template-columns:1fr}.info-wide{grid-column:auto}.period-list{grid-template-columns:1fr}.info-hero{margin-top:24px}.info-card{padding:20px}}
-  </style>
-  <link href="css/design-refresh.css" rel="stylesheet">
-  <link href="css/v2-visual-system.css" rel="stylesheet">
-  <link href="css/navigation-hubs.css" rel="stylesheet">
-  <link href="css/arena-design-system.css" rel="stylesheet">
-  <link href="css/site-footer.css" rel="stylesheet">
+  <meta name="theme-color" content="#0d0f13">
+  <meta name="description" content="How to join the UltraBullet Team Battles and how the leaderboard collects tournaments and calculates rankings.">
+  <title>About — UltraBullet Team Battles</title>
+  <link href="css/site.css" rel="stylesheet">
 </head>
-<body class="page-information">
-  <main class="shell info-main">
-    <nav class="masthead" aria-label="Main navigation">
-      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home">
-        <span class="brand-emblem"><span class="brand-logo-mark" aria-hidden="true">UB</span></span>
-        <span class="brand-copy"><strong>ULTRAbullet</strong><small>TEAM BATTLES</small></span>
-      </a>
-      <div class="mast-actions primary-nav">
-        <a class="nav-link" href="./index.html">Overview</a>
-        <a class="nav-link" href="./rankings.html">Rankings</a>
-        <a class="nav-link" href="./performance-index.html">Performance</a>
-        <a class="nav-link" href="./analytics.html">Analytics</a>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home"><span class="brand-mark" aria-hidden="true">UB</span>UltraBullet <small>Team Battles</small></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a class="nav-link" href="./index.html">Rankings</a>
         <a class="nav-link" href="./compare.html">Compare</a>
-        <a class="nav-link" href="./records.html">Records</a>
-        <a class="nav-link" href="./index.html#official-community">Community</a>
-        <a class="nav-link active" href="./information.html" aria-current="page">Guide</a>
+        <a class="nav-link" href="./history.html">History</a>
+        <a class="nav-link active" href="./information.html" aria-current="page">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="page-head" style="margin-top:34px">
+      <div>
+        <h1>About the battles</h1>
+        <p class="lede">A friendly, recurring UltraBullet team battle series on Lichess, open to every team and anyone who enjoys ultrafast chess. This page explains how to join and how the leaderboard works.</p>
+        <ul class="toc" aria-label="On this page">
+          <li><a href="#join">Join</a></li><li><a href="#points">Which battles count</a></li><li><a href="#periods">Ranking periods</a></li>
+          <li><a href="#metrics">PI &amp; contributions</a></li><li><a href="#updates">Updates &amp; data quality</a></li><li><a href="#profiles">Profiles &amp; reports</a></li><li><a href="#project">Project</a></li>
+        </ul>
       </div>
-    </nav>
+    </div>
 
-    <section class="info-hero">
-      <span class="eyebrow">THE COMPETITIVE ULTRABULLET COMMUNITY</span>
-      <h1>Understand the <em>leaderboard.</em></h1>
-      <p>This page explains which battles count, how the rankings work and what the stats mean. We want every result to be clear and easy to check.</p>
+    <section id="join" style="margin-top:28px" aria-labelledby="join-title">
+      <div class="two-col">
+        <div class="card card-pad">
+          <h2 id="join-title">Join in</h2>
+          <p class="lede" style="margin-bottom:14px">Join the official team on Lichess and register for the next battle from its tournament list. All teams are welcome — competitive squads, casual groups and anyone who enjoys ultrafast chess.</p>
+          <a class="btn btn-primary" href="https://lichess.org/team/official-ultrabullet-teambattles" target="_blank" rel="noopener noreferrer">Official Lichess team ↗</a>
+          <a class="btn" href="https://lichess.org/team/official-ultrabullet-teambattles/tournaments" target="_blank" rel="noopener noreferrer">Upcoming battles ↗</a>
+        </div>
+        <div class="card">
+          <div class="card-title">Typical format <span class="meta">from recent listings</span></div>
+          <ul class="records">
+            <li><span class="label">Time control</span><span class="holder">UltraBullet ¼+0</span></li>
+            <li><span class="label">Type</span><span class="holder">Rated team arena</span></li>
+            <li><span class="label">Duration</span><span class="holder">90 minutes</span></li>
+            <li><span class="label">Leaders per team</span><span class="holder">20</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">These details come from recent regular battles. Special events may differ, so always check the Lichess tournament page, which is authoritative for its own event.</p>
     </section>
 
-    <section class="info-grid" aria-label="Leaderboard information">
-      <article class="info-card">
-        <span class="info-kicker">01 / Which battles count?</span>
-        <h2>Which battles count?</h2>
+    <div class="prose">
+      <section id="points" aria-labelledby="points-title">
+        <h2 id="points-title">Which battles count and how points work</h2>
         <p>We count finished, numbered ULTRAbullet Team Battles created by the tournament organiser. A battle must use the regular title format and have a finished status on Lichess.</p>
         <ul>
           <li>Regular numbered Team Battles are included.</li>
-          <li>Unnumbered and special events are excluded.</li>
-          <li>Alliance, qualification, Christmas, Daily Arena and restarted events do not add points to the regular rankings.</li>
+          <li>Unnumbered and special events are excluded: alliance, qualification, Christmas, Daily Arena and restarted events do not add points to the regular rankings.</li>
         </ul>
-      </article>
-
-      <article class="info-card">
-        <span class="info-kicker">02 / Points</span>
-        <h2>How are points counted?</h2>
         <p>Points come from the results published on Lichess. Team rankings use team points; player rankings use each player's points. All counted battles add to the all-time totals.</p>
         <ul>
           <li><strong>Battles played:</strong> numbered battles with a recorded result.</li>
           <li><strong>Average points:</strong> points divided by recorded battles played.</li>
-          <li><strong>Top-three finishes:</strong> finishes in the top three; first places are counted separately.</li>
+          <li><strong>Podiums:</strong> finishes in the top three; first places (wins) are counted separately.</li>
         </ul>
-      </article>
+      </section>
 
-      <article class="info-card info-wide">
-        <span class="info-kicker">03 / Ranking periods</span>
-        <h2>All-time, monthly and seasonal rankings</h2>
-        <p>You can view the same results over three time periods. Months use the UTC calendar. Seasons use the official battle numbers, even when some results are missing.</p>
-        <div class="period-list">
-          <div class="period-item"><strong>All-time</strong><span>Every numbered battle in the archive.</span></div>
-          <div class="period-item"><strong>Monthly</strong><span>Battles grouped by month using UTC time.</span></div>
-          <div class="period-item"><strong>Seasonal</strong><span>Each season covers 50 battle numbers: Season 1 = 1–50, Season 2 = 51–100, and so on.</span></div>
-        </div>
-        <div class="info-callout"><strong>Important:</strong> A missing battle number does not move later battles into another season. The gap stays in its original place.</div>
-      </article>
+      <section id="periods" aria-labelledby="periods-title">
+        <h2 id="periods-title">All-time, seasonal and monthly rankings</h2>
+        <p>The ranking can show the same results over three time periods — choose one in the period menu above the table.</p>
+        <ul>
+          <li><strong>All-time:</strong> every numbered battle in the archive.</li>
+          <li><strong>Seasonal:</strong> each season covers 50 battle numbers: Season 1 = 1–50, Season 2 = 51–100, and so on.</li>
+          <li><strong>Monthly:</strong> battles grouped by month using UTC time.</li>
+        </ul>
+        <p class="callout"><strong>Important:</strong> a missing battle number does not move later battles into another season. The gap stays in its original place.</p>
+      </section>
 
-      <article class="info-card">
-        <span class="info-kicker">04 / Updates</span>
-        <h2>When is the data refreshed?</h2>
-        <p>The data is updated automatically twice a day, at 06:15 and 18:15 Berlin time. The home page shows when the latest successful update took place.</p>
-        <p style="margin-top:10px">This is a public website. No Lichess API token is stored in its files or shown to visitors.</p>
-      </article>
+      <section id="metrics" aria-labelledby="metrics-title">
+        <h2 id="metrics-title">Performance Index and contributions</h2>
+        <p><strong>Performance Index (PI)</strong> is a 0–100 score that compares results from battles of different sizes, combining average result, consistency, recent form and participation. It is a separate view and does not replace the points ranking; a full PI rank needs at least 10 ranked battle results. <a href="./performance-index.html">Read the full PI calculation</a>.</p>
+        <p><strong>Contributions</strong> are the points a player scored for the teams they represented, summed over their career. They are based on the players listed in each battle's team results, which are not full team rosters. <a href="./contributors.html">Contributor details</a>.</p>
+      </section>
 
-      <article class="info-card">
-        <span class="info-kicker">05 / Data quality</span>
-        <h2>How should gaps be understood?</h2>
-        <p>We can only show battles that we can find and whose results we can read. The current season view shows missing battle numbers when known. A missing result does not mean that a player or team scored zero points.</p>
-      </article>
+      <section id="updates" aria-labelledby="updates-title">
+        <h2 id="updates-title">Updates and data quality</h2>
+        <p>The data is updated automatically twice a day, at 06:15 and 18:15 Berlin time. The rankings page shows when the latest successful update took place and warns when the data is out of date.</p>
+        <p>We can only show battles that we can find and whose results we can read. A missing result does not mean that a player or team scored zero points; stats use only the results that are available in the archive.</p>
+        <p>This is a public website. No Lichess API token is stored in its files or shown to visitors.</p>
+      </section>
 
-      <article class="info-card">
-        <span class="info-kicker">06 / Profile analytics</span>
-        <h2>How should profile charts be read?</h2>
-        <p>Player and team profiles show points over time, finish places, monthly points, battle activity and season results. You can choose a time period, and the score chart can also show only recent battles.</p>
+      <section id="profiles" aria-labelledby="profiles-title">
+        <h2 id="profiles-title">Profiles, battle reports and rank history</h2>
+        <p>Every team and player has a profile with points over time, finish places, monthly points, battle activity, season results and battle history. Open one by clicking a name in the ranking.</p>
         <ul>
           <li><strong>Top-three rate:</strong> the share of recorded battles finished in the top three.</li>
           <li><strong>Monthly points:</strong> points earned in battles that started during that UTC month.</li>
           <li><strong>Activity calendar:</strong> each square shows how many recorded battles took place on that UTC date. Days without a tournament do not count as missed results.</li>
           <li><strong>Season stats:</strong> each season covers 50 numbered battles. A player or team may have played in fewer than 50.</li>
+          <li><strong>Rank history:</strong> the overall all-time place after the last available battle in each 50-battle season — not the place in one tournament. Lower is better.</li>
         </ul>
-        <div class="info-callout"><strong>Data note:</strong> Missing results are not counted as zero points. Stats use only the results that are available in the archive.</div>
-      </article>
+        <p>Open <a href="./history.html#archive">History → Battle archive</a> and select a battle to see its report with team and player results, the number of participants and a link to the Lichess tournament. Battle reports and rank history are created during a successful data update, so a new report may appear only after the next update.</p>
+      </section>
 
-      <article class="info-card">
-        <span class="info-kicker">07 / Battle reports & rank history</span>
-        <h2>Explore individual battles and ranking development</h2>
-        <p>Open <strong>Overview → Battle history</strong> and select a battle to see its report. The report shows team and player results, the number of participants and a link to the Lichess tournament. Full results load when you open the report.</p>
-        <p style="margin-top:10px">On a team or player profile, the <strong>Performance over time</strong> chart can show points or the all-time rank. Rank history shows the overall place after the last available battle in each 50-battle season. It is not the place in one tournament. Lower rank numbers mean a better place.</p>
-        <div class="info-callout"><strong>Data note:</strong> Battle reports and rank history are created during a successful data update. A new report may not appear until the next update has finished.</div>
-      </article>
-
-      <article class="info-card info-wide">
-        <span class="info-kicker">08 / Project</span>
-        <h2>About this leaderboard</h2>
-        <p>This is an independent community website for recurring Lichess UltraBullet Team Battles. It brings results together in one searchable archive. It is not an official Lichess rating or title system.</p>
-        <p style="margin-top:10px">Every team and player has a profile page with results, stats, recent form and battle history. Open a team or player from a leaderboard or the Hall of Fame to view its profile.</p>
-        <p style="margin-top:10px">The first letter of each player or team name is used instead of Lichess profile or team flair. This mark is only for display; names and Lichess links stay the same.</p>
-        <p style="margin-top:10px">The results script is based on <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">DarkOnCrack's Gift For Nathanael</a>, used with permission. Tournament play and results remain on <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess.org</a>.</p>
-        <div class="info-callout">For the latest standings and the full tournament archive, return to the <a href="./index.html">Leaderboard</a>.</div>
-      </article>
-    </section>
-
-    <footer class="info-footer">
-      UltraBullet Team Battles · Community statistics dashboard · Rankings use the numbered tournament results in the archive.
-    </footer>
+      <section id="project" aria-labelledby="project-title">
+        <h2 id="project-title">About this project</h2>
+        <p>This is an independent community website for the recurring Lichess UltraBullet Team Battles organised by Nathanael01. It brings results together in one searchable archive. It is not an official Lichess rating or title system.</p>
+        <p>The first letter of each player or team name is used instead of Lichess profile or team flair. This mark is only for display; names and Lichess links stay the same.</p>
+        <p>The results script is based on <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">DarkOnCrack's Gift For Nathanael</a>, used with permission. Tournament play and results remain on <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess.org</a>.</p>
+      </section>
+    </div>
   </main>
-
-  <footer class="site-credit-footer" aria-label="Website information">
-    <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span><span class="site-credit-detail">Built for the ULTRAbullet Team Battles community.</span></p>
-    <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+  <footer class="site-footer site-credit-footer" aria-label="Website information">
+    <div class="wrap">
+      <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span> Built for the ULTRAbullet Team Battles community. Results from <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess</a>; the results script is based on DarkOnCrack's project and used with permission.</p>
+      <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+    </div>
   </footer>
+  <script src="js/site.js"></script>
 </body>
 </html>

@@ -8,22 +8,23 @@ A standalone website for the recurring UltraBullet team battles organised by **N
 
 - Combined team and individual points across matching finished UltraBullet tournaments
 - Searchable team/player standings with all-time, monthly and 50-battle seasonal rankings, sort controls, pagination and CSV export
-- Homepage dashboard with current-season progress, latest indexed battle, global monthly activity charts, active player/team trends, seasonal comparisons, all-time top-five rankings and career-record highlights
+- Ranking-first homepage: the all-time ranking is the main element, with one control bar for Teams/Players, Points/Performance Index/Contributions, all-time/season/month periods, search, minimum battles, sortable columns, pagination, CSV export and shareable URLs (`?show=players&by=pi&period=season-14`)
 - Head-to-head team/player comparisons with shared-battle results, placement advantages and season-by-season PI history
 - Performance Index leaderboards with historical profile checkpoints and season-only PI comparisons
-- Hall of Fame with season champions, podiums and automatically updated career records
+- History page with season champions and top-three finishes, all-time records, monthly activity and the searchable battle archive
 - Global contributor leaderboard ranking players by listed career contribution points, battle appearances, teams represented and average contribution
 - Dedicated shareable team and player profiles with score-trend charts, finish-distribution donuts, monthly point charts, 52-week activity heatmaps, season-by-season comparisons, period filters, paginated battle history, career achievement badges and historical team-contributor statistics
 - Compact first-character profile lookup indexes to resolve direct profile URLs without downloading the full leaderboard
 - Searchable battle archive linking back to the original Lichess tournaments
 - Information page explaining eligibility, ranking periods, points and data refreshes
-- V2 visual system with distinct dashboard, profile, Hall of Fame and editorial page layouts, responsive navigation and accessible interaction states
+- One calm design system (`docs/css/site.css`) with a four-item navigation (Rankings · Compare · History · About), responsive layouts and accessible interaction states
 - Automatic refresh twice daily through GitHub Actions
 - Public, static frontend; no Lichess token is exposed to website visitors
 
 ## Repository layout
 
-- `docs/` — GitHub Pages dashboard (`index.html`), Hall of Fame (`hall-of-fame.html`), achievements directory (`achievements.html`), global contributor leaderboard (`contributors.html`), methodology page (`information.html`), shareable analytics profiles (`profile.html`) and generated JSON data (including compact dashboard analytics under `data/analytics/`)
+- `docs/` — GitHub Pages site: rankings (`index.html`), history & records (`history.html`), about & methodology (`information.html`), head-to-head (`compare.html`), shareable profiles (`profile.html`), battle reports (`battle.html`), Performance Index explanation (`performance-index.html`), contributor details (`contributors.html`), achievements (`achievements.html`) and generated JSON data (including compact analytics under `data/analytics/`). `rankings.html`, `records.html`, `hall-of-fame.html` and `analytics.html` redirect to their new locations.
+- `docs/css/site.css` and `docs/js/site.js` — shared design system and helpers; page-specific layers are `docs/css/page-*.css`
 - `scripts/discover.py` — finds finished regular ULTRAbullet Team Battles with their official ordinal battle number
 - `scripts/fetch_worker.py` — fetches each tournament's individual and team results
 - `scripts/aggregate.py` — combines scores, calculates career and period statistics, and generates profile shards, the Hall of Fame, the global contributor leaderboard and compact dashboard analytics datasets

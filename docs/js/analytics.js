@@ -8,15 +8,17 @@
 })(typeof window !== "undefined" ? window : null, function () {
   "use strict";
 
+  // Matches css/site.css: one amber accent, neutral grey-blue secondary, podium metals.
   const COLORS = {
-    cyan: "#70e2e8",
-    blue: "#7f9fff",
-    violet: "#b19cff",
-    gold: "#efc47c",
-    green: "#78d6b1",
-    muted: "#91a7bc",
-    grid: "rgba(151, 178, 203, .16)",
-    track: "rgba(151, 178, 203, .12)"
+    accent: "#ffb547",
+    secondary: "#8ea0b8",
+    gold: "#ffcf5a",
+    silver: "#c9d1de",
+    bronze: "#d99a6c",
+    outside: "#3a4250",
+    surface: "#14171d",
+    grid: "rgba(167, 175, 189, .14)",
+    track: "rgba(167, 175, 189, .10)"
   };
 
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -105,10 +107,10 @@
     const recentPoints = recentScores.reduce((sum, score) => sum + score, 0);
     const rankCounts = [
       { key: "first", label: "1st place", count: ranks.filter(rank => rank === 1).length, color: COLORS.gold },
-      { key: "second", label: "2nd place", count: ranks.filter(rank => rank === 2).length, color: COLORS.blue },
-      { key: "third", label: "3rd place", count: ranks.filter(rank => rank === 3).length, color: COLORS.violet },
-      { key: "top10", label: "4th–10th", count: ranks.filter(rank => rank >= 4 && rank <= 10).length, color: COLORS.cyan },
-      { key: "outside", label: "11th+", count: ranks.filter(rank => rank >= 11).length, color: "#53677f" }
+      { key: "second", label: "2nd place", count: ranks.filter(rank => rank === 2).length, color: COLORS.silver },
+      { key: "third", label: "3rd place", count: ranks.filter(rank => rank === 3).length, color: COLORS.bronze },
+      { key: "top10", label: "4th–10th", count: ranks.filter(rank => rank >= 4 && rank <= 10).length, color: COLORS.secondary },
+      { key: "outside", label: "11th+", count: ranks.filter(rank => rank >= 11).length, color: COLORS.outside }
     ];
     const months = groupMonths(ordered);
     const seasons = groupSeasons(ordered);
@@ -226,7 +228,7 @@
     }).join("");
     const circles = series.length <= 48 ? series.map(point => {
       const label = "#" + (battleNumber(point.row) || "?") + " · " + Math.round(point.score).toLocaleString() + " points";
-      return '<circle cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="3.6" fill="' + COLORS.cyan + '" stroke="#0b1523" stroke-width="2"><title>' + escapeHtml(label) + '</title></circle>';
+      return '<circle cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="3.4" fill="' + COLORS.accent + '" stroke="' + COLORS.surface + '" stroke-width="2"><title>' + escapeHtml(label) + '</title></circle>';
     }).join("") : "";
     const labels = [0, Math.floor((visible.length - 1) / 2), visible.length - 1]
       .filter((index, position, array) => array.indexOf(index) === position)
@@ -236,10 +238,10 @@
         return '<text x="' + series[index].x.toFixed(1) + '" y="' + (height - 18) + '" text-anchor="middle" class="analytics-axis-label">' + escapeHtml(label) + '</text>';
       }).join("");
     return '<svg class="analytics-svg analytics-line-svg" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="Score trend across ' + visible.length + ' battles">' +
-      '<defs><linearGradient id="score-area-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + COLORS.cyan + '" stop-opacity=".34"/><stop offset="100%" stop-color="' + COLORS.blue + '" stop-opacity=".015"/></linearGradient><linearGradient id="score-line-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="' + COLORS.cyan + '"/><stop offset="100%" stop-color="' + COLORS.violet + '"/></linearGradient></defs>' +
+      '<defs><linearGradient id="score-area-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + COLORS.accent + '" stop-opacity=".22"/><stop offset="100%" stop-color="' + COLORS.accent + '" stop-opacity="0"/></linearGradient></defs>' +
       grid +
-      '<line x1="' + left + '" y1="' + averageY.toFixed(1) + '" x2="' + (width - right) + '" y2="' + averageY.toFixed(1) + '" stroke="' + COLORS.gold + '" stroke-width="1.5" stroke-dasharray="5 6" opacity=".9"><title>Average: ' + Math.round(average).toLocaleString() + ' points</title></line>' +
-      '<path d="' + area + '" fill="url(#score-area-gradient)"/><path d="' + path + '" fill="none" stroke="url(#score-line-gradient)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<line x1="' + left + '" y1="' + averageY.toFixed(1) + '" x2="' + (width - right) + '" y2="' + averageY.toFixed(1) + '" stroke="' + COLORS.secondary + '" stroke-width="1.5" stroke-dasharray="5 6" opacity=".9"><title>Average: ' + Math.round(average).toLocaleString() + ' points</title></line>' +
+      '<path d="' + area + '" fill="url(#score-area-gradient)"/><path d="' + path + '" fill="none" stroke="' + COLORS.accent + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
       circles + labels +
       '</svg>';
   }
@@ -282,7 +284,7 @@
       return '<g><rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barWidth.toFixed(1) + '" height="' + Math.max(2, barHeight).toFixed(1) + '" rx="4" fill="url(#monthly-gradient)"><title>' + escapeHtml(label) + '</title></rect><text x="' + (x + barWidth / 2).toFixed(1) + '" y="' + (height - 17) + '" text-anchor="middle" class="analytics-axis-label">' + escapeHtml(item.label) + '</text></g>';
     }).join("");
     return '<svg class="analytics-svg analytics-monthly-svg" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="Monthly points across the latest ' + visible.length + ' months">' +
-      '<defs><linearGradient id="monthly-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + COLORS.violet + '"/><stop offset="100%" stop-color="' + COLORS.blue + '" stop-opacity=".45"/></linearGradient></defs>' +
+      '<defs><linearGradient id="monthly-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + COLORS.accent + '"/><stop offset="100%" stop-color="' + COLORS.accent + '" stop-opacity=".4"/></linearGradient></defs>' +
       grid + bars + '</svg>';
   }
 
@@ -317,9 +319,9 @@
       const weekday = day % 7;
       const count = counts.get(at) || 0;
       const level = count === 0 ? 0 : count === 1 ? 1 : count === 2 ? 2 : count <= 4 ? 3 : 4;
-      const fills = ["rgba(145,171,199,.09)", "rgba(80,190,196,.35)", "rgba(80,190,196,.58)", "rgba(107,154,242,.78)", "#b09cff"];
+      const fills = ["rgba(167,175,189,.08)", "rgba(255,181,71,.28)", "rgba(255,181,71,.5)", "rgba(255,181,71,.75)", COLORS.accent];
       const dateLabel = date.toISOString().slice(0, 10);
-      cells.push('<rect x="' + (31 + week * 14) + '" y="' + (25 + weekday * 14) + '" width="10" height="10" rx="2" fill="' + fills[level] + '" stroke="rgba(145,171,199,.08)"><title>' + dateLabel + " · " + count + (count === 1 ? " battle" : " battles") + '</title></rect>');
+      cells.push('<rect x="' + (31 + week * 14) + '" y="' + (25 + weekday * 14) + '" width="10" height="10" rx="2" fill="' + fills[level] + '" stroke="rgba(255,255,255,.03)"><title>' + dateLabel + " · " + count + (count === 1 ? " battle" : " battles") + '</title></rect>');
       if (date.getUTCDate() === 1) monthLabels.push('<text x="' + (31 + week * 14) + '" y="13" class="analytics-axis-label">' + date.toLocaleDateString("en", { month: "short", timeZone: "UTC" }) + '</text>');
     }
     const dayLabels = ["M", "W", "F"].map((label, index) => '<text x="14" y="' + (33 + index * 28) + '" class="analytics-axis-label">' + label + '</text>').join("");

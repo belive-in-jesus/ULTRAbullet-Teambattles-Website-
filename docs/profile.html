@@ -3,209 +3,253 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b12">
-  <meta name="description" content="Team and player profiles for the Lichess UltraBullet Team Battles.">
-  <title>Team or Player Profile — UltraBullet Team Battles</title>
-  <link href="css/design-system.css" rel="stylesheet">
-  <link href="css/design-refresh.css" rel="stylesheet">
-  <link href="css/profile.css" rel="stylesheet">
-  <link href="css/v2-visual-system.css" rel="stylesheet">
-  <link href="css/profile-analytics.css" rel="stylesheet">
-  <link href="css/navigation-hubs.css" rel="stylesheet">
-  <link href="css/arena-design-system.css" rel="stylesheet">
-  <link href="css/site-footer.css" rel="stylesheet">
+  <meta name="theme-color" content="#0d0f13">
+  <meta name="description" content="Team and player profiles for the Lichess UltraBullet Team Battles: points, finishes, Performance Index, form and full battle history.">
+  <title>Profile — UltraBullet Team Battles</title>
+  <link href="css/site.css" rel="stylesheet">
+  <link href="css/page-profile.css" rel="stylesheet">
 </head>
-<body class="page-profile">
-  <main class="shell profile-shell">
-    <nav class="masthead" aria-label="Main navigation">
-      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home">
-        <span class="brand-emblem"><span class="brand-logo-mark" aria-hidden="true">UB</span></span>
-        <span class="brand-copy"><strong>ULTRAbullet</strong><small>TEAM BATTLES</small></span>
-      </a>
-      <div class="mast-actions primary-nav">
-        <a class="nav-link" href="./index.html">Overview</a>
-        <a class="nav-link active" href="./rankings.html" aria-current="page">Rankings</a>
-        <a class="nav-link" href="./performance-index.html">Performance</a>
-        <a class="nav-link" href="./analytics.html">Analytics</a>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home"><span class="brand-mark" aria-hidden="true">UB</span>UltraBullet <small>Team Battles</small></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a class="nav-link active" href="./index.html" aria-current="page">Rankings</a>
         <a class="nav-link" href="./compare.html">Compare</a>
-        <a class="nav-link" href="./records.html">Records</a>
-        <a class="nav-link" href="./index.html#official-community">Community</a>
-        <a class="nav-link" href="./information.html">Guide</a>
-      </div>
-    </nav>
+        <a class="nav-link" href="./history.html">History</a>
+        <a class="nav-link" href="./information.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap profile" id="main">
+    <a class="back-link" id="profile-back-link" href="./index.html">← All rankings</a>
 
-    <section class="profile-hero">
-      <div class="profile-hero-copy">
-        <span class="eyebrow" id="profile-kind">TEAM OR PLAYER PROFILE</span>
-        <div class="profile-title-row"><span class="profile-initial-mark" id="profile-initial" aria-hidden="true">?</span><h1 id="profile-name">Loading profile…</h1></div>
-        <p class="lede" id="profile-description">Loading results from the UltraBullet Team Battles archive.</p>
-        <div class="profile-actions">
-          <a class="primary-action" id="lichess-profile-link" href="#" target="_blank" rel="noopener noreferrer">Open on Lichess ↗</a>
-          <button class="secondary-action" id="share-profile" type="button">Copy profile link</button>
-          <a class="secondary-action" href="./index.html#leaderboard">Back to leaderboard</a>
-          <a class="secondary-action" id="compare-profile-link" href="./compare.html">Compare profile ↗</a>
+    <!-- Identity -->
+    <div class="profile-head">
+      <div class="profile-identity">
+        <span class="profile-initial-mark" id="profile-initial" aria-hidden="true">?</span>
+        <div class="profile-identity-copy">
+          <span class="chip profile-kind" id="profile-kind">Profile</span>
+          <h1 id="profile-name">Loading profile…</h1>
+          <p class="lede" id="profile-description">Loading results from the UltraBullet Team Battles archive.</p>
         </div>
-        <p class="profile-feedback" id="profile-feedback" aria-live="polite"></p>
       </div>
-      <aside class="profile-identity-card">
-        <span class="note-label">ALL-TIME POSITION</span>
-        <strong id="profile-rank">—</strong>
-        <span id="profile-rank-caption">Current place by total points</span>
-        <div class="identity-divider"></div>
-        <span class="identity-label">LAST RECORDED BATTLE</span>
-        <strong class="identity-secondary" id="profile-last-active">—</strong>
-      </aside>
+      <div class="profile-actions">
+        <a class="btn btn-primary" id="lichess-profile-link" href="#" target="_blank" rel="noopener noreferrer">Open on Lichess ↗</a>
+        <a class="btn" id="compare-profile-link" href="./compare.html">Compare</a>
+        <button class="btn" id="share-profile" type="button">Copy link</button>
+      </div>
+    </div>
+    <p class="profile-feedback" id="profile-feedback" aria-live="polite"></p>
+
+    <!-- Period filter: applies to every statistic below except the all-time place -->
+    <div class="profile-toolbar" role="group" aria-label="Statistics period">
+      <label class="profile-field"><span>Period</span>
+        <select id="history-period" class="field">
+          <option value="all">All-time</option><option value="month">Monthly</option><option value="season">Seasonal</option><option value="last10">Last 10 battles</option><option value="last25">Last 25 battles</option><option value="last50">Last 50 battles</option>
+        </select>
+      </label>
+      <label class="profile-field hidden" id="specific-period-wrap"><span>Selection</span><select id="specific-period" class="field"></select></label>
+      <span class="meta profile-period-caption" id="profile-period-caption">All recorded battles</span>
+    </div>
+
+    <!-- Key numbers -->
+    <div class="stat-grid profile-stats" aria-label="Key statistics">
+      <div class="profile-stat profile-stat-rank">
+        <div class="status-label">All-time place</div>
+        <div class="status-value num" id="profile-rank">—</div>
+        <div class="status-sub" id="profile-rank-caption">Current place by total points</div>
+      </div>
+      <div class="profile-stat">
+        <div class="status-label">Total points</div>
+        <div class="status-value num" id="stat-points">—</div>
+        <div class="status-sub" id="stat-points-caption">Total score</div>
+      </div>
+      <div class="profile-stat">
+        <div class="status-label">Battles</div>
+        <div class="status-value num" id="stat-battles">—</div>
+        <div class="status-sub">With recorded results</div>
+      </div>
+      <div class="profile-stat">
+        <div class="status-label">Avg points</div>
+        <div class="status-value num" id="stat-average">—</div>
+        <div class="status-sub">Per battle</div>
+      </div>
+      <div class="profile-stat">
+        <div class="status-label">Top-three finishes</div>
+        <div class="status-value num" id="stat-podiums">—</div>
+        <div class="status-sub" id="stat-podium-caption">Top-three places</div>
+      </div>
+      <div class="profile-stat">
+        <div class="status-label">Last battle</div>
+        <div class="status-value num" id="profile-last-active">—</div>
+        <div class="status-sub">Most recent result</div>
+      </div>
+    </div>
+
+    <!-- Main chart -->
+    <section class="profile-section" id="competitive-trajectory" aria-labelledby="trajectory-title">
+      <div class="section-head">
+        <div><h2 id="trajectory-title">Performance over time</h2><p>Points in each battle, or the all-time place after each season (lower is better).</p></div>
+      </div>
+      <div class="card profile-chart-card">
+        <div class="profile-card-bar">
+          <div class="seg" role="group" aria-label="Choose performance chart">
+            <button class="chart-mode-button active" id="chart-mode-score" type="button" aria-pressed="true">Score</button>
+            <button class="chart-mode-button" id="chart-mode-rank" type="button" aria-pressed="false">All-time place</button>
+          </div>
+          <label class="profile-field" id="trend-range-wrap" for="trend-range"><span class="sr-only">Chart range</span><select id="trend-range" class="field"><option value="10">Last 10 battles</option><option value="25" selected>Last 25 battles</option><option value="50">Last 50 battles</option><option value="100">Last 100 battles</option><option value="all">Full selected period</option></select></label>
+        </div>
+        <div class="profile-chart" id="profile-chart" aria-label="Recent battle score chart">
+          <div class="profile-loading">Loading battle history…</div>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-line"></i><span id="chart-legend-primary">Score per battle</span></span>
+          <span id="chart-legend-secondary-wrap"><i class="legend-average"></i><span id="chart-legend-secondary">Period average</span></span>
+          <span class="chart-legend-range num" id="chart-range">No data</span>
+        </div>
+      </div>
     </section>
 
-    <section class="profile-stats" aria-label="Competitor statistics">
-      <article class="profile-stat"><span>Total points</span><strong id="stat-points">—</strong><small id="stat-points-caption">Total score</small></article>
-      <article class="profile-stat"><span>Battles played</span><strong id="stat-battles">—</strong><small>Numbered battles with recorded results</small></article>
-      <article class="profile-stat"><span>Average points</span><strong id="stat-average">—</strong><small>Points per battle</small></article>
-      <article class="profile-stat"><span>Top-three finishes</span><strong id="stat-podiums">—</strong><small id="stat-podium-caption">Top-three places</small></article>
-    </section>
-
-    <section class="profile-section">
-      <div class="profile-section-heading">
-        <div><span class="eyebrow">ALL-TIME RESULTS</span><h2>Results and records</h2></div>
-        <span class="profile-section-note" id="profile-period-caption">All recorded battles</span>
+    <!-- Form and records -->
+    <section class="profile-section" id="performance-analytics" aria-labelledby="analytics-title">
+      <div class="section-head">
+        <div><h2 id="analytics-title">Form and records</h2><p>Recent form, best results and finish places for the selected period.</p></div>
+        <span class="chip" id="analytics-period-label">All-time data</span>
       </div>
+
+      <div class="stat-grid profile-form" aria-label="Recent performance insights">
+        <div class="profile-stat">
+          <div class="status-label">Last 10 · avg points</div>
+          <div class="status-value num" id="analytics-recent-average">—</div>
+          <div class="status-sub" id="analytics-average-delta">Compared with the average for this period</div>
+        </div>
+        <div class="profile-stat">
+          <div class="status-label">Last 10 · top-three rate</div>
+          <div class="status-value num" id="analytics-recent-podium-rate">—</div>
+          <div class="status-sub" id="analytics-recent-podium-caption">Top-three finishes</div>
+        </div>
+        <div class="profile-stat">
+          <div class="status-label">Current top-three streak</div>
+          <div class="status-value num" id="analytics-latest-streak">—</div>
+          <div class="status-sub">Numbered battles in a row</div>
+        </div>
+      </div>
+
       <div class="profile-record-grid" id="profile-records">
         <div class="profile-loading">Loading performance records…</div>
       </div>
+
+      <div class="two-col profile-analytics-grid">
+        <article class="card">
+          <div class="card-title"><span>Finish places</span><span class="meta num" id="analytics-ranked-count">—</span></div>
+          <div class="card-pad donut-layout">
+            <div class="donut-wrap" id="analytics-donut"><div class="profile-loading">Calculating placements…</div></div>
+            <div class="donut-legend" id="analytics-donut-legend"></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-title"><span>Points by month</span><span class="meta">Latest 12 months</span></div>
+          <div class="monthly-chart" id="analytics-monthly-chart"><div class="profile-loading">Preparing monthly data…</div></div>
+          <div class="card-foot meta" id="analytics-monthly-summary">—</div>
+        </article>
+      </div>
+
+      <article class="card profile-heatmap-card">
+        <div class="card-title"><span>Activity calendar</span><span class="meta">Last 52 weeks · UTC</span></div>
+        <div class="heatmap-wrap" id="analytics-heatmap"><div class="profile-loading">Preparing activity calendar…</div></div>
+        <div class="heatmap-legend card-foot meta"><span>Less</span><i class="heat-level-0"></i><i class="heat-level-1"></i><i class="heat-level-2"></i><i class="heat-level-3"></i><i class="heat-level-4"></i><span>More battles per day</span></div>
+      </article>
+
+      <details class="card profile-fold">
+        <summary class="card-title"><span>Season by season</span><span class="meta">Latest 8 seasons of 50 battles</span></summary>
+        <div class="table-scroll">
+          <table class="rank profile-table season-table"><thead><tr><th>Season</th><th class="number-cell">Battles</th><th class="number-cell">Points</th><th class="number-cell">Avg / battle</th><th class="number-cell">Top three</th><th class="number-cell">Podium rate</th></tr></thead><tbody id="analytics-season-rows"><tr><td colspan="6" class="profile-loading">Preparing season statistics…</td></tr></tbody></table>
+        </div>
+      </details>
     </section>
 
-    <section class="profile-section pi-profile-section" id="profile-performance-index" aria-labelledby="profile-pi-title">
-      <div class="profile-section-heading">
-        <div><span class="eyebrow">PERFORMANCE INDEX</span><h2 id="profile-pi-title">Performance Index</h2><p class="section-description">A separate score from 0 to 100. It helps compare results from battles of different sizes.</p></div>
-        <a class="profile-section-note" href="./performance-index.html">PI methodology ↗</a>
+    <!-- Performance Index -->
+    <section class="profile-section" id="profile-performance-index" aria-labelledby="profile-pi-title">
+      <div class="section-head">
+        <div><h2 id="profile-pi-title">Performance Index</h2><p>A separate score from 0 to 100 that compares results from battles of different sizes.</p></div>
+        <a class="section-link" href="./performance-index.html">How the PI works →</a>
       </div>
-      <div class="pi-profile-card" id="profile-pi-card">
+      <div class="card pi-profile-card" id="profile-pi-card">
         <div class="profile-loading">Loading Performance Index…</div>
       </div>
     </section>
 
-    <section class="profile-section" id="profile-achievements-section">
-      <div class="profile-section-heading">
-        <div><span class="eyebrow">BADGES</span><h2>Earned badges</h2><p class="section-description">Badges earned in numbered battles.</p></div>
-        <a class="profile-section-note" href="./achievements.html">Achievement guide ↗</a>
+    <!-- Battle history -->
+    <section class="profile-section" id="battle-history" aria-labelledby="history-title">
+      <div class="section-head">
+        <div><h2 id="history-title">Battle history</h2><p id="history-summary">Loading battle history…</p></div>
       </div>
-      <div class="achievement-badge-grid" id="profile-achievements">
-        <div class="profile-empty">Loading badges…</div>
+      <div class="controls">
+        <label class="search">
+          <span class="sr-only">Search battle</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="field" id="history-search" type="search" placeholder="Search battle name…" autocomplete="off">
+        </label>
+      </div>
+      <div class="board">
+        <div class="board-scroll">
+          <table class="rank profile-table history-table">
+            <thead><tr><th>Battle</th><th>Date</th><th class="number-cell">Finish</th><th class="number-cell">Points</th><th><span class="sr-only">Lichess</span></th></tr></thead>
+            <tbody id="history-rows"><tr><td colspan="5" class="profile-loading">Loading battle history…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="board-foot">
+          <span id="history-page-summary">—</span>
+          <div class="pager">
+            <button class="btn" id="history-prev" type="button" disabled>← Prev</button>
+            <span class="num" id="history-page">Page 1</span>
+            <button class="btn" id="history-next" type="button" disabled>Next →</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="profile-section" id="team-member-statistics">
-      <div class="profile-section-heading">
-        <div><span class="eyebrow">PLAYER CONTRIBUTIONS</span><h2 id="member-stat-title">Player contributions</h2><p class="section-description" id="member-stat-description">Past player lists from Lichess team results.</p></div>
+    <!-- Contributions -->
+    <section class="profile-section" id="team-member-statistics" aria-labelledby="member-stat-title">
+      <div class="section-head">
+        <div><h2 id="member-stat-title">Player contributions</h2><p id="member-stat-description">Past player lists from Lichess team results.</p></div>
+        <a class="section-link" href="./contributors.html">All contributors →</a>
       </div>
-      <article class="profile-panel">
-        <div class="history-summary" id="member-stat-summary">Loading player contributions…</div>
-        <div class="history-table-wrap">
-          <table class="profile-history-table">
+      <div class="board board-standalone">
+        <div class="board-foot board-head-note meta" id="member-stat-summary">Loading player contributions…</div>
+        <div class="board-scroll member-scroll">
+          <table class="rank profile-table member-table">
             <thead id="member-stat-head"></thead>
             <tbody id="member-stat-rows"><tr><td class="profile-loading">Loading contribution data…</td></tr></tbody>
           </table>
         </div>
-      </article>
-    </section>
-
-    <section class="profile-section" id="competitive-trajectory">
-      <div class="profile-section-heading analytics-heading">
-        <div><span class="eyebrow">RESULTS OVER TIME</span><h2>Performance over time</h2><p class="section-description">Switch between points in each battle and the all-time ranking. A lower rank number means a better place.</p></div>
-        <div class="chart-controls">
-          <div class="chart-mode-switch" role="group" aria-label="Choose performance chart">
-            <button class="chart-mode-button active" id="chart-mode-score" type="button" aria-pressed="true">Score</button>
-            <button class="chart-mode-button" id="chart-mode-rank" type="button" aria-pressed="false">All-time rank</button>
-          </div>
-          <label class="analytics-range-control" id="trend-range-wrap" for="trend-range"><span>Chart range</span><select id="trend-range" class="select-input"><option value="10">Last 10 battles</option><option value="25" selected>Last 25 battles</option><option value="50">Last 50 battles</option><option value="100">Last 100 battles</option><option value="all">Full selected period</option></select></label>
-        </div>
-      </div>
-      <article class="profile-panel analytics-chart-panel">
-        <div class="profile-chart analytics-line-chart" id="profile-chart" aria-label="Recent battle score chart">
-          <div class="profile-loading">Loading battle history…</div>
-        </div>
-        <div class="chart-legend analytics-legend">
-          <span><i class="analytics-legend-line"></i><span id="chart-legend-primary">Score per battle</span></span>
-          <span id="chart-legend-secondary-wrap"><i class="analytics-legend-average"></i><span id="chart-legend-secondary">Period average</span></span>
-          <span id="chart-range">No data</span>
-        </div>
-      </article>
-    </section>
-
-    <section class="profile-section analytics-section" id="performance-analytics" aria-labelledby="analytics-title">
-      <div class="profile-section-heading">
-        <div><span class="eyebrow">MORE STATS</span><h2 id="analytics-title">Form, consistency & activity</h2><p class="section-description">More stats based on the time period you selected.</p></div>
-        <span class="profile-section-note" id="analytics-period-label">ALL-TIME DATA</span>
-      </div>
-      <div class="analytics-insight-grid" aria-label="Recent performance insights">
-        <article class="analytics-insight insight-cyan"><span>LAST 10 · AVG POINTS</span><strong id="analytics-recent-average">—</strong><small id="analytics-average-delta">Compared with the average for this period</small></article>
-        <article class="analytics-insight insight-violet"><span>LAST 10 · TOP-THREE RATE</span><strong id="analytics-recent-podium-rate">—</strong><small id="analytics-recent-podium-caption">Top-three finishes</small></article>
-        <article class="analytics-insight insight-gold"><span>LATEST TOP-THREE STREAK</span><strong id="analytics-latest-streak">—</strong><small>Numbered battles in a row with a top-three finish</small></article>
-      </div>
-
-      <div class="analytics-grid">
-        <article class="profile-panel analytics-card">
-          <div class="analytics-card-heading"><div><span class="analytics-kicker">FINISH DISTRIBUTION</span><h3>Finish breakdown</h3></div><span class="analytics-card-note" id="analytics-ranked-count">—</span></div>
-          <div class="analytics-donut-layout"><div class="analytics-donut-wrap" id="analytics-donut"><div class="profile-loading">Calculating placements…</div></div><div class="analytics-donut-legend" id="analytics-donut-legend"></div></div>
-          <p class="analytics-footnote">Shows how often each finish place appears in the recorded results.</p>
-        </article>
-
-        <article class="profile-panel analytics-card">
-          <div class="analytics-card-heading"><div><span class="analytics-kicker">MONTHLY PERFORMANCE</span><h3>Points by month</h3></div><span class="analytics-card-note">LATEST 12 MONTHS</span></div>
-          <div class="analytics-chart-small" id="analytics-monthly-chart"><div class="profile-loading">Preparing monthly data…</div></div>
-          <div class="analytics-monthly-foot" id="analytics-monthly-summary">—</div>
-        </article>
-
-        <article class="profile-panel analytics-card analytics-wide">
-          <div class="analytics-card-heading"><div><span class="analytics-kicker">PARTICIPATION PATTERN</span><h3>Battle activity calendar</h3><p>Each square is one date in UTC. Brighter squares mean more battles were played.</p></div><span class="analytics-card-note">LAST 52 WEEKS</span></div>
-          <div class="analytics-heatmap-wrap" id="analytics-heatmap"><div class="profile-loading">Preparing activity calendar…</div></div>
-          <div class="analytics-heatmap-legend"><span>Less</span><i class="heat-level-0"></i><i class="heat-level-1"></i><i class="heat-level-2"></i><i class="heat-level-3"></i><i class="heat-level-4"></i><span>More battles</span></div>
-        </article>
-
-        <article class="profile-panel analytics-card analytics-wide">
-          <div class="analytics-card-heading"><div><span class="analytics-kicker">RESULTS BY SEASON</span><h3>Season-by-season performance</h3><p>Compare points, average score and top-three finishes across seasons of 50 battles.</p></div><span class="analytics-card-note">LATEST 8 SEASONS</span></div>
-          <div class="analytics-table-wrap"><table class="analytics-season-table"><thead><tr><th>Season</th><th class="number-cell">Battles</th><th class="number-cell">Points</th><th class="number-cell">Avg / battle</th><th class="number-cell">Top-three finishes</th><th class="number-cell">Podium rate</th></tr></thead><tbody id="analytics-season-rows"><tr><td colspan="6" class="profile-loading">Preparing season statistics…</td></tr></tbody></table></div>
-        </article>
       </div>
     </section>
 
-    <section class="profile-section" id="battle-history">
-      <div class="profile-section-heading">
-        <div><span class="eyebrow">BATTLE HISTORY</span><h2>Battle history</h2><p class="section-description">Browse the results and open each Lichess tournament.</p></div>
+    <!-- Badges -->
+    <section class="profile-section" id="profile-achievements-section" aria-labelledby="badges-title">
+      <div class="section-head">
+        <div><h2 id="badges-title">Badges</h2><p>Milestones reached in numbered battles.</p></div>
+        <a class="section-link" href="./achievements.html">Badge guide →</a>
       </div>
-      <article class="profile-panel history-panel">
-        <div class="history-controls">
-          <label class="history-control"><span>Period</span><select id="history-period" class="select-input">
-            <option value="all">All-time</option><option value="month">Monthly</option><option value="season">Seasonal</option><option value="last10">Last 10 battles</option><option value="last25">Last 25 battles</option><option value="last50">Last 50 battles</option>
-          </select></label>
-          <label class="history-control hidden" id="specific-period-wrap"><span>Selection</span><select id="specific-period" class="select-input"></select></label>
-          <label class="history-search"><span>Search battle</span><input id="history-search" type="search" placeholder="Search battle name…"></label>
-        </div>
-        <div class="history-summary" id="history-summary">Loading battle history…</div>
-        <div class="history-table-wrap">
-          <table class="profile-history-table">
-            <thead><tr><th>Battle</th><th>Date</th><th class="number-cell">Finish</th><th class="number-cell">Points</th><th></th></tr></thead>
-            <tbody id="history-rows"><tr><td colspan="5" class="profile-loading">Loading battle history…</td></tr></tbody>
-          </table>
-        </div>
-        <div class="history-pagination">
-          <span id="history-page-summary">—</span>
-          <div><button class="page-button" id="history-prev" type="button" disabled>← Previous</button><span id="history-page">Page 1</span><button class="page-button" id="history-next" type="button" disabled>Next →</button></div>
-        </div>
-      </article>
+      <div class="badge-grid" id="profile-achievements">
+        <div class="profile-empty">Loading badges…</div>
+      </div>
     </section>
 
-    <footer class="profile-footer">
-      <span>UltraBullet Team Battles · Team or player profile</span>
-      <span>Stats use recorded results from regular numbered battles.</span>
-    </footer>
+    <p class="note">Statistics use recorded results from regular numbered battles only. <a href="./history.html#archive">Battle archive</a> · <a href="./performance-index.html">Performance Index</a></p>
   </main>
-  <script src="js/analytics.js" defer></script>
-  <script src="js/profile.js" defer></script>
-
-  <footer class="site-credit-footer" aria-label="Website information">
-    <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span><span class="site-credit-detail">Built for the ULTRAbullet Team Battles community.</span></p>
-    <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+  <footer class="site-footer site-credit-footer" aria-label="Website information">
+    <div class="wrap">
+      <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span> Built for the ULTRAbullet Team Battles community. Results from <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess</a>; the results script is based on DarkOnCrack's project and used with permission.</p>
+      <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+    </div>
   </footer>
+  <script src="js/site.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/profile.js"></script>
 </body>
 </html>

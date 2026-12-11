@@ -10,18 +10,47 @@ ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
 PAGES = (
     "index.html",
-    "rankings.html",
-    "analytics.html",
-    "records.html",
-    "contributors.html",
-    "hall-of-fame.html",
-    "achievements.html",
+    "history.html",
     "information.html",
     "profile.html",
     "battle.html",
     "performance-index.html",
     "compare.html",
+    "contributors.html",
+    "achievements.html",
 )
+# Retired URLs stay reachable as lightweight redirects.
+REDIRECTS = {
+    "rankings.html": "./index.html",
+    "records.html": "./history.html",
+    "hall-of-fame.html": "./history.html",
+    "analytics.html": "./history.html#activity",
+}
+LEGACY_STYLESHEETS = (
+    "css/design-system.css",
+    "css/design-refresh.css",
+    "css/v2-visual-system.css",
+    "css/navigation-hubs.css",
+    "css/arena-design-system.css",
+    "css/site-footer.css",
+)
+NAV = (
+    ("./index.html", "Rankings"),
+    ("./compare.html", "Compare"),
+    ("./history.html", "History"),
+    ("./information.html", "About"),
+)
+ACTIVE_NAV = {
+    "index.html": "./index.html",
+    "profile.html": "./index.html",
+    "performance-index.html": "./index.html",
+    "contributors.html": "./index.html",
+    "compare.html": "./compare.html",
+    "history.html": "./history.html",
+    "battle.html": "./history.html",
+    "achievements.html": "./history.html",
+    "information.html": "./information.html",
+}
 
 
 class PageAssets(HTMLParser):
@@ -91,96 +120,103 @@ def css_delimiters_are_balanced(source):
 
 
 class WebsiteAssetTests(unittest.TestCase):
-    def test_every_public_page_loads_navigation_layer_after_v2_visual_system(self):
+    def test_every_page_uses_the_single_site_stylesheet_and_shared_script(self):
         for page_name in PAGES:
             with self.subTest(page=page_name):
                 parser = PageAssets()
                 parser.feed((DOCS / page_name).read_text(encoding="utf-8"))
-                self.assertIn("css/v2-visual-system.css", parser.stylesheets)
-                self.assertIn("css/navigation-hubs.css", parser.stylesheets)
-                self.assertIn("css/arena-design-system.css", parser.stylesheets)
-                self.assertLess(
-                    parser.stylesheets.index("css/navigation-hubs.css"),
-                    parser.stylesheets.index("css/arena-design-system.css"),
-                    "The Arena visual layer must load after the shared navigation and hub layer.",
-                )
-                self.assertEqual(
-                    parser.stylesheets[-2:],
-                    ["css/arena-design-system.css", "css/site-footer.css"],
-                    "The shared Arena layer must load before the small site-wide footer layer.",
-                )
-                if page_name == "index.html":
-                    self.assertIn("css/dashboard-analytics.css", parser.stylesheets)
-                    self.assertLess(
-                        parser.stylesheets.index("css/dashboard-analytics.css"),
-                        parser.stylesheets.index("css/navigation-hubs.css"),
-                    )
-                if page_name == "profile.html":
-                    self.assertIn("css/profile-analytics.css", parser.stylesheets)
-                    self.assertLess(
-                        parser.stylesheets.index("css/profile-analytics.css"),
-                        parser.stylesheets.index("css/navigation-hubs.css"),
-                    )
+                self.assertEqual(parser.stylesheets[0], "css/site.css", "site.css must load first.")
+                for legacy in LEGACY_STYLESHEETS:
+                    self.assertNotIn(legacy, parser.stylesheets)
+                for sheet in parser.stylesheets[1:]:
+                    self.assertRegex(sheet, r"^css/page-[a-z-]+\.css$", "Only page-specific layers may follow site.css.")
+                self.assertEqual(parser.scripts[0], "js/site.js", "The shared site script must load first.")
 
-    def test_every_public_page_includes_the_shared_credit_footer(self):
+    def test_every_page_includes_the_shared_credit_footer(self):
         for page_name in PAGES:
             with self.subTest(page=page_name):
                 source = (DOCS / page_name).read_text(encoding="utf-8")
-                self.assertIn('href="css/site-footer.css"', source)
-                self.assertEqual(source.count('class="site-credit-footer"'), 1)
+                self.assertEqual(source.count('class="site-footer site-credit-footer"'), 1)
                 self.assertIn("Website made with AI-assisted vibecoding.", source)
                 self.assertIn("https://lichessbotacc.github.io/Gift-For-Nathanael/", source)
+                self.assertRegex(source, r'<main class="wrap(?: [a-z-]+)*" id="main">')
 
-    def test_all_public_pages_share_the_same_primary_navigation(self):
-        expected_labels = (
-            "Overview",
-            "Rankings",
-            "Performance",
-            "Analytics",
-            "Compare",
-            "Records",
-            "Community",
-            "Guide",
-        )
-        homepage = (DOCS / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="official-community"', homepage)
-        expected_links = (
-            "./index.html",
-            "./rankings.html",
-            "./performance-index.html",
-            "./analytics.html",
-            "./compare.html",
-            "./records.html",
-            "./information.html",
-        )
+    def test_all_pages_share_the_same_four_item_navigation(self):
         for page_name in PAGES:
             with self.subTest(page=page_name):
                 source = (DOCS / page_name).read_text(encoding="utf-8")
-                nav_match = re.search(r"<nav\b[\s\S]*?</nav>", source)
-                self.assertIsNotNone(nav_match, "Every public page must have the shared primary navigation.")
+                nav_match = re.search(r'<nav class="nav" id="site-nav"[\s\S]*?</nav>', source)
+                self.assertIsNotNone(nav_match, "Every page must have the shared primary navigation.")
                 nav = nav_match.group(0)
-                for href in expected_links:
-                    self.assertIn(f'href="{href}"', nav)
-                labels = tuple(
-                    re.sub(r"<[^>]+>", "", label).strip()
-                    for label in re.findall(
-                        r'<a\b[^>]*class="[^"]*\bnav-link\b[^"]*"[^>]*>([\s\S]*?)</a>',
-                        nav,
-                    )
-                )
-                self.assertEqual(labels, expected_labels)
-                community_href = (
-                    "#official-community"
-                    if page_name == "index.html"
-                    else "./index.html#official-community"
-                )
-                self.assertIn(f'href="{community_href}"', nav)
-                self.assertEqual(
-                    len(re.findall(r'class="nav-link active"', nav)),
-                    1,
-                    "Exactly one primary navigation item must be active.",
-                )
+                links = re.findall(r'<a class="nav-link(?: active)?" href="([^"]+)"[^>]*>([^<]+)</a>', nav)
+                self.assertEqual(tuple(links), NAV)
+                active = re.findall(r'<a class="nav-link active" href="([^"]+)" aria-current="page">', nav)
+                self.assertEqual(active, [ACTIVE_NAV[page_name]], "Exactly one matching navigation item must be active.")
 
+    def test_retired_pages_redirect_to_their_new_location(self):
+        for page_name, target in REDIRECTS.items():
+            with self.subTest(page=page_name):
+                source = (DOCS / page_name).read_text(encoding="utf-8")
+                self.assertIn(f'<meta http-equiv="refresh" content="0; url={target}">', source)
+                self.assertIn(f'href="{target}"', source)
+                self.assertIn('name="robots" content="noindex"', source)
+
+    def test_homepage_puts_the_ranking_first(self):
+        source = (DOCS / "index.html").read_text(encoding="utf-8")
+        for element_id in ("leaderboard", "board-title", "period", "search", "min-battles", "podium", "board", "board-body", "board-count", "prev", "next", "csv", "updated"):
+            self.assertIn(f'id="{element_id}"', source)
+        for attribute in ('data-entity="team"', 'data-entity="player"', 'data-metric="points"', 'data-metric="pi"', 'data-metric="contrib"'):
+            self.assertIn(attribute, source)
+        # The ranking table must come before every secondary section.
+        self.assertLess(source.index('id="board"'), source.index("<section"))
+        parser = PageAssets()
+        parser.feed(source)
+        self.assertEqual(parser.scripts, ["js/site.js", "js/ranking-board.js"])
+        ids = re.findall(r'\bid="([^"]+)"', source)
+        self.assertEqual(sorted({i for i in ids if ids.count(i) > 1}), [], "Homepage contains duplicate HTML IDs.")
+
+    def test_player_leaderboard_is_loaded_on_demand(self):
+        script = (DOCS / "js" / "ranking-board.js").read_text(encoding="utf-8")
+        self.assertIn('loadJSON(state.entity === "team" ? "leaderboard_teams.json" : "leaderboard_players.json")', script)
+        self.assertEqual(script.count("leaderboard_players.json"), 1)
+        self.assertIn('state = { entity: "team"', script)
+
+    def test_homepage_keeps_old_anchor_links_working(self):
+        script = (DOCS / "js" / "ranking-board.js").read_text(encoding="utf-8")
+        for legacy, target in (
+            ("#official-community", "./information.html#join"),
+            ("#battle-history", "./history.html#archive"),
+            ("#analytics", "./history.html#activity"),
+            ("#compare", "./compare.html"),
+        ):
+            self.assertIn(f'"{legacy}": "{target}"', script)
+
+    def test_pages_flag_stale_published_data(self):
+        script = (DOCS / "js" / "site.js").read_text(encoding="utf-8")
+        self.assertIn("const DATA_STALE_AFTER_MS = 36 * 60 * 60 * 1000;", script)
+        self.assertIn("DATA STALE", script)
+        source = (DOCS / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="updated" role="status" aria-live="polite"', source)
+
+    def test_history_page_has_seasons_records_activity_and_archive(self):
+        source = (DOCS / "history.html").read_text(encoding="utf-8")
+        for element_id in ("seasons-section", "seasons", "records", "records-teams", "records-players", "activity", "activity-stats", "chart", "archive", "archive-list", "archive-search", "archive-more"):
+            self.assertIn(f'id="{element_id}"', source)
+        self.assertIn('href="./achievements.html"', source)
+        ids = re.findall(r'\bid="([^"]+)"', source)
+        self.assertEqual(sorted({i for i in ids if ids.count(i) > 1}), [], "History page contains duplicate HTML IDs.")
+
+    def test_about_page_explains_joining_and_scoring(self):
+        source = (DOCS / "information.html").read_text(encoding="utf-8")
+        for element_id in ("join", "points", "periods", "metrics", "updates", "profiles", "project"):
+            self.assertIn(f'id="{element_id}"', source)
+        self.assertIn("https://lichess.org/team/official-ultrabullet-teambattles", source)
+        self.assertIn('href="./performance-index.html"', source)
+
+    def test_stylesheets_have_balanced_delimiters(self):
+        for path in sorted((DOCS / "css").glob("*.css")):
+            with self.subTest(stylesheet=path.name):
+                self.assertTrue(css_delimiters_are_balanced(path.read_text(encoding="utf-8")), f"{path.name} contains an unbalanced delimiter.")
 
     def test_contributor_page_shows_dynamic_team_member_data_coverage(self):
         page = (DOCS / "contributors.html").read_text(encoding="utf-8")
@@ -202,20 +238,6 @@ class WebsiteAssetTests(unittest.TestCase):
         ):
             self.assertIn(phrase, source)
 
-    def test_rankings_hub_routes_to_existing_functional_ranking_views(self):
-        source = (DOCS / "rankings.html").read_text(encoding="utf-8")
-        for href in (
-            "./index.html#leaderboard",
-            "./contributors.html",
-            "./performance-index.html",
-            "./compare.html",
-        ):
-            self.assertIn(f'href="{href}"', source)
-        self.assertIn("Choose Teams or Players above the table.", source)
-        self.assertIn("at least 10 ranked battle results", source)
-        self.assertNotIn("<input", source)
-        self.assertNotIn("<select", source)
-
     def test_local_stylesheets_and_scripts_exist(self):
         for page_name in PAGES:
             with self.subTest(page=page_name):
@@ -225,74 +247,6 @@ class WebsiteAssetTests(unittest.TestCase):
                     path = local_asset_path(page_name, reference)
                     if path is not None:
                         self.assertTrue(path.is_file(), f"{page_name} references missing asset {reference}")
-
-    def test_shared_arena_layer_unifies_all_page_component_families(self):
-        source = (DOCS / "css" / "arena-design-system.css").read_text(encoding="utf-8")
-        for selector in (
-            ".contributors-table th",
-            ".pi-table th",
-            ".battle-table th",
-            ".compare-table th",
-            ".profile-history-table th",
-            ".dashboard-card",
-            ".profile-panel",
-            ".achievement-card",
-            ".battle-results-panel",
-            ".contributors-board",
-        ):
-            self.assertIn(selector, source)
-        self.assertIn("--site-radius-md", source)
-        self.assertIn("SITE-WIDE VISUAL UNIFICATION", source)
-        self.assertIn("@media (max-width: 760px)", source)
-        self.assertIn("@media (prefers-reduced-motion: reduce)", source)
-
-    def test_shared_design_layer_has_cascade_priority_over_legacy_page_css(self):
-        source = (DOCS / "css" / "arena-design-system.css").read_text(encoding="utf-8")
-        shared = source.split("SITE-WIDE VISUAL UNIFICATION", 1)[1]
-
-        # Components are rendered inside the shared .shell wrapper on every page.
-        # .shell :is(...) gives shared rules enough specificity to beat legacy
-        # single-class rules, while keeping the stylesheet free of !important.
-        for selector in (
-            ".shell :is(\n  .dashboard-card",
-            ".shell :is(\n  .stat",
-            ".shell :is(\n  input[type=\"text\"]",
-            ".shell :is(button, .primary-action",
-            ".shell :is(\n  .contributors-table th",
-            ".shell :is(\n  .contributors-table tbody tr:hover",
-            ".shell :is(\n  .contributors-board-head",
-            ".shell :is(\n  .empty",
-        ):
-            with self.subTest(selector=selector):
-                self.assertIn(selector, shared)
-
-        # :where() remains only for the global reduced-motion reset. Shared
-        # component rules must not silently fall back to zero specificity.
-        self.assertEqual(shared.count(":where("), 1)
-        self.assertIn(":where(*, *::before, *::after)", shared)
-        component_rules = shared.split("@media (prefers-reduced-motion: reduce)", 1)[0]
-        self.assertNotIn("!important", component_rules)
-        self.assertNotIn("  .hof-stat,", shared)
-        self.assertNotIn("  .period-item,", shared)
-        self.assertNotIn("  .record-group,", shared)
-
-        for page_name in PAGES:
-            with self.subTest(page=page_name):
-                page = (DOCS / page_name).read_text(encoding="utf-8")
-                self.assertIn(
-                    '<main class="shell',
-                    page,
-                    "Every public page must provide the shared shell scope.",
-                )
-
-    def test_v2_stylesheets_have_balanced_delimiters(self):
-        for filename in ("v2-visual-system.css", "arena-design-system.css", "profile.css", "profile-analytics.css", "dashboard-analytics.css", "battle.css", "performance-index.css", "compare.css", "achievements.css", "ranking-hub.css"):
-            with self.subTest(stylesheet=filename):
-                source = (DOCS / "css" / filename).read_text(encoding="utf-8")
-                self.assertTrue(
-                    css_delimiters_are_balanced(source),
-                    f"{filename} contains an unbalanced delimiter.",
-                )
 
     def test_profile_analytics_module_loads_before_profile_controller(self):
         page = DOCS / "profile.html"
@@ -330,9 +284,7 @@ class WebsiteAssetTests(unittest.TestCase):
         parser = PageAssets()
         source = page.read_text(encoding="utf-8")
         parser.feed(source)
-        self.assertIn("css/battle.css", parser.stylesheets)
         self.assertIn("js/battle.js", parser.scripts)
-        self.assertLess(parser.stylesheets.index("css/battle.css"), parser.stylesheets.index("css/navigation-hubs.css"))
         for element_id in (
             "battle-title",
             "battle-status",
@@ -349,43 +301,11 @@ class WebsiteAssetTests(unittest.TestCase):
         duplicates = sorted({element_id for element_id in ids if ids.count(element_id) > 1})
         self.assertEqual(duplicates, [], "Battle report page contains duplicate HTML IDs.")
 
-    def test_dashboard_analytics_assets_and_dom_hooks_are_present(self):
-        page = DOCS / "index.html"
-        parser = PageAssets()
-        source = page.read_text(encoding="utf-8")
-        parser.feed(source)
-        self.assertIn("css/dashboard-analytics.css", parser.stylesheets)
-        self.assertIn("js/dashboard-analytics.js", parser.scripts)
-        for element_id in (
-            "global-analytics-updated",
-            "global-avg-participants",
-            "global-peak-participants",
-            "global-month-label",
-            "global-latest-active-players",
-            "global-latest-active-teams",
-            "global-battles-chart",
-            "global-players-chart",
-            "global-teams-chart",
-            "global-seasons-chart",
-            "global-top-teams",
-            "global-top-players",
-            "global-pi-teams",
-            "global-pi-players",
-            "global-records",
-            "global-analytics-method",
-        ):
-            self.assertIn(f'id="{element_id}"', source)
-        ids = re.findall(r'\bid="([^"]+)"', source)
-        duplicates = sorted({element_id for element_id in ids if ids.count(element_id) > 1})
-        self.assertEqual(duplicates, [], "Dashboard page contains duplicate HTML IDs.")
-
-
     def test_performance_index_page_has_pagination_and_all_local_assets(self):
         page = DOCS / "performance-index.html"
         parser = PageAssets()
         source = page.read_text(encoding="utf-8")
         parser.feed(source)
-        self.assertIn("css/performance-index.css", parser.stylesheets)
         self.assertIn("js/performance-index.js", parser.scripts)
         for element_id in ("pi-count", "pi-search", "pi-rows", "pi-page-summary", "pi-page", "pi-prev", "pi-next"):
             self.assertIn(f'id="{element_id}"', source)
@@ -398,7 +318,6 @@ class WebsiteAssetTests(unittest.TestCase):
         parser = PageAssets()
         source = page.read_text(encoding="utf-8")
         parser.feed(source)
-        self.assertIn("css/compare.css", parser.stylesheets)
         self.assertIn("js/compare-core.js", parser.scripts)
         self.assertIn("js/compare.js", parser.scripts)
         self.assertLess(parser.scripts.index("js/compare-core.js"), parser.scripts.index("js/compare.js"))
@@ -407,12 +326,6 @@ class WebsiteAssetTests(unittest.TestCase):
         ids = re.findall(r'\bid="([^"]+)"', source)
         duplicates = sorted({element_id for element_id in ids if ids.count(element_id) > 1})
         self.assertEqual(duplicates, [], "Head-to-head page contains duplicate HTML IDs.")
-
-    def test_global_dashboard_links_both_performance_index_leaderboards(self):
-        source = (DOCS / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="global-pi-teams"', source)
-        self.assertIn('id="global-pi-players"', source)
-        self.assertIn('href="./performance-index.html"', source)
 
     def test_profile_exposes_performance_index_and_history_sections(self):
         source = (DOCS / "profile.html").read_text(encoding="utf-8")
@@ -453,33 +366,10 @@ class WebsiteAssetTests(unittest.TestCase):
         self.assertEqual(timeseries["seasons"][-1]["battle_count"], overview["current_season"]["battle_count"])
         self.assertEqual(overview["latest_battle"]["battle_number"], meta["max_battle_number"])
 
-    def test_player_leaderboard_is_loaded_on_demand(self):
-        source = (DOCS / "index.html").read_text(encoding="utf-8")
-        init_start = source.index("async function init()")
-        init_end = source.index('$("compare-search-a")', init_start)
-        init_source = source[init_start:init_end]
-
-        self.assertIn("async function ensurePlayersLoaded()", source)
-        self.assertIn('load("./data/leaderboard_players.json")', source)
-        self.assertNotIn('load("./data/leaderboard_players.json")', init_source)
-        self.assertIn('$("players-btn").addEventListener("click",()=>setView("players"))', source)
-
-    def test_homepage_flags_stale_published_data(self):
-        source = (DOCS / "index.html").read_text(encoding="utf-8")
-        self.assertIn("const DATA_STALE_AFTER_MS=36*60*60*1000;", source)
-        self.assertIn("DATA STALE", source)
-        self.assertIn('class="pill status-pill" id="status-pill" role="status" aria-live="polite"', source)
-
     def test_guide_documents_competitor_initial_marks(self):
         source = (DOCS / "information.html").read_text(encoding="utf-8")
         self.assertIn("first letter of each player or team name", source)
         self.assertIn("Lichess profile or team flair", source)
-
-    def test_planned_special_events_remain_explicitly_disabled(self):
-        source = (DOCS / "records.html").read_text(encoding="utf-8")
-        self.assertIn("<h2>Special Events</h2>", source)
-        self.assertIn("remains planned, not active", source)
-        self.assertNotIn('href="./special-events.html"', source)
 
 
 if __name__ == "__main__":
