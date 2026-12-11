@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rankings — UltraBullet Team Battles (redesign preview)</title>
+  <meta name="description" content="All-time team and player rankings for the UltraBullet Team Battles on Lichess.">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <div class="preview-banner">Redesign preview with live data · <a href="../index.html" data-site="index.html">Back to the current website</a></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">UB</span>UltraBullet <small>Team Battles</small></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Rankings</a>
+        <a href="../compare.html" data-site="compare.html">Compare</a>
+        <a href="history.html">History</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Compact status: everything else lives one click away -->
+    <div class="status" id="status" aria-label="Competition status">
+      <div>
+        <div class="status-label">Current season</div>
+        <div class="status-value" id="st-season">–</div>
+        <div class="progress" aria-hidden="true"><span id="st-season-bar" style="width:0"></span></div>
+      </div>
+      <div>
+        <div class="status-label">Latest battle</div>
+        <div class="status-value" id="st-latest">–</div>
+        <div class="status-sub" id="st-latest-sub"></div>
+      </div>
+      <div>
+        <div class="status-label">Archive</div>
+        <div class="status-value" id="st-archive">–</div>
+        <div class="status-sub" id="st-archive-sub"></div>
+      </div>
+    </div>
+
+    <div class="page-head">
+      <div>
+        <h1 id="board-title">All-time ranking</h1>
+        <p class="lede" id="board-lede">Cumulative points from every numbered ULTRAbullet Team Battle on Lichess.</p>
+      </div>
+      <p class="meta" id="updated"></p>
+    </div>
+
+    <div class="controls" role="group" aria-label="Ranking options">
+      <div class="seg" role="group" aria-label="Show">
+        <button type="button" data-entity="team" aria-pressed="true">Teams</button>
+        <button type="button" data-entity="player" aria-pressed="false">Players</button>
+      </div>
+      <div class="seg" role="group" aria-label="Ranked by">
+        <button type="button" data-metric="points" aria-pressed="true">Points</button>
+        <button type="button" data-metric="pi" aria-pressed="false" title="Performance Index">PI</button>
+        <button type="button" data-metric="contrib" aria-pressed="false" title="Player contributions to their teams">Contributions</button>
+      </div>
+      <label class="sr-only" for="period">Period</label>
+      <select class="field" id="period"><option value="all">All-time</option></select>
+      <label class="search">
+        <span class="sr-only">Search</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="field" id="search" type="search" placeholder="Find a team…" autocomplete="off">
+      </label>
+      <label class="sr-only" for="min-battles">Minimum battles</label>
+      <select class="field" id="min-battles">
+        <option value="0">Any activity</option>
+        <option value="10">10+ battles</option>
+        <option value="50">50+ battles</option>
+        <option value="100">100+ battles</option>
+      </select>
+    </div>
+
+    <div class="podium" id="podium" hidden></div>
+
+    <div class="board">
+      <div class="board-scroll">
+        <table class="rank" id="board">
+          <thead id="board-head"></thead>
+          <tbody id="board-body"><tr><td class="loading" colspan="8">Loading ranking…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="board-foot">
+        <span id="board-count">–</span>
+        <div class="pager">
+          <button class="btn" id="csv" type="button" title="Download the current list as CSV">CSV</button>
+          <button class="btn" id="prev" type="button">← Prev</button>
+          <span id="page-info" class="num">1 / 1</span>
+          <button class="btn" id="next" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+    <p class="note" id="board-note">Only numbered regular ULTRAbullet Team Battles count. <a href="about.html#points">How points work</a></p>
+
+    <section aria-labelledby="more-title">
+      <div class="section-head"><h2 id="more-title">Go further</h2></div>
+      <div class="tiles">
+        <a class="tile" href="../compare.html" data-site="compare.html"><h3>Head-to-head</h3><p>Put two teams or players side by side, including shared battles.</p></a>
+        <a class="tile" href="history.html"><h3>History &amp; records</h3><p>Season champions, all-time records and every past battle.</p></a>
+        <a class="tile" href="about.html"><h3>Join the battles</h3><p>Format, schedule, the official Lichess team and how scoring works.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Results from <a href="https://lichess.org/" rel="noopener">Lichess</a> UltraBullet team battles. Aggregation based on DarkOnCrack's project, used with permission.</span>
+      <span><a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" rel="noopener">Original DarkOnCrack website</a></span>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="rankings.js"></script>
+</body>
+</html>
