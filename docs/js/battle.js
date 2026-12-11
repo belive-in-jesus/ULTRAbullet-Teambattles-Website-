@@ -20,18 +20,19 @@ function showRows(){
  get("results-more").hidden=filtered.length<=10;
  get("results-more").textContent=state.showAll?"Show fewer ↑":"Show all results ↓";
  const body=get("result-rows");body.replaceChildren();
- if(!shown.length){const row=document.createElement("tr");const cell=document.createElement("td");cell.colSpan=4;cell.className="battle-empty";cell.textContent=rows.length?"No results match your search.":"No results were published for this group.";row.appendChild(cell);body.appendChild(row);return;}
+ if(!shown.length){const row=document.createElement("tr");const cell=document.createElement("td");cell.colSpan=4;cell.className="empty";cell.textContent=rows.length?"No results match your search.":"No results were published for this group.";row.appendChild(cell);body.appendChild(row);return;}
  shown.forEach((item,index)=>{
   const row=document.createElement("tr");
-  const rank=document.createElement("td");rank.className="rank-cell";rank.textContent="#"+fmt(Number(item.rank)>0?item.rank:index+1);row.appendChild(rank);
+  const place=Number(item.rank)>0?Number(item.rank):index+1;if(place<=3)row.setAttribute("data-top",String(place));
+  const rank=document.createElement("td");rank.className="pos";rank.textContent=fmt(place);row.appendChild(rank);
   const label=String(item.name||item.id||"Unknown");
-  const name=document.createElement("td");name.className="result-name";
+  const name=document.createElement("td");name.className="name l";
   const identity=document.createElement("div");identity.className="result-identity";
   const mark=document.createElement("span");mark.className="result-initial";mark.textContent=initialLetter(label);mark.setAttribute("aria-hidden","true");
   const copy=document.createElement("span");copy.className="result-name-text";copy.textContent=label;
   identity.appendChild(mark);identity.appendChild(copy);name.appendChild(identity);row.appendChild(name);
-  const score=document.createElement("td");score.className="number-cell";score.textContent=fmt(item.score);row.appendChild(score);
-  const profile=document.createElement("td");const link=document.createElement("a");link.className="result-profile";link.textContent="Profile ↗";link.href="./profile.html?type="+(state.view==="teams"?"team":"player")+"&id="+encodeURIComponent(item.id||"");profile.appendChild(link);row.appendChild(profile);
+  const score=document.createElement("td");score.className="main num";score.textContent=fmt(item.score);row.appendChild(score);
+  const profile=document.createElement("td");profile.className="battle-profile";const link=document.createElement("a");link.className="result-profile";link.textContent="Profile →";link.href="./profile.html?type="+(state.view==="teams"?"team":"player")+"&id="+encodeURIComponent(item.id||"");profile.appendChild(link);row.appendChild(profile);
   body.appendChild(row);
  });
 }

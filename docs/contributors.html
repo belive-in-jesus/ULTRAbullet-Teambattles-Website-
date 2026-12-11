@@ -3,105 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b12">
-  <meta name="description" content="A list of player points recorded in Lichess UltraBullet team-battle results.">
-  <title>Player Contributions — UltraBullet Team Battles</title>
-  <link href="css/design-system.css" rel="stylesheet">
-  <link href="css/design-refresh.css" rel="stylesheet">
-  <link href="css/v2-visual-system.css" rel="stylesheet">
-  <link href="css/contributors.css" rel="stylesheet">
-  <link href="css/navigation-hubs.css" rel="stylesheet">
-  <link href="css/arena-design-system.css" rel="stylesheet">
-  <link href="css/site-footer.css" rel="stylesheet">
+  <meta name="theme-color" content="#0d0f13">
+  <meta name="description" content="Players whose points appear in Lichess UltraBullet team-battle results, ranked by recorded contribution points.">
+  <title>Player contributions — UltraBullet Team Battles</title>
+  <link href="css/site.css" rel="stylesheet">
+  <link href="css/page-contributors.css" rel="stylesheet">
 </head>
-<body class="page-contributors">
-  <main class="shell contributors-shell">
-    <nav class="masthead" aria-label="Main navigation">
-      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home">
-        <span class="brand-emblem"><span class="brand-logo-mark" aria-hidden="true">UB</span></span>
-        <span class="brand-copy"><strong>ULTRAbullet</strong><small>TEAM BATTLES</small></span>
-      </a>
-      <div class="mast-actions primary-nav">
-        <a class="nav-link" href="./index.html">Overview</a>
-        <a class="nav-link active" href="./rankings.html" aria-current="page">Rankings</a>
-        <a class="nav-link" href="./performance-index.html">Performance</a>
-        <a class="nav-link" href="./analytics.html">Analytics</a>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home"><span class="brand-mark" aria-hidden="true">UB</span>UltraBullet <small>Team Battles</small></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a class="nav-link active" href="./index.html" aria-current="page">Rankings</a>
         <a class="nav-link" href="./compare.html">Compare</a>
-        <a class="nav-link" href="./records.html">Records</a>
-        <a class="nav-link" href="./index.html#official-community">Community</a>
-        <a class="nav-link" href="./information.html">Guide</a>
+        <a class="nav-link" href="./history.html">History</a>
+        <a class="nav-link" href="./information.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="page-head ctb-head">
+      <div>
+        <h1 id="contributors-title">Player contributions</h1>
+        <p class="lede">Players whose points appear in Lichess team-battle results, ranked by the points they added across all teams and numbered battles.</p>
       </div>
-    </nav>
+      <a class="btn" href="./index.html?by=contrib">View the contribution ranking →</a>
+    </div>
+    <p class="meta ctb-updated" id="contributors-updated">Loading contributor archive…</p>
 
-    <section class="contributors-hero" aria-labelledby="contributors-title">
-      <div class="contributors-hero-copy">
-        <span class="eyebrow">PLAYER CONTRIBUTIONS</span>
-        <h1 id="contributors-title">Players who help <em>their teams.</em></h1>
-        <p class="contributors-lede">This list shows players whose points appear in Lichess team-battle results. It adds their recorded points across all teams and numbered battles.</p>
-        <div class="contributors-hero-meta">
-          <span class="contributors-live-mark"><i></i> ALL-TIME DATA</span>
-          <span id="contributors-updated">Loading contributor archive…</span>
+    <div class="stat-grid ctb-summary" aria-label="Contributor archive summary">
+      <div><div class="status-label">Listed contributors</div><div class="status-value num" id="summary-contributors">—</div><div class="status-sub">Players with recorded points</div></div>
+      <div><div class="status-label">Contribution points</div><div class="status-value num" id="summary-points">—</div><div class="status-sub">Total recorded points</div></div>
+      <div><div class="status-label">Battle appearances</div><div class="status-value num" id="summary-appearances">—</div><div class="status-sub">One per player per battle</div></div>
+      <div><div class="status-label">Teams covered</div><div class="status-value num" id="summary-teams">—</div><div class="status-sub">Teams with recorded player lists</div></div>
+    </div>
+    <p class="note" id="contributors-coverage-note" role="note">Checking how many teams have recorded player lists…</p>
+
+    <section class="ctb-section" aria-labelledby="contributors-podium-title">
+      <div class="section-head"><div><h2 id="contributors-podium-title">Top contributors</h2><p>Sorted by total recorded points.</p></div></div>
+      <div class="podium ctb-podium" id="contributors-podium"><div class="loading">Loading top contributors…</div></div>
+    </section>
+
+    <section class="ctb-section" aria-labelledby="contributors-board-title">
+      <div class="section-head">
+        <div><h2 id="contributors-board-title">All contributors</h2><p>Search for a player or team, then sort by the stat you want to see.</p></div>
+        <span class="chip" id="contributors-count">— entries</span>
+      </div>
+      <div class="controls" role="group" aria-label="List options">
+        <label class="search" for="contributor-search">
+          <span class="sr-only">Search contributors</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="field" id="contributor-search" type="search" placeholder="Search players or teams…" autocomplete="off">
+        </label>
+        <label class="sr-only" for="contributor-sort">Sort by</label>
+        <select id="contributor-sort" class="field">
+          <option value="contribution_points">Most points</option><option value="battles_listed">Most battles</option><option value="teams_count">Most teams</option><option value="avg_contribution">Best average per battle</option><option value="best_contribution">Best single battle</option>
+        </select>
+        <label class="sr-only" for="contributor-page-size">Rows per page</label>
+        <select id="contributor-page-size" class="field"><option value="25">25 rows</option><option value="50" selected>50 rows</option><option value="100">100 rows</option></select>
+      </div>
+      <div class="board">
+        <div class="board-scroll">
+          <table class="rank ctb-table">
+            <thead><tr><th class="l" scope="col">#</th><th class="l" scope="col">Player</th><th scope="col">Points</th><th scope="col">Battles</th><th scope="col" class="hide-sm">Teams</th><th scope="col" class="hide-sm">Avg / battle</th><th scope="col" class="hide-sm">Last seen</th></tr></thead>
+            <tbody id="contributors-rows"><tr><td colspan="7" class="loading">Loading contributor archive…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="board-foot">
+          <span id="contributors-range" class="num" aria-live="polite">Loading ranking…</span>
+          <div class="pager"><button class="btn" id="contributors-prev" type="button" disabled>← Prev</button><span id="contributors-page" class="num">Page 1</span><button class="btn" id="contributors-next" type="button" disabled>Next →</button></div>
         </div>
       </div>
-      <aside class="contributors-hero-note">
-        <span class="note-label">HOW THE LIST WORKS</span>
-        <strong>Points from team results</strong>
-        <p>Players are ranked by the total points shown next to their names in team results. The list also shows how often they played and which teams they played for.</p>
-        <span class="contributors-note-foot">TOTALS · NUMBERED BATTLES</span>
-      </aside>
     </section>
 
-    <section class="contributors-summary" aria-label="Contributor archive summary">
-      <article class="contributors-summary-card"><span>Listed contributors</span><strong id="summary-contributors">—</strong><small>Players with recorded points</small></article>
-      <article class="contributors-summary-card"><span>Points from team results</span><strong id="summary-points">—</strong><small>Total recorded points</small></article>
-      <article class="contributors-summary-card"><span>Battles played</span><strong id="summary-appearances">—</strong><small>Each player counted once per battle</small></article>
-      <article class="contributors-summary-card"><span>Teams played for</span><strong id="summary-teams">—</strong><small>Teams with recorded player lists</small></article>
-    </section>
-    <p class="contributors-coverage-note" id="contributors-coverage-note" role="note">Checking how many teams have recorded player lists…</p>
-
-    <section class="contributors-podium-section" aria-labelledby="contributors-podium-title">
-      <div class="contributors-section-heading">
-        <div><span class="eyebrow">TOP CONTRIBUTORS</span><h2 id="contributors-podium-title">Top contributors</h2></div>
-        <span class="contributors-section-note">Sorted by total recorded points</span>
-      </div>
-      <div class="contributors-podium" id="contributors-podium"><div class="contributors-loading">Loading top contributors…</div></div>
-    </section>
-
-    <section class="contributors-board" aria-labelledby="contributors-board-title">
-      <div class="contributors-board-head">
-        <div><span class="eyebrow">FULL LIST</span><h2 id="contributors-board-title">All contributors</h2><p>Search for a player or team, then sort the list by the stat you want to see.</p></div>
-        <span class="contributors-board-count" id="contributors-count">— entries</span>
-      </div>
-      <div class="contributors-controls">
-        <label class="contributors-search" for="contributor-search"><span class="visually-hidden">Search contributors</span><input id="contributor-search" type="search" placeholder="Search players or teams…" autocomplete="off"></label>
-        <label class="contributors-sort" for="contributor-sort"><span>Sort by</span><select id="contributor-sort" class="select-input">
-          <option value="contribution_points">Contribution points</option><option value="battles_listed">Battle appearances</option><option value="teams_count">Teams represented</option><option value="avg_contribution">Average per battle</option><option value="best_contribution">Best single-battle score</option>
-        </select></label>
-        <label class="contributors-page-size" for="contributor-page-size"><span>Rows</span><select id="contributor-page-size" class="select-input"><option value="25">25</option><option value="50" selected>50</option><option value="100">100</option></select></label>
-      </div>
-      <div class="contributors-table-wrap">
-        <table class="contributors-table">
-          <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col" class="numeric">Contribution pts</th><th scope="col" class="numeric">Battles listed</th><th scope="col" class="numeric">Teams</th><th scope="col" class="numeric">Avg / battle</th><th scope="col">Last seen</th></tr></thead>
-          <tbody id="contributors-rows"><tr><td colspan="7" class="contributors-loading">Loading contributor archive…</td></tr></tbody>
-        </table>
-      </div>
-      <div class="contributors-board-footer">
-        <span id="contributors-range" aria-live="polite">Loading ranking…</span>
-        <div class="contributors-pagination"><button id="contributors-prev" type="button" disabled>Previous</button><span id="contributors-page">Page 1</span><button id="contributors-next" type="button" disabled>Next</button></div>
+    <section class="ctb-section" aria-labelledby="ctb-how-title">
+      <div class="prose">
+        <h2 id="ctb-how-title">How to read the list</h2>
+        <p>The list uses the players shown in each Lichess team-battle result. Their listed points are added together, and the same player is counted only once in each battle. This is a record of players shown in past results, not a full list of team members. Players may have played for different teams in different battles.</p>
+        <p>Only regular numbered UltraBullet Team Battles count here. Special events and battles without a number are not included.</p>
       </div>
     </section>
-
-    <footer class="contributors-footer">
-      <strong>How to read the list</strong>
-      <p>The list uses the players shown in each Lichess team-battle result. Their listed points are added together. The same player is counted only once in each battle. This is a record of players shown in past results, not a full list of team members. Players may have played for different teams in different battles.</p>
-      <p>Only regular numbered UltraBullet Team Battles count here. Special events and battles without a number are not included.</p>
-    </footer>
   </main>
-  <script src="js/contributors.js" defer></script>
-
-  <footer class="site-credit-footer" aria-label="Website information">
-    <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span><span class="site-credit-detail">Built for the ULTRAbullet Team Battles community.</span></p>
-    <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+  <footer class="site-footer site-credit-footer" aria-label="Website information">
+    <div class="wrap">
+      <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span> Built for the ULTRAbullet Team Battles community. Results from <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess</a>; the results script is based on DarkOnCrack's project and used with permission.</p>
+      <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+    </div>
   </footer>
+  <script src="js/site.js"></script>
+  <script src="js/contributors.js"></script>
 </body>
 </html>

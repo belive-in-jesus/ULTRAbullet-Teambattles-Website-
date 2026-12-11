@@ -1,6 +1,5 @@
 /* Head-to-head page (compare.html). Loads after site.css. */
 
-[hidden], .hidden { display: none !important; }
 .cmp-head { margin-top: 34px; }
 
 /* Side colours: A uses the accent, B a calm steel blue. */
@@ -106,5 +105,12 @@
   .cmp-cell span { font-size: 12px; }
   .cmp-cell small { display: none; }
   .cmp-shared { min-width: 0; }
-  .cmp-shared td.cmp-battle { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+  .cmp-shared td.cmp-battle { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+  .cmp-shared th:last-child, .cmp-shared td:last-child { padding-left: 4px; }
+  .cmp-shared thead th:nth-child(3), .cmp-shared thead th:nth-child(4) { max-width: 84px; overflow: hidden; text-overflow: ellipsis; }
+  .cmp-shared td.cmp-battle { max-width: 104px; }
+  /* Narrow screens: the winner is shown by its side colour only. */
+  .cmp-result { font-size: 0; gap: 0; }
+  .cmp-result::before { width: 10px; height: 10px; }
+  .cmp-draw { font-size: 12px; }
 }

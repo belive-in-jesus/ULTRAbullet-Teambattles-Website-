@@ -3,80 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b12">
-  <meta name="description" content="Career achievements for players and teams in the UltraBullet Team Battles.">
+  <meta name="theme-color" content="#0d0f13">
+  <meta name="description" content="Career badges for players and teams in the numbered UltraBullet Team Battles.">
   <title>Achievements — UltraBullet Team Battles</title>
-  <link href="css/design-system.css" rel="stylesheet">
-  <link href="css/design-refresh.css" rel="stylesheet">
-  <link href="css/v2-visual-system.css" rel="stylesheet">
-  <link href="css/achievements.css" rel="stylesheet">
-  <link href="css/navigation-hubs.css" rel="stylesheet">
-  <link href="css/arena-design-system.css" rel="stylesheet">
-  <link href="css/site-footer.css" rel="stylesheet">
+  <link href="css/site.css" rel="stylesheet">
+  <link href="css/page-achievements.css" rel="stylesheet">
 </head>
-<body class="page-achievements">
-  <main class="shell">
-    <nav class="masthead" aria-label="Main navigation">
-      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home">
-        <span class="brand-emblem"><span class="brand-logo-mark" aria-hidden="true">UB</span></span>
-        <span class="brand-copy"><strong>ULTRAbullet</strong><small>TEAM BATTLES</small></span>
-      </a>
-      <div class="mast-actions primary-nav">
-        <a class="nav-link" href="./index.html">Overview</a>
-        <a class="nav-link" href="./rankings.html">Rankings</a>
-        <a class="nav-link" href="./performance-index.html">Performance</a>
-        <a class="nav-link" href="./analytics.html">Analytics</a>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="UltraBullet Team Battles home"><span class="brand-mark" aria-hidden="true">UB</span>UltraBullet <small>Team Battles</small></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a class="nav-link" href="./index.html">Rankings</a>
         <a class="nav-link" href="./compare.html">Compare</a>
-        <a class="nav-link active" href="./records.html" aria-current="page">Records</a>
-        <a class="nav-link" href="./index.html#official-community">Community</a>
-        <a class="nav-link" href="./information.html">Guide</a>
+        <a class="nav-link active" href="./history.html" aria-current="page">History</a>
+        <a class="nav-link" href="./information.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <a class="back-link" href="./history.html">← History &amp; records</a>
+    <div class="page-head ach-head">
+      <div>
+        <h1>Achievements</h1>
+        <p class="lede">Career badges for players and teams in the numbered ULTRAbullet Team Battles. They are based on every result in the archive and update automatically.</p>
       </div>
-    </nav>
+      <p class="meta" id="updated" role="status" aria-live="polite"></p>
+    </div>
 
-    <section class="achievements-hero">
-      <span class="eyebrow">ACHIEVEMENTS</span>
-      <h1>Celebrate your <em>best results.</em></h1>
-      <p>Badges show what players and teams have achieved in numbered ULTRAbullet Team Battles. Badges are based on all results in the archive and update automatically.</p>
-    </section>
+    <div class="stat-grid ach-summary" id="achievement-summary" aria-label="Achievement totals">
+      <div class="loading">Loading achievement data…</div>
+    </div>
 
-    <section class="achievement-summary" id="achievement-summary" aria-label="Achievement totals">
-      <div class="achievement-loading">Loading achievement data…</div>
-    </section>
-
-    <section class="achievement-section">
-      <span class="eyebrow">PLAYER BADGES</span>
-      <h2>Player badges</h2>
-      <p>Badges are earned for taking part, winning, finishing in the top three and reaching top-three streaks.</p>
-      <div class="achievement-cards" id="player-achievements"><div class="achievement-loading">Loading player achievements…</div></div>
-    </section>
-
-    <section class="achievement-section">
-      <span class="eyebrow">TEAM ACHIEVEMENTS</span>
-      <h2>Team badges</h2>
-      <p>Team badges are based on each team's results over time.</p>
-      <div class="achievement-cards" id="team-achievements"><div class="achievement-loading">Loading team achievements…</div></div>
-    </section>
-
-    <section class="achievement-section">
-      <span class="eyebrow">TOP BADGE COUNTS</span>
-      <h2>Achievement leaders</h2>
-      <p>Players and teams with the most badges.</p>
-      <div class="achievement-leaders">
-        <article class="achievement-leader-panel"><h3>Players</h3><div id="player-achievement-leaders"></div></article>
-        <article class="achievement-leader-panel"><h3>Teams</h3><div id="team-achievement-leaders"></div></article>
+    <section class="ach-section" aria-labelledby="ach-leaders-title">
+      <div class="section-head"><div><h2 id="ach-leaders-title">Most badges</h2><p>Players and teams with the most badges.</p></div></div>
+      <div class="two-col">
+        <div class="card"><div class="card-title">Players</div><ol class="ach-leaders" id="player-achievement-leaders"></ol></div>
+        <div class="card"><div class="card-title">Teams</div><ol class="ach-leaders" id="team-achievement-leaders"></ol></div>
       </div>
     </section>
 
-    <footer class="achievement-footer">
-      <span id="achievement-updated">Waiting for achievement data.</span><br>
-      Only regular numbered ULTRAbullet Team Battles count here. Team contribution stats are shown separately. They list the players shown in past Lichess team results, not every team member.
-    </footer>
+    <section class="ach-section" aria-labelledby="ach-players-title">
+      <div class="section-head"><div><h2 id="ach-players-title">Player badges</h2><p>For taking part, winning, finishing in the top three and top-three streaks.</p></div></div>
+      <div class="ach-cards" id="player-achievements"><div class="loading">Loading player achievements…</div></div>
+    </section>
+
+    <section class="ach-section" aria-labelledby="ach-teams-title">
+      <div class="section-head"><div><h2 id="ach-teams-title">Team badges</h2><p>Based on each team's results over time.</p></div></div>
+      <div class="ach-cards" id="team-achievements"><div class="loading">Loading team achievements…</div></div>
+    </section>
+
+    <p class="note ach-foot"><span id="achievement-updated">Waiting for achievement data.</span> Only regular numbered ULTRAbullet Team Battles count. Team contribution stats are shown separately on <a href="./contributors.html">Player contributions</a>; they list the players shown in past Lichess team results, not every team member.</p>
   </main>
-  <script src="js/achievements.js" defer></script>
-
-  <footer class="site-credit-footer" aria-label="Website information">
-    <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span><span class="site-credit-detail">Built for the ULTRAbullet Team Battles community.</span></p>
-    <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+  <footer class="site-footer site-credit-footer" aria-label="Website information">
+    <div class="wrap">
+      <p><span class="site-credit-title">Website made with AI-assisted vibecoding.</span> Built for the ULTRAbullet Team Battles community. Results from <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">Lichess</a>; the results script is based on DarkOnCrack's project and used with permission.</p>
+      <p>Prefer the classic version without AI assistance? <a href="https://lichessbotacc.github.io/Gift-For-Nathanael/" target="_blank" rel="noopener noreferrer">Visit the original DarkOnCrack website</a>.</p>
+    </div>
   </footer>
+  <script src="js/site.js"></script>
+  <script src="js/achievements.js"></script>
 </body>
 </html>

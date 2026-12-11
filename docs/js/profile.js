@@ -239,7 +239,7 @@ function renderStats(){
   $("stat-battles").textContent=number(m.tournaments_played);
   $("stat-average").textContent=number(m.avg_points);
   $("stat-podiums").textContent=number(m.podiums);
-  $("stat-podium-caption").textContent=number(m.first_places)+" first places · top-three finishes";
+  $("stat-podium-caption").textContent=number(m.first_places)+(m.first_places===1?" first place":" first places");
   $("stat-points-caption").textContent=state.period==="all"?"Cumulative score":"Score in selected period";
   $("profile-period-caption").textContent=state.period==="all"?"All recorded battles":$("history-period").selectedOptions[0]?.textContent||"Selected period";
   const fields=[
@@ -336,7 +336,7 @@ function renderAnalytics(){
   }else $("analytics-average-delta").textContent="Not enough results for a comparison";
   $("analytics-recent-podium-rate").textContent=summary.recentRankedBattles?(summary.recentPodiumRate*100).toFixed(1)+"%":"—";
   $("analytics-recent-podium-caption").textContent=summary.recentRankedBattles?number(summary.recentPodiums)+" podiums from "+number(summary.recentRankedBattles)+" ranked battles":"No finish-place data in the latest results";
-  $("analytics-latest-streak").textContent=summary.latestPodiumRun?number(summary.latestPodiumRun)+" battles":"—";
+  $("analytics-latest-streak").textContent=summary.latestPodiumRun?number(summary.latestPodiumRun)+(summary.latestPodiumRun===1?" battle":" battles"):"—";
   $("analytics-ranked-count").textContent=number(summary.rankedBattles)+" ranked battles";
   $("analytics-donut").innerHTML=analytics.buildFinishDonutSvg(summary);
   const total=summary.rankedBattles;

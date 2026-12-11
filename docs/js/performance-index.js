@@ -35,13 +35,13 @@
         : all.length
           ? "No teams or players match this search."
           : "No leaderboard entries are available yet.";
-      $("pi-rows").innerHTML = '<tr><td colspan="8" class="pi-message">' + message + "</td></tr>";
+      $("pi-rows").innerHTML = '<tr><td colspan="8" class="empty">' + message + "</td></tr>";
       return;
     }
     $("pi-rows").innerHTML = visible.map((row) => {
       const c = row.performance_index_components || {};
-      return "<tr><td>#" + esc(row.performance_index_rank) + "</td><td><a href=\"" + esc(profileUrl(row)) + "\">"
-        + esc(nameOf(row)) + "</a></td><td class=\"pi-index\">" + number(row.performance_index)
+      return "<tr><td class=\"pos\">" + esc(row.performance_index_rank) + "</td><td class=\"name l\"><a href=\"" + esc(profileUrl(row)) + "\">"
+        + esc(nameOf(row)) + "</a></td><td class=\"main\">" + number(row.performance_index)
         + "</td><td>" + number(c.average_performance) + "</td><td>" + number(c.consistency)
         + "</td><td>" + number(c.recent_performance) + "</td><td>" + number(c.participation)
         + "</td><td>" + esc(row.performance_index_battles) + "</td></tr>";
@@ -61,7 +61,7 @@
     } catch (error) {
       console.error("Could not load Performance Index", error);
       $("pi-count").textContent = "Unavailable";
-      $("pi-rows").innerHTML = '<tr><td colspan="8" class="pi-message">The Performance Index could not be loaded. Please try again later.</td></tr>';
+      $("pi-rows").innerHTML = '<tr><td colspan="8" class="empty">The Performance Index could not be loaded. Please try again later.</td></tr>';
     }
   }
 

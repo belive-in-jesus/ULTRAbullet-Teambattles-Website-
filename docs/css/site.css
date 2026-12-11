@@ -332,3 +332,6 @@ html { scroll-padding-top: 76px; }
 .podium-details li a { text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .podium-details li a:hover { color: var(--link); }
 .podium-details li .num { color: var(--text-3); }
+
+/* ---------- Visibility helper: the hidden attribute must win over component display rules ---------- */
+[hidden], .hidden { display: none !important; }
